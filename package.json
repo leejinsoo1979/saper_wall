@@ -1,0 +1,12 @@
+{
+  "name": "saper-wall-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAPER WALL 조립식 내진 칸막이 컨피규레이터 겸 지진 시뮬레이터",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "test": "node --test tests/sim.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
