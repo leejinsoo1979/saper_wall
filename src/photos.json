@@ -374,6 +374,7 @@
   }
  },
  "photos": [
+  "SAAP_all_film",
   "SAAP_all_fin",
   "SAAP_low_sec",
   "SAAP_top_sec",
@@ -389,5 +390,40 @@
   "SAWC_all_fin",
   "SAWC_low_sec",
   "SAWC_top_sec"
- ]
+ ],
+ "lineup": {
+  "a35": {
+   "n": 0
+  },
+  "a80": {
+   "n": 0
+  },
+  "air": {
+   "n": 0
+  },
+  "clip": {
+   "n": 0
+  },
+  "fd": {
+   "n": 16
+  },
+  "gw": {
+   "n": 16
+  },
+  "lsp": {
+   "n": 0
+  },
+  "mw": {
+   "n": 16
+  },
+  "plus": {
+   "n": 0
+  },
+  "prem": {
+   "n": 0
+  },
+  "sgp": {
+   "n": 0
+  }
+ }
 }
