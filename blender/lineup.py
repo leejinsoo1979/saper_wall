@@ -1,6 +1,6 @@
 import bpy,math,sys,random,json,numpy as np,mathutils,time
 from mathutils import Vector
-A=sys.argv[sys.argv.index('--')+1:]; ID,VIEW,FR,OUT=A[0],A[1],int(A[2]),A[3]; RW,RH,SPP=int(A[4]),int(A[5]),int(A[6]); PR='SAAP' if ID in('a80','a35','gw','fd','mw') else 'SASP'; K='all' if VIEW=='all' else 'low'; VAR='fin'; PLATE=False
+A=sys.argv[sys.argv.index('--')+1:]; FID,VIEW,FR,OUT=A[0],A[1],int(A[2]),A[3]; ID=FID.split('-')[0]; RW,RH,SPP=int(A[4]),int(A[5]),int(A[6]); PR='SAAP' if ID in('a80','a35','gw','fd','mw') else 'SASP'; K='all' if VIEW=='all' else 'low'; VAR='fin'; PLATE=False
 random.seed(3); H=2.6
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; S.render.engine='CYCLES'; C=S.cycles; C.device='CPU'; C.samples=SPP; C.use_denoising=True; C.denoiser='OPENIMAGEDENOISE'; C.denoising_input_passes='RGB_ALBEDO_NORMAL'
 C.max_bounces=12; C.diffuse_bounces=4; C.glossy_bounces=4; C.transmission_bounces=10; C.transparent_max_bounces=16; C.caustics_reflective=False; C.caustics_refractive=False; C.sample_clamp_indirect=4; C.use_adaptive_sampling=True; C.adaptive_threshold=.015; C.blur_glossy=.6; C.use_light_tree=True
@@ -80,7 +80,7 @@ fib=mat('fib',(.90,.62,.14),.55,0,Transmission_Weight=0)[0]
 # ---- 형상: 도면 부품(JSON)을 그대로 밀어 만든다
 import os,glob as _g
 HERE=os.path.dirname(os.path.abspath(__file__)); GD=os.path.join(HERE,'geometry','lineup')
-J=json.load(open(f'{GD}/{ID}.json')); LL=J['L']/1000; XO=-LL/2; X0,X1=XO,LL/2; MOVER=bool(J['sealGap'])
+J=json.load(open(f'{GD}/{FID}.json')); JV=J.get('v') or ''; LL=J.get('x1',J['L'])/1000; XO=-LL/2; X0,X1=XO,LL/2; MOVER=bool(J['sealGap'])
 def wood(a,b):
     m,n,co=mat('wood',a,.42,0,Coat_Weight=.25,Coat_Roughness=.25); mp=n.add('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(14,14,.9); oi=n.add('ShaderNodeObjectInfo'); cb=n.add('ShaderNodeCombineXYZ'); n.ln(oi.outputs['Random'],cb.inputs[0]); va=n.add('ShaderNodeVectorMath',operation='SCALE'); va.inputs['Scale'].default_value=9; n.ln(cb.outputs[0],va.inputs[0]); ad=n.add('ShaderNodeVectorMath',operation='ADD'); n.ln(co,ad.inputs[0]); n.ln(va.outputs[0],ad.inputs[1]); n.ln(ad.outputs[0],mp.inputs[0]); q=n.noise(mp.outputs[0],1.5,9,.62,1.1); f=n.noise(mp.outputs[0],14,4,.7); mx=n.add('ShaderNodeMath',operation='ADD'); n.ln(q,mx.inputs[0]); s=n.add('ShaderNodeMath',operation='MULTIPLY'); s.inputs[1].default_value=.18; n.ln(f,s.inputs[0]); n.ln(s.outputs[0],mx.inputs[1]); n.ln(n.ramp(mx.outputs[0],[(.40,a),(.76,b)]),n.b.inputs['Base Color']); n.ln(n.bump(f,.05,.0003),n.b.inputs['Normal']); return m
 lin=lambda h:tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 if int(h[i:i+2],16)>10 else int(h[i:i+2],16)/255/12.92 for i in(1,3,5))
@@ -90,8 +90,10 @@ if ID in FN: M['skin']=wood(*map(lin,FN[ID]))
 elif ID in('clip','plus'): M['skin']=M['skin'].copy(); M['skin'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*lin('#c2c7d0' if ID=='clip' else '#4a4b57'),1)
 min_,n,co=mat('mineral',(.52,.43,.30),.95); a=n.noise(co,240,6,.75); n.ln(n.ramp(a,[(.3,(.30,.24,.15)),(.5,(.50,.41,.28)),(.72,(.64,.55,.40))]),n.b.inputs['Base Color']); n.ln(n.bump(a,.7,.0014),n.b.inputs['Normal']); poly=mat('poly',(.93,.97,.96),.12,0,Transmission_Weight=.8,IOR=1.5)[0]; ny=mat('ny',(.20,.22,.25),.35)[0]; red=mat('redp',(.45,.02,.02),.35)[0]; grn=mat('grn',(.05,.30,.10),.5)[0]; absm=mat('abs',(.72,.73,.74),.4)[0]; lcd=bpy.data.materials.new('lcd'); lcd.use_nodes=True; lcd.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.10,.42,.62,1); lcd.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.4
 if ID in('mw','gw','a80','a35','fd','air','sgp','lsp','prem','clip','plus'): MT={'alu':al,'steel':g,'char':char,'skin':M['skin'],'gyp':M['gyp'],'wool':M['wool'],'mineral':min_,'glass':M['glass'],'rubber':M['rub'],'pvc':M['rub'],'bolt':z,'conc':mat('cc',(.42,.415,.405),.8)[0],'poly':poly,'nylon':ny,'red':red,'green':grn,'duct':al,'abs':absm,'lcd':lcd}
+THIN=M['glass'].copy(); nt=THIN.node_tree; o_=next(q for q in nt.nodes if q.type=='OUTPUT_MATERIAL'); lp=nt.nodes.new('ShaderNodeLightPath'); mxn=nt.nodes.new('ShaderNodeMath'); mxn.operation='MAXIMUM'; nt.links.new(lp.outputs['Is Shadow Ray'],mxn.inputs[0]); nt.links.new(lp.outputs['Is Diffuse Ray'],mxn.inputs[1]); trn=nt.nodes.new('ShaderNodeBsdfTransparent'); trn.inputs[0].default_value=(.93,.96,.945,1); ms_=nt.nodes.new('ShaderNodeMixShader'); nt.links.new(mxn.outputs[0],ms_.inputs[0]); nt.links.new(nt.nodes['Principled BSDF'].outputs[0],ms_.inputs[1]); nt.links.new(trn.outputs[0],ms_.inputs[2]); nt.links.new(ms_.outputs[0],o_.inputs[0]) # 문 유리: 그림자는 통과시킨다
+MD=powder('leaf',{'sgp':(.20,.215,.225),'lsp':(.72,.73,.725),'prem':(.72,.73,.725)}.get(ID,(.5,.5,.5)),.38)
 from mathutils.geometry import tessellate_polygon
-mv=J['frames'][FR] if J['frames'] else None; ret=min(1,FR/1.0) if J['sealGap'] else 0
+mv=J['frames'][FR] if J['frames'] else None; ret=(1 if JV in('guide','par') else min(1,FR/1.0)) if J['sealGap'] else 0
 def ext(q):
     V=[];F=[]
     for P in q['polys']:
@@ -116,10 +118,15 @@ for j,q in enumerate(J['parts']):
         F=[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]
     else: V,F=ext(q)
     if q.get('at'): V=[(a+q['at'][0]/1000,b,c+q['at'][1]/1000) for a,b,c in V]
+    if q.get('dr') and J.get('door'):
+        d=J['door']
+        if d['kind']=='slide': V=[(a+d['dx']/1000*J['dt'],b,c) for a,b,c in V]
+        else: t=d['sg']*J['dt']*95*math.pi/180; px,pz=d['x']/1000,d['z']/1000; c_,s_=math.cos(t),math.sin(t); V=[(px+(a-px)*c_+(c-pz)*s_,b,pz-(a-px)*s_+(c-pz)*c_) for a,b,c in V]
+    if q.get('xf'): ox,oz,t=q['xf']; c_,s_=math.cos(t),math.sin(t); V=[(ox/1000+a*c_+c*s_,b,oz/1000-a*s_+c*c_) for a,b,c in V]
     if q.get('seal') and ret: V=[(a,b-q['seal']*J['sealGap']/1000*ret,c) for a,b,c in V]
     if mv and q.get('p') is not None:
         cx=((q['p']+.5)*J['W']+J['off'])/1000; w=mv[q['p']]; c_,s_=math.cos(w[2]),math.sin(w[2]); V=[(w[0]/1000+(a-cx)*c_+c*s_,b,w[1]/1000-(a-cx)*s_+c*c_) for a,b,c in V]
-    me=bpy.data.meshes.new(q['id']); me.from_pydata([(a+XO,-c,b) for a,b,c in V],[],F); me.materials.append(MT[q['mat']]); o=bpy.data.objects.new(q['id'],me); S.collection.objects.link(o)
+    me=bpy.data.meshes.new(q['id']); me.from_pydata([(a+XO,-c,b) for a,b,c in V],[],F); me.materials.append(THIN if q['id']=='dgl' else MT[q['mat']] if q['id']!='leaf' or q['mat']!='skin' or ID in('clip','plus') else MD); o=bpy.data.objects.new(q['id'],me); S.collection.objects.link(o)
     import bmesh; b=bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b,faces=b.faces); b.to_mesh(me); b.free()
     if q['mat'] in SM and (q['kind']=='c' or (q.get('polys') and len(q['polys'][0])>10)): [setattr(p,'use_smooth',True) for p in me.polygons]; me.set_sharp_from_angle(angle=math.radians(34))
     if q['mat']=='glass':
@@ -208,10 +215,11 @@ def glb(f,loc,rot,h):
         if o.type in('LIGHT','CAMERA'): bpy.data.objects.remove(o)
 # 벽
 if PR!='SAWC':
-    XR=max(X1+.5,2.7); (None if MOVER or VIEW!='all' else box('wL',FX0-.2,X0-.001,-.14,.14,0,H,wh,.002)); box('wR',X1+.001,XR,-.14,.14,0,H,wh,.002)
+    XR=max(X1+.5,2.7); (None if MOVER or VIEW!='all' else box('wL',FX0-.2,X0-.001,-.14,.14,0,H,wh,.002)); (None if JV=='A' else box('wR',X1+.001,XR,-.14,.14,0,H,wh,.002))
+    for ox,oz,t,l in J.get('ends',[]): o=box('wE',l/1000+.001,l/1000+.32,-.14,.14,0,H,wh,.002); o.location=(ox/1000+XO,-oz/1000,0); o.rotation_euler=(0,0,t)
 else: box('wB',FX0-.2,2.7,.0385,.24,0,H,conc,.002)
 box('left',FX0-.2,FX0,FY0,FY1,0,H,wh); box('front',FX0,FX1,FY0-.2,FY0,0,H,wh); box('right',FX1,FX1+.2,FY0,FY1,0,H,wh); box('far',FX0,FX1,FY1,FY1+.2,0,H,wh)
-for x0,x1,y in(((X1,XR,-.14),) if MOVER or VIEW!='all' else ((FX0,X0,-.14),(X1,XR,-.14))):
+for x0,x1,y in(((X1,XR,-.14),) if MOVER or VIEW!='all' else ((FX0,X0,-.14),) if JV=='A' else ((FX0,X0,-.14),(X1,XR,-.14))):
     if PR!='SAWC': box('sk',x0,x1,y-.010,y,0,.10,blk,.001)
 box('sk',FX1-.012,FX1,FY0,FY1,0,.10,blk); box('sk',FX0,FX1,FY1-.012,FY1,0,.10,blk)
 def steelwall(x0,x1,y,w=.9): # 뒤쪽에 보이는 강판 칸막이: 검은 줄눈과 걸레받이
@@ -227,16 +235,19 @@ if not GL:
     steelwall(FX0,FX1,FY1-.02)
     # 복도 끝 강판문
     gd=powder('door',(.20,.215,.225),.40); box('dr',4.05,5.00,FY1-.085,FY1-.07,.012,2.10,gd,.002); box('df1',3.99,4.045,FY1-.10,FY1-.05,0,2.16,alw,.002); box('df2',5.005,5.06,FY1-.10,FY1-.05,0,2.16,alw,.002); box('df3',3.99,5.06,FY1-.10,FY1-.05,2.105,2.16,alw,.002); box('dg',4.68,4.80,FY1-.088,FY1-.084,.95,1.85,dark,.001); tube([(4.14,FY1-.09,1.0),(4.14,FY1-.135,1.0),(4.25,FY1-.135,1.0)],.010,chrome)
-    if VIEW=='all' and ID!='air': glb('DiffuseTransmissionPlant',(X0-.47,-.62,0),.9,1.20)
+    if VIEW=='all' and ID!='air' and not JV: glb('DiffuseTransmissionPlant',(X0-.47,-.62,0),.9,1.20)
 else:
     # 천장 채널이 붙는 띠와, 그 앞뒤로 이어지는 검은 루버
-    DT=MOVER and VIEW!='all'
+    DT=MOVER and VIEW!='all'; YA=min(-.42,-max([r[3] for r in J.get('rails') or [[0]*4]])/1000-.25) if JV in('guide','par') else -.42
     if MOVER and not DT:
-        cbm=mat('cb',(.075,.075,.078),.7)[0]; [box('ce',FX0-.2,FX1+.2,a,b,H,H+.12,cbm) for a,b in((-.42,-.052),(.052,.42))]; [box('rl',FX0,X1,a,b,H-.003,H+.03,al) for a,b in((-.052,-.022),(.022,.052))]; [box('rl2',FX0,X0+.05,-.62+a,-.62+b,H-.003,H+.03,al) for a,b in((-.052,-.022),(.022,.052))]
+        cbm=mat('cb',(.075,.075,.078),.7)[0]; [box('ce',FX0-.2,FX1+.2,a,b,H,H+.12,cbm) for a,b in((YA,-.052),(.052,.42))]; [box('rl',FX0 if JV not in('guide','par') else X0-.05,X1,a,b,H-.003,H+.03,al) for a,b in((-.052,-.022),(.022,.052))]
+        for a0,b0,a1,b1 in J['rails'][1:]:
+            if b0==b1: [box('rl2',a0/1000+XO,a1/1000+XO+.05,-b0/1000+a,-b0/1000+b,H-.004,H+.03,al) for a,b in((-.052,-.022),(.022,.052))]
+            else: [box('rl3',a0/1000+XO+a,a0/1000+XO+b,-b1/1000-.05,-b0/1000,H-.0035,H+.03,al) for a,b in((-.052,-.022),(.022,.052))]
     elif not DT: box('ce',FX0-.2,FX1+.2,-.42,.42,H,H+.12,mat('cb',(.075,.075,.078),.7)[0])
     box('cu',FX0-.2,FX1+.2,FY0-.2,FY1+.2,H+.75,H+.8,mat('cu',(.018,.018,.02),.9)[0])
     lb=powder('lb',(.028,.028,.030),.45)
-    for a,b in((FY0,-.42),(.42,FY1)):
+    for a,b in((FY0,YA),(.42,FY1)):
         x=FX0
         while x<FX1 and not DT: box('lo',x,x+.022,a,b,H,H+.10,lb); x+=.13
     blr=mat('blr',(.02,.02,.022),.4)[0]
@@ -269,6 +280,10 @@ if PR!='SAWC':
     0 and box('sw',2.18,2.26,-.150,-.14,1.14,1.26,wpl,.004); 0 and box('sw1',2.19,2.25,-.1535,-.149,1.155,1.198,wpl,.0015); 0 and box('sw2',2.19,2.25,-.1535,-.149,1.202,1.245,wpl,.0015); 0 and box('so',2.28,2.36,-.150,-.14,.24,.32,wpl,.004)
 # ---- 카메라
 J['px']=X0; CAM=((X0-.66,-.66,H+.20),(X0+.075,-.0,H-.012),60,3.2) if MOVER and VIEW!='all' else {('all'):((-.55 if not MOVER else -.85,-5.25 if not MOVER else -5.9,1.18),(.40 if not MOVER else -.35,0,1.16),25.5 if LL<3.8 else 24,0),('low'):((X0-.62,-.62,.30),(X0+.060,-.01,.105),72,2.8)}[K]
+if JV in('L','T','X'): bx=J['jx']/1000+XO; CAM=((bx-2.75,-4.35,1.40),(bx-.72,-.35,1.22),23,0)
+if JV=='A': bx=J['jx']/1000+XO; CAM=((bx-1.35,-5.0,1.35),(bx-.05,-.2,1.2),23,0)
+if JV=='guide': CAM=((-1.75,-5.5,1.25),(-.95,0,1.14),23,0)
+if JV=='par': CAM=((-1.45,-5.4,1.25),(-.75,0,1.14),23,0)
 if ID=='air': CAM=((-.42,-3.15,1.30),(.12,0,1.27),26,0) if VIEW=='all' else ((-.95,-1.25,.72),(.02,0,.33),42,4)
 cd=bpy.data.cameras.new('c'); co_=bpy.data.objects.new('c',cd); S.collection.objects.link(co_); S.camera=co_; p,t,f,fs=Vector(CAM[0]),Vector(CAM[1]),CAM[2],CAM[3]; co_.location=p; cd.lens=f; cd.sensor_width=36; cd.clip_start=.02
 if K=='all': d=t-p; co_.rotation_euler=(math.pi/2,0,-math.atan2(d.x,d.y)); cd.shift_y=.035

@@ -26,21 +26,26 @@ function makeMotion(p){
   const disp=a=>{const o=z0();let v=0,u=0;for(let i=1;i<n;i++){v=(v+dt*a[i])*(1-dt*1.5);u=(u+dt*v)*(1-dt*1.5);o[i]=u}return o};
   return{dt,n,ax,ay,az,cx,cy,cz,gx:disp(ax),gy:disp(ay)};
 }
+/* 일반 칸막이용 선택값(없으면 SAPER WALL과 같은 계산)
+   kpin  하부 인발 구속 강성(0이면 들림을 막는 것이 없음)   cb  하부 고정부 전단 내력(N, 지지점당)
+   ct    상부 고정부 전단 내력(N, 모서리당)                kh, h0  상부 매달림 강성과 초기 장력(이때 F0은 상·하부 씰이 누르는 힘)
+   kt, tc 옆 패널과 묶는 강성과 내력 */
 function simulate(p,onProg){
+  const Kn=p.kpin??p.Kp,cbA=p.cb||0,ctA=p.ct||0,kh=p.kh||0,h0h=p.h0||0,kt=p.kt||0,tc=p.tc||0;
   const M=makeMotion(p),G=9.80665,N=p.n,B=p.B,H=p.H,h=H/2,m=p.m,W=m*G;
   const It=m*(B*B+H*H)/12,Ip=m*H*H/12,s0=B/2-p.inset;
-  const h0=Math.min(p.dt||1e-4,0.15/Math.sqrt(8*Math.max(p.Kp,p.Kc)/m)),sub=Math.ceil(M.dt/h0-1e-9),dt=M.dt/sub,REC=2,nr=Math.floor((M.n-1)/REC)+1;
-  const cd=(K,z)=>2*z*Math.sqrt(K*m/4),Kc=p.Kc,Cc=cd(Kc,p.zc),Kp=p.Kp,Cp=cd(Kp,p.zc),Cs=2*p.zs*Math.sqrt(p.ks*m/2),Kt=1e6,Ct=cd(Kt,0.3);
+  const h0=Math.min(p.dt||1e-4,0.15/Math.sqrt(8*Math.max(p.Kp,p.Kc,kh,2*kt)/m)),sub=Math.ceil(M.dt/h0-1e-9),dt=M.dt/sub,REC=2,nr=Math.floor((M.n-1)/REC)+1;
+  const cd=(K,z)=>2*z*Math.sqrt(K*m/4),Kc=p.Kc,Cc=cd(Kc,p.zc),Kp=p.Kp,Cp=cd(Kp,p.zc),Cs=2*p.zs*Math.sqrt(p.ks*m/2),Kt=1e6,Ct=cd(Kt,0.3),Cn=cd(Kn,p.zc),Ch=cd(kh,.1),Ck=cd(kt,.1);
   const x=new Float64Array(N),y=x.slice(),z=x.slice(),th=x.slice(),ph=x.slice(),vx=x.slice(),vy=x.slice(),vz=x.slice(),vt=x.slice(),vp=x.slice();
-  const bx=new Float64Array(2*N),by=bx.slice(),Fx=x.slice(),Fy=x.slice(),Fz=x.slice(),Qt=x.slice(),Qp=x.slice(),NT=x.slice();
-  const sag=p.F0>=W/2?-0:-Math.min(p.gd,(W/2-p.F0)/p.ks);z.fill(sag);
+  const tx=new Float64Array(2*N),bx=new Float64Array(2*N),by=bx.slice(),Fx=x.slice(),Fy=x.slice(),Fz=x.slice(),Qt=x.slice(),Qp=x.slice(),NT=x.slice();
+  const sag=kh?0:p.F0>=W/2?-0:-Math.min(p.gd,p.ks>0?(W/2-p.F0)/p.ks:p.gd);z.fill(sag);
   const V=['x','y','z','th','ph'],rec={};for(const k of V)rec[k]=new Float32Array(nr*N);
   const R={pin:new Float32Array(nr),down:new Float32Array(nr),top:new Float32Array(nr),joint:new Float32Array(nr),slip:new Float32Array(nr),open:new Float32Array(nr)};
   const pf=new Float32Array(nr*2*N),bf=new Float32Array(nr*2*N),jf=new Float32Array(nr*2*(N+1)),wp=new Float64Array(2*N),wb=wp.slice(),wj=new Float64Array(2*N+2),pm=new Float32Array(2*N),dm=pm.slice(),jm=new Float32Array(2*N+2);
-  const mx={};for(const k of['pin','down','top','open','joint','slip','edge','side','stop'])mx[k]={v:k==='open'?-1:0,t:0,i:0};
+  const mx={};for(const k of['pin','down','top','open','joint','slip','edge','side','stop','lift','sway','tfix','tslip','bslip','tie'])mx[k]={v:k==='open'?-1:0,t:0,i:0};
   const hit=(k,v,t,i,c=0)=>{if(v>mx[k].v){mx[k].v=v;mx[k].t=t;mx[k].i=i;mx[k].c=c}};
   const con=(d,v,K,C)=>d>0?Math.max(0,K*d+C*v):0;
-  let slipWork=0,bad=false;
+  let slipWork=0,bad=false;const tw=new Float64Array(2*N),sw=new Float64Array(2*N);
   const save=(r,t)=>{for(let i=0;i<N;i++){rec.x[r*N+i]=x[i];rec.y[r*N+i]=y[i];rec.z[r*N+i]=z[i];rec.th[r*N+i]=th[i];rec.ph[r*N+i]=ph[i]}};
   save(0);let w={pin:0,down:0,top:-1,joint:-1,slip:0,open:-1};
   for(let k=1;k<M.n&&!bad;k++){
@@ -52,11 +57,11 @@ function simulate(p,onProg){
         const T=th[i],P=ph[i],xb=x[i]-h*T,vxb=vx[i]-h*vt[i],yb=y[i]-h*P,vyb=vy[i]-h*vp[i],rise=h*(T*T+P*P)/2;
         for(let c=0;c<2;c++){ // 하부 스프링·핀 2조
           const s=c?s0:-s0,a=-s+h*T,d=z[i]-s*T+rise,vd=vz[i]+a*vt[i]+h*P*vp[i];
-          const fs=Math.max(0,p.F0-p.ks*d-Cs*vd),fp=con(d,vd,Kp,Cp),fb=con(-d-p.gd,-vd,Kp,Cp),F=fs-fp+fb,nn=fs+fp+fb,q=2*i+c;
+          const fs=Math.max(0,p.F0-p.ks*d-Cs*vd),fp=con(d,vd,Kn,Cn),fb=con(-d-p.gd,-vd,Kp,Cp),F=fs-fp+fb,nn=fs+(kh||cbA?0:fp)+fb,q=2*i+c;hit('lift',d,t,i,c);
           fz+=F;qt+=F*a;qp+=F*h*P;
           bx[q]+=vxb*dt;by[q]+=vyb*dt;
-          const lim=p.mu*nn,b=Math.hypot(bx[q],by[q]),cap=lim/Kt;
-          if(b>cap){const e=cap/b;slipWork+=lim*(b-cap);bx[q]*=e;by[q]*=e}
+          const lim=p.mu*nn+cbA,b=Math.hypot(bx[q],by[q]),cap=lim/Kt;
+          if(b>cap){const e=cap/b;slipWork+=lim*(b-cap);if(cbA){sw[q]+=b-cap;hit('bslip',sw[q],t,i,c)}bx[q]*=e;by[q]*=e}
           const stick=b<=cap?Ct:0,gx=-Kt*bx[q]-stick*vxb,gy=-Kt*by[q]-stick*vyb;
           fx+=gx;qt+=-h*gx;fy+=gy;qp+=-h*gy;
           if(fp>wp[q])wp[q]=fp;if(fb>wb[q])wb[q]=fb;if(fp>pm[q])pm[q]=fp;if(-d>dm[q])dm[q]=-d;hit('pin',fp,t,i,c);hit('stop',fb,t,i);if(fp>w.pin)w.pin=fp;if(-d>w.down)w.down=-d;hit('down',-d,t,i,c);
@@ -64,7 +69,7 @@ function simulate(p,onProg){
         { // 하부 면외 이격, 핀 구멍 유격
           let g=con(yb-p.gb,vyb,Kc,Cc)-con(-yb-p.gb,-vyb,Kc,Cc);fy-=g;qp+=h*g;hit('side',Math.abs(g),t,i);
           g=con(xb-p.slot,vxb,Kc,Cc)-con(-xb-p.slot,-vxb,Kc,Cc);fx-=g;qt+=h*g;
-          const sl=Math.hypot(xb,yb);if(sl>w.slip)w.slip=sl;hit('slip',Math.abs(xb),t,i);
+          const sl=Math.hypot(xb,yb);if(sl>w.slip)w.slip=sl;hit('slip',Math.abs(xb),t,i);hit('sway',Math.abs(yb),t,i);
         }
         { // 상부: 면외 이격, 수직 이격, 마찰
           const yt=y[i]+h*P-cy,vyt=vy[i]+h*vp[i]-uy,vxt=vx[i]+h*vt[i]-ux;
@@ -73,6 +78,10 @@ function simulate(p,onProg){
           fx-=mf*vxt;qt-=h*mf*vxt;fz-=mf*vzt;
           for(let c=0;c<2;c++){const s=c?B/2:-B/2,a=-s-h*T,d=z[i]-s*T-rise-cz,vd=vz[i]+a*vt[i]-h*P*vp[i]-uz,F=con(d-p.gv,vd,Kc,Cc);
             if(F){fz-=F;qt-=F*a;const r=p.mu*F*Math.tanh(vxt/0.004);fx-=r;qt-=h*r}
+            if(kh){const q=2*i+c,Fh=Math.max(0,h0h-kh*d-Ch*vd);fz+=Fh;qt+=Fh*a;qp-=Fh*h*P;
+              if(p.F0){const g=Math.max(0,p.F0+p.ks*d),r=p.mu*g*Math.tanh(vxt/0.004);fz-=g;qt-=g*a;fx-=r;qt-=h*r}} // 상부 씰은 천장을 같은 힘으로 민다
+            if(ctA){const q=2*i+c,cp=ctA/Kt;tx[q]+=vxt*dt;if(Math.abs(tx[q])>cp){const ex=Math.abs(tx[q])-cp;tw[q]+=ex;tx[q]=Math.sign(tx[q])*cp}
+              const stick=Math.abs(tx[q])<cp?Ct:0,gx=-Kt*tx[q]-stick*vxt;fx+=gx;qt+=h*gx;hit('tfix',Math.abs(Kt*tx[q])/ctA,t,i,c);hit('tslip',tw[q],t,i,c)}
             if(d>w.top)w.top=d;if(-d>w.open)w.open=-d;hit('top',d,t,i,c);hit('open',-d,t,i,c)}
         }
         Fx[i]=fx;Fy[i]=fy;Fz[i]=fz;Qt[i]=qt;Qp[i]=qp;
@@ -86,6 +95,10 @@ function simulate(p,onProg){
           if(F){if(i>0){Fx[i-1]-=F;Qt[i-1]-=F*e}if(i<N){Fx[i]+=F;Qt[i]+=F*e}if(F>wj[2*i+c])wj[2*i+c]=F;if(F>jm[2*i+c])jm[2*i+c]=F;hit('edge',F,t,i,c)}
           if(u>w.joint)w.joint=u;hit('joint',u,t,i,c)}
       }
+      if(kt)for(let i=1;i<N;i++){const lim=v=>Math.max(-tc,Math.min(tc,v)),b2=B/2;
+        for(let c=0;c<2;c++){const e=c?h:-h,F=lim(kt*(x[i-1]+e*th[i-1]-x[i]-e*th[i])+Ck*(vx[i-1]+e*vt[i-1]-vx[i]-e*vt[i]));Fx[i-1]-=F;Qt[i-1]-=F*e;Fx[i]+=F;Qt[i]+=F*e;hit('tie',Math.abs(F)/tc,t,i)}
+        const V=lim(kt*(z[i-1]-b2*th[i-1]-z[i]-b2*th[i])+Ck*(vz[i-1]-b2*vt[i-1]-vz[i]-b2*vt[i]));Fz[i-1]-=V;Qt[i-1]+=V*b2;Fz[i]+=V;Qt[i]+=V*b2;hit('tie',Math.abs(V)/tc,t,i);
+        for(let c=0;c<2;c++){const e=c?h:-h,Y=lim(kt*(y[i-1]+e*ph[i-1]-y[i]-e*ph[i])+Ck*(vy[i-1]+e*vp[i-1]-vy[i]-e*vp[i]));Fy[i-1]-=Y;Qp[i-1]-=Y*e;Fy[i]+=Y;Qp[i]+=Y*e}}
       for(let i=0;i<N;i++){vx[i]+=dt*Fx[i]/m;vy[i]+=dt*Fy[i]/m;vz[i]+=dt*Fz[i]/m;vt[i]+=dt*Qt[i]/It;vp[i]+=dt*Qp[i]/Ip;
         x[i]+=dt*vx[i];y[i]+=dt*vy[i];z[i]+=dt*vz[i];th[i]+=dt*vt[i];ph[i]+=dt*vp[i]}
     }

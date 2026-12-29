@@ -16,7 +16,7 @@ const parts = {
   '/*LINE*/': src('line.js'),
   '/*PHOTOS*/': `const PCAM=${JSON.stringify(cameras)},PHAV=${JSON.stringify(photos)};`,
   '/*PHOTO*/': src('photo.js'),
-  '/*LINEUP*/': `const LPH=${JSON.stringify(lineup || {})};\n` + src('lineup.js').split('if (typeof module')[0] + src('lineup-view.js'),
+  '/*LINEUP*/': `const LPH=${JSON.stringify(lineup || {})};\n` + src('lineup.js').split('if (typeof module')[0] + src('quake.js').split('if (typeof module')[0] + src('lineup-view.js'),
 };
 
 let html = src('index.html');

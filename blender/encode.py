@@ -16,5 +16,6 @@ for f in sorted(glob.glob(O+'lu/*.png')):
     n=os.path.basename(f)[:-4]
     if n=='tmp':continue
     p,v=n.split('_');Image.open(f).convert('RGB').save(f'{D}/lu/{n}.webp',quality=86 if not v.isdigit() else 80,method=6);q=lu.setdefault(p,{'n':0});q['n']+=v.isdigit()
+    if v in('door','join','guide','par','art'):q[v]=1
 cfg['lineup']=lu;json.dump(cfg,open(J,'w'),indent=1)
 if glob.glob(O+'S*_plate.png'):subprocess.run([sys.executable,os.path.join(H,'shade_plates.py'),O],check=True)

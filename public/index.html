@@ -113,11 +113,18 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 #luc{grid-area:c;position:relative;overflow:hidden;background:var(--gd)}#lust{position:absolute;inset:0}#lust canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#lust canvas:active{cursor:grabbing}#luimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#luimg[hidden]{display:none}
 #lubar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;pointer-events:none}#lubar>*{pointer-events:auto;box-shadow:0 1px 2px #10151f1f,0 0 0 1px #10151f14;background:#fff;border-radius:10px}#lubar .seg button{height:36px}#luex{height:42px;padding:0 16px;font-size:14px;font-weight:600;position:relative}#luex[aria-pressed=true]{background:var(--ac2);color:var(--ac)}#luex[hidden]{display:none}
 #luop{display:flex;align-items:center;gap:12px;padding:3px 16px 3px 8px;height:42px;min-width:min(400px,100%);font-size:14px;font-weight:500}#luop[hidden]{display:none}#luop label{white-space:nowrap;padding-left:8px}#luop input{flex:1;min-width:80px}#luop output{width:56px;text-align:right;font-weight:600}
-#lup{grid-area:p;overflow:auto;padding:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:24px}.luh h2{font-size:22px}.luh p:first-of-type{margin-top:2px}.luo p,.lus>p{font-size:14px;font-weight:600;margin-bottom:8px}.luo .seg{flex-wrap:wrap}.luo .seg button{flex:1 0 auto;min-width:46px}
+#lup{grid-area:p;overflow:auto;padding:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:24px}.luh h2{font-size:22px}.luh p:first-of-type{margin-top:2px}.luo p,.lus>p{font-size:14px;font-weight:600;margin-bottom:8px}.luo .seg{flex-wrap:wrap}.luo .seg button{flex:1 0 auto;min-width:40px;padding:0 4px}
 .lus ol{display:flex;flex-direction:column;gap:2px;margin:0 -10px}.lus li button{width:100%;display:flex;gap:12px;text-align:left;padding:10px;border-radius:8px;min-height:44px;font-size:14px}.lus li button:hover{background:var(--soft)}.lus li button[aria-pressed=true]{background:var(--ac2)}.lus li i{font-style:normal;font-weight:700;color:var(--mut);width:16px;text-align:center;flex:none}.lus li button[aria-pressed=true] i,.lus li button[aria-pressed=true] b{color:var(--ac)}.lus li b{font-weight:600;display:block}.lus li small{display:block;margin-top:4px;color:#3f4c63;line-height:1.5}.lus .btn{margin-top:8px;width:100%}
 #lup dl{margin:0;border-top:1px solid var(--line)}#lup dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}#lup dt{color:var(--mut);white-space:nowrap}#lup dd{margin:0;text-align:right;font-weight:600}
+#lulook button{white-space:nowrap;padding:0 12px;flex:none;min-width:44px}#lup dl{flex:none}#luq{position:absolute;inset:0;pointer-events:none;display:grid;grid-template-rows:1fr 1fr}#luq[hidden],#luv[hidden]{display:none}#luq p{padding:14px 16px;font-size:14px;display:flex;gap:10px;align-items:baseline;align-self:start}#luq p+p{border-top:1px solid var(--line);align-self:stretch}#luq b{font-weight:700}#luq span{color:var(--mut);font-weight:500}#luq em{position:absolute;right:16px;top:14px;font-style:normal;font-size:14px;color:var(--yel);font-weight:600}
+.qn{margin-top:8px!important;font-weight:400!important;margin-bottom:0!important}.qt{border-collapse:collapse;width:100%;font-size:14px}.qt caption{text-align:left;font-weight:600;padding-bottom:6px}.qt th,.qt td{border-top:1px solid var(--line);padding:9px 0 9px 10px;text-align:right;vertical-align:top}.qt thead th{font-weight:700;white-space:nowrap}.qt thead th:nth-child(2){color:var(--yel)}.qt thead th:nth-child(3){color:var(--ac)}.qt tbody th{text-align:left;font-weight:400;color:var(--mut);padding-left:0}.qt tbody td{font-weight:600}.qt small{display:block;font-size:13px}
+.qf{margin:0}.qf figcaption{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}.qf figcaption span{font-weight:400;color:var(--mut)}.qf svg{width:100%;height:96px;display:block}.qf path{fill:none;vector-effect:non-scaling-stroke;stroke-width:1.5}.qf .ax{stroke:var(--trk);stroke-width:1}.qf path.a{stroke:var(--yel)}.qf path.b{stroke:var(--blue)}.qf path.c{stroke:var(--ink);stroke-width:1}.qf p{display:flex;align-items:center;gap:6px;font-size:14px;margin-top:6px}.qf i{width:14px;height:3px;border-radius:2px}.qf i.a{background:var(--yel)}.qf i.b{background:var(--blue);margin-left:12px}
+.qd p{font-size:14px;font-weight:600;margin-bottom:6px}.qd ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--mut);line-height:1.6}
 @media(min-width:900px) and (max-width:1240px){#lu{grid-template-columns:188px minmax(0,1fr) 300px}}
 @media(max-width:899px){#lu{grid-template:"h" 56px "l" 60px "c" max(400px,58svh) "p" auto/minmax(0,1fr);overflow:auto;align-content:start}#lu>.lut{padding:0 12px;position:sticky;top:0;background:#fff;z-index:3}#lul{flex-direction:row;border:0;border-bottom:1px solid var(--line);padding:8px 12px;scrollbar-width:none}#lul button{flex:none;padding:6px 12px;justify-content:center}#lul button span{display:none}#lup{border:0;border-top:1px solid var(--line);padding:20px 16px 32px;overflow:visible}#lubar{left:8px;right:8px;bottom:8px}#lubar .seg button{height:38px;padding:0 11px}#luimg{object-fit:contain;object-position:50% 38%}#luop{width:100%;height:48px}#luop input{height:44px}#luex{height:44px}}
+@media(max-width:899px){.lut h2 span{display:none}.lut h2{white-space:nowrap}}
+@media(max-width:360px){.lut h2{display:none}#lu>.lut{justify-content:space-between}}
+#luv button{flex:none}
 </style></head><body>
 
 <main>
@@ -152,7 +159,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
  <p><b style="color:var(--yel)">갈색 “가정” 값은 도면에 없는 값입니다.</b> 스프링 사양과 시험 결과를 넣어 맞추기 전에는 제품 성능이나 인증의 근거로 쓸 수 없습니다.</p></div>
 </div></section>
 <div id="toast" role="status"></div></main>
-<section id="lu" role="dialog" aria-modal="true" aria-label="비앤씨 전 제품" hidden><div class="lut"><button id="lux" class="btn">시뮬레이터로</button><h2>비앤씨 전 제품</h2><div class="seg" id="lulook"></div></div><nav id="lul" aria-label="제품"></nav><div id="luc"><div id="lust"></div><img id="luimg" alt="블렌더로 렌더한 제품 사진" hidden><div id="lubar"><div id="luop"></div><div class="seg" id="luv"></div><button id="luex" aria-pressed="false">분해</button></div></div><aside id="lup"></aside></section>
+<section id="lu" role="dialog" aria-modal="true" aria-label="비앤씨 전 제품" hidden><div class="lut"><button id="lux" class="btn">시뮬레이터로</button><h2><span>비앤씨 </span>전 제품</h2><div class="seg" id="lulook"></div></div><nav id="lul" aria-label="제품"></nav><div id="luc"><div id="lust"></div><div id="luq" hidden></div><img id="luimg" alt="블렌더로 렌더한 제품 사진" hidden><div id="lubar"><div id="luop"></div><div class="seg" id="luv"></div><button id="luex" aria-pressed="false">분해</button></div></div><aside id="lup"></aside></section>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}</script>
 <script id="sim">
 // 물리 엔진: 패널마다 강체 5자유도(x, y, z, 면내 회전 th, 면외 기울기 ph). 단위 SI, 바닥에 붙은 좌표계.
@@ -183,21 +190,26 @@ function makeMotion(p){
   const disp=a=>{const o=z0();let v=0,u=0;for(let i=1;i<n;i++){v=(v+dt*a[i])*(1-dt*1.5);u=(u+dt*v)*(1-dt*1.5);o[i]=u}return o};
   return{dt,n,ax,ay,az,cx,cy,cz,gx:disp(ax),gy:disp(ay)};
 }
+/* 일반 칸막이용 선택값(없으면 SAPER WALL과 같은 계산)
+   kpin  하부 인발 구속 강성(0이면 들림을 막는 것이 없음)   cb  하부 고정부 전단 내력(N, 지지점당)
+   ct    상부 고정부 전단 내력(N, 모서리당)                kh, h0  상부 매달림 강성과 초기 장력(이때 F0은 상·하부 씰이 누르는 힘)
+   kt, tc 옆 패널과 묶는 강성과 내력 */
 function simulate(p,onProg){
+  const Kn=p.kpin??p.Kp,cbA=p.cb||0,ctA=p.ct||0,kh=p.kh||0,h0h=p.h0||0,kt=p.kt||0,tc=p.tc||0;
   const M=makeMotion(p),G=9.80665,N=p.n,B=p.B,H=p.H,h=H/2,m=p.m,W=m*G;
   const It=m*(B*B+H*H)/12,Ip=m*H*H/12,s0=B/2-p.inset;
-  const h0=Math.min(p.dt||1e-4,0.15/Math.sqrt(8*Math.max(p.Kp,p.Kc)/m)),sub=Math.ceil(M.dt/h0-1e-9),dt=M.dt/sub,REC=2,nr=Math.floor((M.n-1)/REC)+1;
-  const cd=(K,z)=>2*z*Math.sqrt(K*m/4),Kc=p.Kc,Cc=cd(Kc,p.zc),Kp=p.Kp,Cp=cd(Kp,p.zc),Cs=2*p.zs*Math.sqrt(p.ks*m/2),Kt=1e6,Ct=cd(Kt,0.3);
+  const h0=Math.min(p.dt||1e-4,0.15/Math.sqrt(8*Math.max(p.Kp,p.Kc,kh,2*kt)/m)),sub=Math.ceil(M.dt/h0-1e-9),dt=M.dt/sub,REC=2,nr=Math.floor((M.n-1)/REC)+1;
+  const cd=(K,z)=>2*z*Math.sqrt(K*m/4),Kc=p.Kc,Cc=cd(Kc,p.zc),Kp=p.Kp,Cp=cd(Kp,p.zc),Cs=2*p.zs*Math.sqrt(p.ks*m/2),Kt=1e6,Ct=cd(Kt,0.3),Cn=cd(Kn,p.zc),Ch=cd(kh,.1),Ck=cd(kt,.1);
   const x=new Float64Array(N),y=x.slice(),z=x.slice(),th=x.slice(),ph=x.slice(),vx=x.slice(),vy=x.slice(),vz=x.slice(),vt=x.slice(),vp=x.slice();
-  const bx=new Float64Array(2*N),by=bx.slice(),Fx=x.slice(),Fy=x.slice(),Fz=x.slice(),Qt=x.slice(),Qp=x.slice(),NT=x.slice();
-  const sag=p.F0>=W/2?-0:-Math.min(p.gd,(W/2-p.F0)/p.ks);z.fill(sag);
+  const tx=new Float64Array(2*N),bx=new Float64Array(2*N),by=bx.slice(),Fx=x.slice(),Fy=x.slice(),Fz=x.slice(),Qt=x.slice(),Qp=x.slice(),NT=x.slice();
+  const sag=kh?0:p.F0>=W/2?-0:-Math.min(p.gd,p.ks>0?(W/2-p.F0)/p.ks:p.gd);z.fill(sag);
   const V=['x','y','z','th','ph'],rec={};for(const k of V)rec[k]=new Float32Array(nr*N);
   const R={pin:new Float32Array(nr),down:new Float32Array(nr),top:new Float32Array(nr),joint:new Float32Array(nr),slip:new Float32Array(nr),open:new Float32Array(nr)};
   const pf=new Float32Array(nr*2*N),bf=new Float32Array(nr*2*N),jf=new Float32Array(nr*2*(N+1)),wp=new Float64Array(2*N),wb=wp.slice(),wj=new Float64Array(2*N+2),pm=new Float32Array(2*N),dm=pm.slice(),jm=new Float32Array(2*N+2);
-  const mx={};for(const k of['pin','down','top','open','joint','slip','edge','side','stop'])mx[k]={v:k==='open'?-1:0,t:0,i:0};
+  const mx={};for(const k of['pin','down','top','open','joint','slip','edge','side','stop','lift','sway','tfix','tslip','bslip','tie'])mx[k]={v:k==='open'?-1:0,t:0,i:0};
   const hit=(k,v,t,i,c=0)=>{if(v>mx[k].v){mx[k].v=v;mx[k].t=t;mx[k].i=i;mx[k].c=c}};
   const con=(d,v,K,C)=>d>0?Math.max(0,K*d+C*v):0;
-  let slipWork=0,bad=false;
+  let slipWork=0,bad=false;const tw=new Float64Array(2*N),sw=new Float64Array(2*N);
   const save=(r,t)=>{for(let i=0;i<N;i++){rec.x[r*N+i]=x[i];rec.y[r*N+i]=y[i];rec.z[r*N+i]=z[i];rec.th[r*N+i]=th[i];rec.ph[r*N+i]=ph[i]}};
   save(0);let w={pin:0,down:0,top:-1,joint:-1,slip:0,open:-1};
   for(let k=1;k<M.n&&!bad;k++){
@@ -209,11 +221,11 @@ function simulate(p,onProg){
         const T=th[i],P=ph[i],xb=x[i]-h*T,vxb=vx[i]-h*vt[i],yb=y[i]-h*P,vyb=vy[i]-h*vp[i],rise=h*(T*T+P*P)/2;
         for(let c=0;c<2;c++){ // 하부 스프링·핀 2조
           const s=c?s0:-s0,a=-s+h*T,d=z[i]-s*T+rise,vd=vz[i]+a*vt[i]+h*P*vp[i];
-          const fs=Math.max(0,p.F0-p.ks*d-Cs*vd),fp=con(d,vd,Kp,Cp),fb=con(-d-p.gd,-vd,Kp,Cp),F=fs-fp+fb,nn=fs+fp+fb,q=2*i+c;
+          const fs=Math.max(0,p.F0-p.ks*d-Cs*vd),fp=con(d,vd,Kn,Cn),fb=con(-d-p.gd,-vd,Kp,Cp),F=fs-fp+fb,nn=fs+(kh||cbA?0:fp)+fb,q=2*i+c;hit('lift',d,t,i,c);
           fz+=F;qt+=F*a;qp+=F*h*P;
           bx[q]+=vxb*dt;by[q]+=vyb*dt;
-          const lim=p.mu*nn,b=Math.hypot(bx[q],by[q]),cap=lim/Kt;
-          if(b>cap){const e=cap/b;slipWork+=lim*(b-cap);bx[q]*=e;by[q]*=e}
+          const lim=p.mu*nn+cbA,b=Math.hypot(bx[q],by[q]),cap=lim/Kt;
+          if(b>cap){const e=cap/b;slipWork+=lim*(b-cap);if(cbA){sw[q]+=b-cap;hit('bslip',sw[q],t,i,c)}bx[q]*=e;by[q]*=e}
           const stick=b<=cap?Ct:0,gx=-Kt*bx[q]-stick*vxb,gy=-Kt*by[q]-stick*vyb;
           fx+=gx;qt+=-h*gx;fy+=gy;qp+=-h*gy;
           if(fp>wp[q])wp[q]=fp;if(fb>wb[q])wb[q]=fb;if(fp>pm[q])pm[q]=fp;if(-d>dm[q])dm[q]=-d;hit('pin',fp,t,i,c);hit('stop',fb,t,i);if(fp>w.pin)w.pin=fp;if(-d>w.down)w.down=-d;hit('down',-d,t,i,c);
@@ -221,7 +233,7 @@ function simulate(p,onProg){
         { // 하부 면외 이격, 핀 구멍 유격
           let g=con(yb-p.gb,vyb,Kc,Cc)-con(-yb-p.gb,-vyb,Kc,Cc);fy-=g;qp+=h*g;hit('side',Math.abs(g),t,i);
           g=con(xb-p.slot,vxb,Kc,Cc)-con(-xb-p.slot,-vxb,Kc,Cc);fx-=g;qt+=h*g;
-          const sl=Math.hypot(xb,yb);if(sl>w.slip)w.slip=sl;hit('slip',Math.abs(xb),t,i);
+          const sl=Math.hypot(xb,yb);if(sl>w.slip)w.slip=sl;hit('slip',Math.abs(xb),t,i);hit('sway',Math.abs(yb),t,i);
         }
         { // 상부: 면외 이격, 수직 이격, 마찰
           const yt=y[i]+h*P-cy,vyt=vy[i]+h*vp[i]-uy,vxt=vx[i]+h*vt[i]-ux;
@@ -230,6 +242,10 @@ function simulate(p,onProg){
           fx-=mf*vxt;qt-=h*mf*vxt;fz-=mf*vzt;
           for(let c=0;c<2;c++){const s=c?B/2:-B/2,a=-s-h*T,d=z[i]-s*T-rise-cz,vd=vz[i]+a*vt[i]-h*P*vp[i]-uz,F=con(d-p.gv,vd,Kc,Cc);
             if(F){fz-=F;qt-=F*a;const r=p.mu*F*Math.tanh(vxt/0.004);fx-=r;qt-=h*r}
+            if(kh){const q=2*i+c,Fh=Math.max(0,h0h-kh*d-Ch*vd);fz+=Fh;qt+=Fh*a;qp-=Fh*h*P;
+              if(p.F0){const g=Math.max(0,p.F0+p.ks*d),r=p.mu*g*Math.tanh(vxt/0.004);fz-=g;qt-=g*a;fx-=r;qt-=h*r}} // 상부 씰은 천장을 같은 힘으로 민다
+            if(ctA){const q=2*i+c,cp=ctA/Kt;tx[q]+=vxt*dt;if(Math.abs(tx[q])>cp){const ex=Math.abs(tx[q])-cp;tw[q]+=ex;tx[q]=Math.sign(tx[q])*cp}
+              const stick=Math.abs(tx[q])<cp?Ct:0,gx=-Kt*tx[q]-stick*vxt;fx+=gx;qt+=h*gx;hit('tfix',Math.abs(Kt*tx[q])/ctA,t,i,c);hit('tslip',tw[q],t,i,c)}
             if(d>w.top)w.top=d;if(-d>w.open)w.open=-d;hit('top',d,t,i,c);hit('open',-d,t,i,c)}
         }
         Fx[i]=fx;Fy[i]=fy;Fz[i]=fz;Qt[i]=qt;Qp[i]=qp;
@@ -243,6 +259,10 @@ function simulate(p,onProg){
           if(F){if(i>0){Fx[i-1]-=F;Qt[i-1]-=F*e}if(i<N){Fx[i]+=F;Qt[i]+=F*e}if(F>wj[2*i+c])wj[2*i+c]=F;if(F>jm[2*i+c])jm[2*i+c]=F;hit('edge',F,t,i,c)}
           if(u>w.joint)w.joint=u;hit('joint',u,t,i,c)}
       }
+      if(kt)for(let i=1;i<N;i++){const lim=v=>Math.max(-tc,Math.min(tc,v)),b2=B/2;
+        for(let c=0;c<2;c++){const e=c?h:-h,F=lim(kt*(x[i-1]+e*th[i-1]-x[i]-e*th[i])+Ck*(vx[i-1]+e*vt[i-1]-vx[i]-e*vt[i]));Fx[i-1]-=F;Qt[i-1]-=F*e;Fx[i]+=F;Qt[i]+=F*e;hit('tie',Math.abs(F)/tc,t,i)}
+        const V=lim(kt*(z[i-1]-b2*th[i-1]-z[i]-b2*th[i])+Ck*(vz[i-1]-b2*vt[i-1]-vz[i]-b2*vt[i]));Fz[i-1]-=V;Qt[i-1]+=V*b2;Fz[i]+=V;Qt[i]+=V*b2;hit('tie',Math.abs(V)/tc,t,i);
+        for(let c=0;c<2;c++){const e=c?h:-h,Y=lim(kt*(y[i-1]+e*ph[i-1]-y[i]-e*ph[i])+Ck*(vy[i-1]+e*vp[i-1]-vy[i]-e*vp[i]));Fy[i-1]-=Y;Qp[i-1]-=Y*e;Fy[i]+=Y;Qp[i]+=Y*e}}
       for(let i=0;i<N;i++){vx[i]+=dt*Fx[i]/m;vy[i]+=dt*Fy[i]/m;vz[i]+=dt*Fz[i]/m;vt[i]+=dt*Qt[i]/It;vp[i]+=dt*Qp[i]/Ip;
         x[i]+=dt*vx[i];y[i]+=dt*vy[i];z[i]+=dt*vz[i];th[i]+=dt*vt[i];ph[i]+=dt*vp[i]}
     }
@@ -752,7 +772,7 @@ function makePhoto(stage,api,T,make){
   if(A.s)pose1(q,A.s);const f=A.film;win(q,A.W,A.H,f?f.z:A.z,f?f.cx:A.cx,f?f.cy:A.cy);r.setViewport(0,0,A.W,A.H);draw(q);return true};
  return A}
 
-const LPH={"a35":{"n":0},"a80":{"n":0},"air":{"n":0},"clip":{"n":0},"fd":{"n":16},"gw":{"n":16},"lsp":{"n":0},"mw":{"n":16},"plus":{"n":0},"prem":{"n":0},"sgp":{"n":0}};
+const LPH={"a35":{"n":0,"door":1,"join":1},"a80":{"n":0,"door":1,"join":1},"air":{"n":0},"clip":{"n":0,"door":1,"join":1},"fd":{"n":16},"gw":{"n":16},"lsp":{"n":0,"door":1,"join":1},"mw":{"n":16,"art":1,"guide":1,"par":1},"plus":{"n":0,"door":1,"join":1},"prem":{"n":0,"door":1,"join":1},"sgp":{"n":0,"door":1,"join":1}};
 /* ---- 비앤씨 전 제품: 자료실 도면 74장에서 옮긴 부품 데이터(mm).
    x = 벽 길이, y = 높이, z = 두께. 치수선이 있는 값은 그대로, 없는 곡면은 도면 그림에서 옮긴 근사값.
    웹 화면(lineup-view.js)과 블렌더(blender/lineup.py)가 같은 데이터를 쓴다 ---- */
@@ -792,6 +812,77 @@ const LU = (() => {
     k.Y('levn', '레벨러 너트', 'bolt', y1 - 16, y1 - 7, [circ(11, 6, x, 0)], { e: [0, 150, 0], ...g });
   };
 
+  /* 문이 들어갈 자리를 비우고 채널을 나눈다 */
+  const segs = (a, b, g) => g ? [[a, g[0]], [g[1], b]].filter(s => s[1] - s[0] > 1) : [[a, b]];
+  const out = (x, g) => !g || x < g[0] || x > g[1];
+
+  /* 여닫이문: 문틀(1.2T 절곡), 문짝, 경첩, 손잡이. 문짝은 앞면(+z)에 맞추고 왼쪽 경첩으로 앞으로 열린다 */
+  const swing = (k, { X0, X1, T, fl, lt = 45, top = 2100, bot = 8, core = 'mineral' }) => {
+    const h = T / 2, f = h - lt - 3, st = fl + 13, a = X0 + fl + 3, b = X1 - fl - 3, y1 = top - fl - 3, z0 = h - lt - .6, z1 = h - .6, g = { dr: 1 };
+    const J = [[1, h - 12], [1, h - .6], [fl, h - .6], [fl, f], [st, f], [st, -h + .6], [1, -h + .6], [1, -h + 12]];
+    k.Y('dfr', '문틀 1.2T', 'alu', 0, top, [stroke(J.map(([u, v]) => [X0 + u, v]), 1.2)], { e: [0, 0, -260] });
+    k.Y('dfr', '문틀 1.2T', 'alu', 0, top, [stroke(J.map(([u, v]) => [X1 - u, v]), 1.2)], { e: [0, 0, -260] });
+    k.X('dfr', '문틀 1.2T', 'alu', X0 + fl, X1 - fl, [stroke(J.map(([u, v]) => [v, top - u]), 1.2)], { e: [0, 0, -260] });
+    k.Y('dgs', '문틀 고무', 'rubber', 4, y1, [rect(X0 + fl + 1, X0 + st - 1, f, f + 2.6), rect(X1 - st + 1, X1 - fl - 1, f, f + 2.6)], { e: [0, 0, -120] });
+    for (const [u, v] of [[a, a + 28], [b - 28, b]]) k.Y('leaf', '문짝 뼈대', 'steel', bot, y1, [stroke([[u === a ? v : u, z0 + 1.8], [u === a ? u + .6 : v - .6, z0 + 1.8], [u === a ? u + .6 : v - .6, z1 - 1.8], [u === a ? v : u, z1 - 1.8]], 1.2)], { ...g, e: [0, 0, 160] });
+    for (const [u, v] of [[bot, bot + 28], [y1 - 28, y1]]) k.X('leaf', '문짝 뼈대', 'steel', a + 1, b - 1, [stroke([[z0 + 1.8, u === bot ? v : u], [z0 + 1.8, u === bot ? u + .6 : v - .6], [z1 - 1.8, u === bot ? u + .6 : v - .6], [z1 - 1.8, u === bot ? v : u]], 1.2)], { ...g, e: [0, 0, 160] });
+    k.B('dcore', '압축 허니컴·암면', core, a + 29, b - 29, bot + 29, y1 - 29, z0 + 1.6, z1 - 1.6, { ...g, e: [0, 0, 160] });
+    for (const [u, v, d] of [[z0, z0 + 1.1, 60], [z1 - 1.1, z1, 300]]) k.B('leaf', '문짝 강판', 'skin', a, b, bot, y1, u, v, { ...g, e: [0, 0, d] });
+    for (const [z, s] of [[z1, 1], [z0, -1]]) {
+      const e = { ...g, e: [0, 0, s > 0 ? 400 : 0] }, z2 = v => s > 0 ? [z, z + v] : [z - v, z];
+      k.Z('lev2', '손잡이', 'bolt', ...z2(8), [circ(26, 32, b - 62, 1010)], e); k.Z('lev2', '손잡이', 'bolt', ...z2(50), [circ(9, 20, b - 62, 1010)], e);
+      const [p, q] = z2(50); k.B('lev2', '손잡이', 'bolt', b - 182, b - 53, 1001, 1019, s > 0 ? q - 6 : p - 10, s > 0 ? q + 10 : p + 6, e);
+      k.Z('lev2', '열쇠 구멍', 'bolt', ...z2(8), [circ(20, 28, b - 62, 925)], e);
+    }
+    const px = X0 + fl + 1.5, pz = h + 5;
+    for (const y of [230, (bot + y1) / 2, y1 - 230]) k.Y('dhin', '경첩', 'bolt', y - 50, y + 50, [circ(7, 20, px, pz)], { e: [0, 0, 340] });
+    return { ids: ['dfr', 'dgs', 'leaf', 'dcore', 'dhin', 'lev2'], kind: 'swing', x: px, z: pz, sg: -1, step: ['문 달기', '문틀을 옆 패널과 물리고 문짝을 경첩 세 개로 답니다.'] };
+  };
+  /* 자동 슬라이딩 도어: 벽 바깥에 레일 커버(110×184)를 달고 문짝이 옆 칸 앞으로 지나간다 */
+  const slide = (k, { X0, X1, T, W, top = 2100 }) => {
+    const h = T / 2, a = X0 - 20, b = X1 + 20, y0 = 19, y1 = 2138, z0 = h + 10, z1 = h + 55, x2 = X1 + W + 20, g = { dr: 1 };
+    const J = [[1, h - 12], [1, h - .6], [22, h - .6], [22, -h + .6], [1, -h + .6], [1, -h + 12]];
+    for (const [x, s] of [[X0, 1], [X1, -1]]) k.Y('dfr', '문틀 1.2T', 'alu', 0, top, [stroke(J.map(([u, v]) => [x + s * u, v]), 1.2)], { e: [0, 0, -260] });
+    k.X('dfr', '문틀 1.2T', 'alu', X0 + 22, X1 - 22, [stroke(J.map(([u, v]) => [v, top - u]), 1.2)], { e: [0, 0, -260] });
+    k.X('opc', '레일 커버 110×184', 'alu', a - 6, x2, [stroke([[h + 1, 2290], [h + 1, 2296.4], [h + 109.4, 2296.4], [h + 109.4, 2112.6], [h + 62, 2112.6], [h + 62, 2126]], 1.4)], { e: [0, 90, 420] });
+    for (const x of [a - 7.4, x2]) k.X('opc', '레일 커버 옆판', 'alu', x, x + 1.4, [rect(h + 1, h + 110, 2112, 2297)], { e: [0, 90, 420] });
+    k.X('opr', '도어 레일', 'steel', a, x2 - 8, [stroke([[h + 2, 2270], [h + 2, 2150], [h + 22, 2150], [h + 22, 2160]], 3)], { e: [0, 60, 120] });
+    k.B('opr', '모터', 'nylon', x2 - 330, x2 - 60, 2192, 2262, h + 30, h + 96, { e: [0, 60, 240] }); k.X('opr', '구동 벨트', 'rubber', a + 60, x2 - 60, [rect(h + 88, h + 92, 2200, 2214), rect(h + 88, h + 92, 2240, 2254)], { e: [0, 60, 240] });
+    for (const x of [a + 160, b - 160]) { k.B('hgr', '문짝 행거', 'steel', x - 45, x + 45, 2139, 2205, h + 30, h + 34, { ...g, e: [0, 0, 240] }); for (const d of [-26, 26]) k.Z('hgr', '행거 바퀴', 'nylon', h + 14, h + 30, [circ(16, 24, x + d, 2181)], { ...g, e: [0, 0, 240] }); }
+    for (const [z, zz, d] of [[z0, z0 + 1.2, 200], [z1 - 1.2, z1, 320]]) k.Z('leaf', '문짝 강판', 'skin', z, zz, [rect(a, b, y0, y0 + 160), rect(a, b, y1 - 160, y1), rect(a, a + 130, y0 + 160, y1 - 160), rect(b - 130, b, y0 + 160, y1 - 160)], { ...g, e: [0, 0, d] });
+    k.Z('leaf', '문짝 뼈대', 'steel', z0 + 1.4, z1 - 1.4, [rect(a + .6, b - .6, y0 + .6, y0 + 28), rect(a + .6, b - .6, y1 - 28, y1 - .6), rect(a + .6, a + 28, y0 + 28, y1 - 28), rect(b - 28, b - .6, y0 + 28, y1 - 28), rect(a + 104, a + 129, y0 + 134, y1 - 134), rect(b - 129, b - 104, y0 + 134, y1 - 134), rect(a + 129, b - 129, y0 + 134, y0 + 159), rect(a + 129, b - 129, y1 - 159, y1 - 134)], { ...g, e: [0, 0, 260] });
+    k.B('dgl', '강화유리', 'glass', a + 122, b - 122, y0 + 152, y1 - 152, (z0 + z1) / 2 - 3, (z0 + z1) / 2 + 3, { ...g, e: [0, 0, 260] });
+    for (const z of [z1 + 40]) { k.Y('lev2', '손잡이', 'bolt', 860, 1260, [circ(11, 24, a + 62, z)], { ...g, e: [0, 0, 400] }); for (const y of [890, 1230]) k.Z('lev2', '손잡이', 'bolt', z1, z, [circ(7, 18, a + 62, y)], { ...g, e: [0, 0, 400] }); }
+    k.B('gid', '하부 이탈 방지기', 'nylon', X1 - 16, X1 + 44, 0, 14, h + 2, h + 92, { e: [0, 0, 260] }); k.Y('gid', '하부 이탈 방지기', 'nylon', 14, 44, [circ(12, 24, X1 + 14, z1 + 14)], { e: [0, 0, 260] });
+    return { ids: ['dfr', 'opc', 'opr', 'hgr', 'leaf', 'dgl', 'lev2', 'gid'], kind: 'slide', dx: X1 - X0 + 20, step: ['자동문 달기', '문틀 위에 레일과 모터를 달고 문짝을 겁니다. 문짝은 벽 바깥을 따라 옆 칸 앞으로 지나갑니다.'] };
+  };
+  const NODOOR = { ids: [], step: null };
+  /* 유리문: 위아래 패치 레일과 바닥 힌지 */
+  const gdoor = (k, { X0, X1, th, top = 2100, tr }) => {
+    const a = X0 + 5, b = X1 - 5, g = { dr: 1 }, px = X0 + 65, zt = th / 2;
+    k.B('dgl', '강화유리 문 ' + th + ' mm', 'glass', a, b, 60, top - 56, -zt, zt, { ...g, e: [0, 0, 260] });
+    for (const [u, v] of [[10, 110], [top - 106, top - 6]]) for (const s of [-1, 1]) k.B('pat', '패치 레일 100', 'alu', a, b, u, v, s > 0 ? zt + .6 : -zt - 12, s > 0 ? zt + 12 : -zt - .6, { ...g, e: [0, 0, 260 + s * 120] });
+    for (const s of [-1, 1]) { k.Y('lev2', '손잡이', 'bolt', 800, 1300, [circ(13, 24, b - 62, s * 52)], { ...g, e: [0, 0, 260 + s * 160] }); for (const y of [860, 1240]) k.Z('lev2', '손잡이', 'bolt', ...(s > 0 ? [zt, 52] : [-52, -zt]), [circ(8, 18, b - 62, y)], { ...g, e: [0, 0, 260 + s * 160] }); }
+    k.Y('dhin', '바닥 힌지 축', 'bolt', -36, 24, [circ(11, 24, px, 0)], { e: [0, -160, 0] }); k.B('dhin', '바닥 힌지', 'steel', X0 + 20, X0 + 300, -42, -1.5, -38, 38, { e: [0, -160, 0] });
+    k.X('dhd', '문 위 가로대', 'alu', X0 - 60, X1 + 60, [stroke([[-20, top + 1], [-20, top + 49], [20, top + 49], [20, top + 1], [-18.6, top + 1]], 1.6)].map(p => p), { e: [0, 60, 0] });
+    if (tr) k.B('glass', '문 위 유리', 'glass', X0 + 1.5, X1 - 1.5, top + 40, tr, -5, 5, { e: [0, 60, 0] });
+    return { ids: ['dhd', 'dhin', 'dgl', 'pat', 'lev2'], kind: 'swing', x: px, z: 0, sg: -1, step: ['유리문 달기', '바닥 힌지를 묻고 유리문을 세운 뒤 손잡이를 답니다.'] };
+  };
+
+  /* 벽 잇기: 다른 벽의 부품을 옮기고 돌린다. xf = [x, z, 회전]. 회전 -90°면 벽 길이 방향이 +z로 간다 */
+  const Q = Math.PI / 2, put = (M, xf, w) => M.parts.map(q => ({ ...q, xf, w }));
+  const bounds = parts => {
+    const b = [1e9, -1e9, 1e9, -1e9];
+    for (const q of parts) { if (q.kind === 'c') continue; const xs = q.kind === 'x' ? [q.a, q.b] : q.polys.flat().map(p => p[0]), zs = q.kind === 'z' ? [q.a, q.b] : q.polys.flat().map(p => q.kind === 'x' ? p[0] : p[1]), [ox, oz, r] = q.xf || [0, 0, 0], [ax, az] = q.at || [0, 0]; for (const x of [Math.min(...xs) + ax, Math.max(...xs) + ax]) for (const z of [Math.min(...zs) + az, Math.max(...zs) + az]) { const X = ox + x * Math.cos(r) + z * Math.sin(r), Z = oz - x * Math.sin(r) + z * Math.cos(r); b[0] = Math.min(b[0], X); b[1] = Math.max(b[1], X); b[2] = Math.min(b[2], Z); b[3] = Math.max(b[3], Z); } }
+    return b;
+  };
+  const JN = { L: '코너 (2-WAY)', T: 'T자 (3-WAY)', X: '십자 (4-WAY)', A: '135° 코너' };
+  const join = (M, others, extra, jt, c, step) => {
+    const parts = [...M.parts, ...others.flatMap(([m, xf], i) => put(m, xf, i + 1)), ...extra], ids = [...new Set(extra.map(q => q.id))];
+    return { ...M, parts, level: 0, jt, box: bounds(parts), steps: [...M.steps, ...(ids.length ? [[...step, ids]] : [])], spec: [...M.spec, ['연결부', JN[c]]] };
+  };
+  const withDoor = (M, d, txt) => { if (!d || !d.kind) return M; return { ...M, door: d, moveName: '문 열기', steps: [...M.steps, [...d.step, d.ids]], spec: [...M.spec, ['문', txt]] }; };
+
   /* 패널 종류별 강판·유리 구간(바닥에서의 높이) */
   const ZONES = {
     AS: b => [['s', b, H]], AG: b => [['g', b, H]],
@@ -801,25 +892,26 @@ const LU = (() => {
   };
 
   /* ---------- SGP ---------- */
-  const sgp = (T, type, ac) => {
-    const k = kit(), sd = T - 25, h = sd / 2, W = 865, J = 10, P = W + J + 10, n = 3, top = H - 12;
+  const sgp1 = (T, type, ac, c = {}) => {
+    const k = kit(), sd = T - 25, h = sd / 2, W = 865, J = 10, P = W + J + 10, n = c.n || 3, top = H - 12, di = c.u ? 1 : -1, gap = c.u ? [di * P + 5, (di + 1) * P - 5] : null, L = n * P, ca = -(c.cl || 0), cb = L + (c.cr || 0);
+    const stud = (x, s) => stroke([[x - s * 22, -h + 10], [x - s * 22, -h + 1.5], [x + s * 22, -h + 1.5], [x + s * 22, h - 1.5], [x - s * 22, h - 1.5], [x - s * 22, h - 10]], 1.2);
     const Z = { A: [['s', 100, top]], B: [['s', 100, 1500], ['g', 1500, top]], C: [['s', 100, 1000], ['g', 1000, 1950], ['s', 1950, top]], D: [['g', 100, top]] };
-    k.X('base', '베이스 채널 STL 1.0T', 'steel', 0, n * P, [stroke([[-h, 100], [-h, .5], [h, .5], [h, 100]], 1.2)], { e: [0, -160, 0] });
-    for (let x = 150; x < n * P; x += 600) k.Y('pin', '힐티 핀', 'bolt', -28, 6, [circ(3, 12, x, 0)], { e: [0, 140, 0] });
-    k.X('top', '상부 채널 STL 0.8T', 'steel', 0, n * P, [stroke([[-h, H - 38], [-h, H - .5], [h, H - .5], [h, H - 38]], 1.2)], { e: [0, 160, 0] });
+    for (const [a, b] of segs(ca, cb, gap)) k.X('base', '베이스 채널 STL 1.0T', 'steel', a, b, [stroke([[-h, 100], [-h, .5], [h, .5], [h, 100]], 1.2)], { e: [0, -160, 0] });
+    for (let x = 150; x < n * P; x += 600) if (out(x, gap)) k.Y('pin', '힐티 핀', 'bolt', -28, 6, [circ(3, 12, x, 0)], { e: [0, 140, 0] });
+    k.X('top', '상부 채널 STL 0.8T', 'steel', ca, cb, [stroke([[-h, H - 38], [-h, H - .5], [h, H - .5], [h, H - 38]], 1.2)], { e: [0, 160, 0] });
     for (let i = 0; i <= n; i++) {
       const x = i * P;
-      if (i > 0) k.Y('stud', `스터드 ${sd}×45×0.8T`, 'steel', 4, H - 4, [stroke([[x - 22, -h + 10], [x - 22, -h + 1.5], [x + 22, -h + 1.5], [x + 22, h - 1.5], [x - 22, h - 1.5], [x - 22, h - 10]], 1.2)], { e: [0, 0, 0] });
+      if (i > 0 || c.sl) k.Y('stud', `스터드 ${sd}×45×0.8T`, 'steel', 4, H - 4, [stud(i ? x : 23, i ? 1 : -1)], { e: [0, 0, 0] });
       if (i > 0 && i < n) for (const s of [-1, 1]) {
         k.Y('rub', '조인트 고무 8×11', 'rubber', 100, top, [rect(x - 4, x + 4, s * h, s * (h + 7))], { e: [0, 0, s * 300] });
         k.Y('pvc', 'PVC 커버', 'pvc', 100, top, [rect(x - 5, x + 5, s * (h + 7), s * (h + 11.6))], { e: [0, 0, s * 380] });
       }
     }
     for (let i = 0; i < n; i++) {
-      const ty = i === 1 ? type : i === 0 ? type : 'A', x0 = i * P + (i ? 5 : 0), x1 = (i + 1) * P - 5;
-      for (const [q, a, b] of Z[ty]) {
+      const ty = i < 2 ? type : 'A', x0 = i * P + (i || c.sl ? 5 : 0), x1 = (i + 1) * P - 5;
+      for (const [q, a, b] of i === di ? [['s', 2100, top]] : Z[ty]) {
         if (q === 's') {
-          k.B('wool', ac ? '미네랄울 100K·압축 허니컴(차음형)' : '글라스울 24K-40T', ac ? 'mineral' : 'wool', i * P + (i ? 24 : 0), (i + 1) * P - 24, a === 100 ? 6 : a + 30, b - (b === top ? 26 : 30), -h + 3, h - 3, { p: i });
+          k.B('wool', ac ? '미네랄울 100K·압축 허니컴(차음형)' : '글라스울 24K-40T', ac ? 'mineral' : 'wool', i * P + (i ? 24 : c.sl ? 46 : 0), (i + 1) * P - 24, a === 100 ? 6 : a + 30, b - (b === top ? 26 : 30), -h + 3, h - 3, { p: i });
           for (const s of [-1, 1]) {
             k.B('gyp', '석고보드 12.5T', 'gyp', x0, x1, a, b, s * h, s * (h + 12), { p: i, e: [0, 0, s * 130] });
             k.B('skin', 'PCM 강판 0.5T', 'skin', x0, x1, a, b, s * (h + 12), s * (h + 12.8), { p: i, e: [0, 0, s * 230] });
@@ -832,7 +924,8 @@ const LU = (() => {
         }
       }
     }
-    return { parts: k.parts, L: n * P, H, T, ceil: H, steps: [
+    const d = c.u ? swing(k, { X0: gap[0], X1: gap[1], T, fl: 32, lt: 40, bot: 7 }) : null;
+    return withDoor({ parts: k.parts, L: n * P, H, T, W: P, n, ceil: H, steps: [
       ['바닥 채널 고정', '베이스 채널을 먹줄에 맞춰 놓고 힐티 핀으로 고정합니다.', ['base', 'pin']],
       ['상부 채널 고정', '천장 M-BAR에 상부 채널을 고정합니다.', ['top']],
       ['스터드 세우기', `패널 폭에 맞춰 ${P} mm 간격으로 스터드를 세웁니다.`, ['stud']],
@@ -840,24 +933,39 @@ const LU = (() => {
       ['석고보드와 창틀', '양쪽에 석고보드를 대고, 유리 구간에는 창틀을 끼웁니다.', ['gyp', 'frame', 'glass', 'caulk']],
       ['강판 덮기', 'PCM 강판을 덮습니다. 아래 100 mm는 걸레받이로 남습니다.', ['skin']],
       ['조인트 마감', '10 mm 줄눈에 고무를 넣고 PVC 커버로 덮습니다.', ['rub', 'pvc']]],
-      spec: [['두께', `${T} mm`], ['스터드', `${sd}×45×0.8T`], ['보드', '석고보드 12.5T 양면'], ['강판', 'PCM 0.5T'], ['패널 피치', `${P} mm (패널 865 + 줄눈)`], ['걸레받이', '100 mm']] };
+      spec: [['두께', `${T} mm`], ['스터드', `${sd}×45×0.8T`], ['보드', '석고보드 12.5T 양면'], ['강판', 'PCM 0.5T'], ['패널 피치', `${P} mm (패널 865 + 줄눈)`], ['걸레받이', '100 mm']] }, d, '여닫이, 문짝 805 mm, 문틀 1.2T');
   };
+  /* 석고·강판 벽의 코너와 T자: 절곡 채널로 모서리를 덮는다 */
+  const gypJoin = (mk, T, sd, pitch) => (c, u) => {
+    const h = T / 2, off = (T - sd) / 2, k = kit(), step = [c === 'L' ? '모서리 덮기' : '벽 맞대기', c === 'L' ? '두 벽의 끝 스터드를 맞대고 절곡한 코너 채널로 바깥 모서리를 덮습니다.' : '지나가는 벽에 채널을 대고 갈라지는 벽을 맞댑니다.'];
+    if (c === 'L') {
+      const M = mk({ n: 3, u, cr: h + sd / 2, ok: T }), L = M.L, B = mk({ n: 2, sl: 1, cl: off, ol: T, plain: 1 });
+      k.Y('post', '코너 채널 0.5T', 'skin', 100, H - 12, [stroke([[L - 1, -h + 14], [L - 1, -h + .4], [L + T - .4, -h + .4], [L + T - .4, h + 1], [L + T - 14, h + 1]], .9)], { e: [160, 0, -160] });
+      k.Y('post', '안쪽 코너 앵글 30×30', 'alu', 100, H - 12, [stroke([[L - 30, h + .8], [L - .8, h + .8], [L - .8, h + 30]], 1.2)], { e: [-80, 0, 80] });
+      return join(M, [[B, [L + h, h, -Q]]], k.parts, [L + h, 0], c, step);
+    }
+    const M = mk({ n: 4, u }), x = pitch * 3.5, B = mk({ n: 2, sl: 1, cl: off, plain: 1, st: 1 }), xf = [x, h, -Q];
+    k.Y('post', 'T자 채널', 'alu', 100, H - 12, [stroke([[30, -h - .8], [.8, -h - .8], [.8, h + .8], [30, h + .8]], 1.2)], { xf, w: 1, e: [-60, 0, 0] });
+    return join(M, [[B, xf]], k.parts, [x, 0], c, step);
+  };
+  const sgp = (T, type, ac, c, u) => { const mk = q => sgp1(T, q.plain ? 'A' : type, ac, q); return c && c !== 'I' ? gypJoin(mk, T, T - 25, 885)(c, u) : mk({ u }); };
 
   /* ---------- LSP ---------- */
-  const lsp = (T, type) => {
-    const k = kit(), wall = T === 55, sd = { 75: 50, 100: 50, 125: 75, 55: 42 }[T], lay = T === 100 || T === 125 ? 2 : 1, h = sd / 2, n = 3, P = PW, top = H - 4, sides = wall ? [1] : [-1, 1];
+  const lsp1 = (T, type, c = {}) => {
+    const k = kit(), wall = T === 55, sd = { 75: 50, 100: 50, 125: 75, 55: 42 }[T], lay = T === 100 || T === 125 ? 2 : 1, h = sd / 2, n = c.n || 3, P = PW, top = H - 4, sides = wall ? [1] : [-1, 1], di = c.u ? 1 : -1, gap = c.u ? [di * P + 1, (di + 1) * P - 1] : null, L = n * P, ca = -(c.cl || 0), cb = L + (c.cr || 0);
+    const stud = (x, s) => stroke([[x - s * 22, -h + 10], [x - s * 22, -h + 1.5], [x + s * 22, -h + 1.5], [x + s * 22, h - 1.5], [x - s * 22, h - 1.5], [x - s * 22, h - 10]], 1.2);
     const Z = { A: [['s', 100, top]], B: [['s', 100, 1600], ['g', 1600, top]], C: [['s', 100, 1000], ['g', 1000, 1900], ['s', 1900, top]] };
     if (wall) k.B('conc', '건물 벽체', 'conc', 0, n * P, 0, H, -h - 90, -h - 1, { e: [0, 0, -160], fix: 1 });
-    k.X('base', '바닥 찬넬 45×1mm', 'steel', 0, n * P, [stroke([[-h, 45], [-h, .5], [h, .5], [h, 45]], 1.2)], { e: [0, -160, 0] });
-    for (const s of sides) k.X('skirt', '걸레받이 받침 100', 'alu', 0, n * P, [stroke([[s * h, 96], [s * (h + lay * 12.5 - 2), 96], [s * (h + lay * 12.5 - 2), 2]], 1.2)], { e: [0, -60, s * 160] });
-    k.X('top', '상부 찬넬 45×0.5mm', 'steel', 0, n * P, [stroke([[-h, H - 45], [-h, H - .5], [h, H - .5], [h, H - 45]], 1.2)], { e: [0, 160, 0] });
-    for (let x = 300; x < n * P; x += 600) k.Y('pin', '콘크리트 못 @600', 'bolt', -28, 6, [circ(3, 12, x, 0)], { e: [0, 140, 0] });
-    for (let i = 1; i <= n; i++) k.Y('stud', `스터드 ${sd}×45×0.8T`, 'steel', 4, H - 4, [stroke([[i * P - 22, -h + 10], [i * P - 22, -h + 1.5], [i * P + 22, -h + 1.5], [i * P + 22, h - 1.5], [i * P - 22, h - 1.5], [i * P - 22, h - 10]], 1.2)], {});
+    for (const [a, b] of segs(ca, cb, gap)) k.X('base', '바닥 찬넬 45×1mm', 'steel', a, b, [stroke([[-h, 45], [-h, .5], [h, .5], [h, 45]], 1.2)], { e: [0, -160, 0] });
+    for (const s of sides) for (const [a, b] of segs(s < 0 ? -(c.ol || 0) : 0, L + (s < 0 ? c.ok || 0 : 0), gap)) k.X('skirt', '걸레받이 받침 100', 'alu', a, b, [stroke([[s * h, 96], [s * (h + lay * 12.5 - 2), 96], [s * (h + lay * 12.5 - 2), 2]], 1.2)], { e: [0, -60, s * 160] });
+    k.X('top', '상부 찬넬 45×0.5mm', 'steel', ca, cb, [stroke([[-h, H - 45], [-h, H - .5], [h, H - .5], [h, H - 45]], 1.2)], { e: [0, 160, 0] });
+    for (let x = 300; x < n * P; x += 600) if (out(x, gap)) k.Y('pin', '콘크리트 못 @600', 'bolt', -28, 6, [circ(3, 12, x, 0)], { e: [0, 140, 0] });
+    for (let i = c.sl ? 0 : 1; i <= n; i++) k.Y('stud', `스터드 ${sd}×45×0.8T`, 'steel', 4, H - 4, [stud(i ? i * P : 23, i ? 1 : -1)], {});
     for (let i = 0; i < n; i++) {
       const ty = i < 2 ? type : 'A', x0 = i * P, x1 = (i + 1) * P;
-      for (const [q, a, b] of (Z[ty] || Z.A)) {
+      for (const [q, a, b] of i === di ? [['s', 2100, top]] : (Z[ty] || Z.A)) {
         if (q === 's') {
-          k.B('wool', '글라스울 24K-50T', 'wool', x0 + (i ? 24 : 0), x1 - 24, a === 100 ? 6 : a + 30, b - 30, -h + 3, h - 3, { p: i });
+          k.B('wool', '글라스울 24K-50T', 'wool', x0 + (i ? 24 : c.sl ? 46 : 0), x1 - 24, a === 100 ? 6 : a + 30, b - 30, -h + 3, h - 3, { p: i });
           for (const s of sides) {
             if (lay === 2) k.B('gyp1', '석고보드 12.5T (안쪽)', 'gyp', x0 + 1, x1 - 1, a, b, s * h, s * (h + 12.3), { p: i, e: [0, 0, s * 110] });
             const z = h + (lay - 1) * 12.5;
@@ -873,33 +981,36 @@ const LU = (() => {
         }
       }
     }
-    return { parts: k.parts, L: n * P, H, T: wall ? 60 : T, ceil: H, steps: [
+    const d = c.u ? swing(k, { X0: gap[0], X1: gap[1], T, fl: 30, lt: 45 }) : null;
+    return withDoor({ parts: k.parts, L: n * P, H, T: wall ? 60 : T, W: P, n, ceil: H, steps: [
       ['바닥·상부 찬넬', '바닥은 콘크리트 못(600 간격), 천장은 피스로 찬넬을 고정합니다.', ['conc', 'base', 'pin', 'top']],
       ['스터드 세우기', '900 mm 간격으로 스터드를 세웁니다.', ['stud']],
       ['단열재 채우기', '글라스울 24K를 채웁니다.', ['wool']],
       ...(lay === 2 ? [['안쪽 석고보드', '일반 석고보드 한 겹을 먼저 붙입니다.', ['gyp1']]] : []),
       ['LSP 패널과 숨은 피스', '강판과 석고보드가 붙은 패널을 대고 끝단에 피스를 박습니다. 다음 패널이 그 위를 덮어 피스가 보이지 않습니다.', ['gyp', 'skin', 'screw', 'frame', 'glass']],
       ['걸레받이', '아래 100 mm를 걸레받이로 마감합니다.', ['skirt']]],
-      spec: [['두께', `${T} mm`], ['패널', '석고보드 12.5T + 컬러강판 0.5T'], ['스터드', `${sd}×45×0.8T`], ['석고보드', lay === 2 ? '한쪽에 2겹' : '한쪽에 1겹'], ['패널 폭', '900 mm'], ['이음', '겹침 이음, 피스 숨김']] };
+      spec: [['두께', `${T} mm`], ['패널', '석고보드 12.5T + 컬러강판 0.5T'], ['스터드', `${sd}×45×0.8T`], ['석고보드', lay === 2 ? '한쪽에 2겹' : '한쪽에 1겹'], ['패널 폭', '900 mm'], ['이음', '겹침 이음, 피스 숨김']] }, d, '여닫이, 문짝 두께 45 mm');
   };
+  const lsp = (T, type, c, u) => { const mk = q => lsp1(T, q.plain ? 'A' : type, q); return T !== 55 && c && c !== 'I' ? gypJoin(mk, T, { 75: 50, 100: 50, 125: 75 }[T], PW)(c, u) : mk({ u: T === 55 ? 0 : u }); };
 
   /* ---------- 프리미엄 3종(60T/80T 강판 패널) ---------- */
-  const prem = (kind, T, type) => {
-    const k = kit(), n = 3, h = T / 2, W = kind === 'prem' ? 1000 : 1000, L = n * W, by = kind === 'clip' ? 70 : 100, gap = 32, topY = H - gap, lv = { lv: 1 };
+  const prem1 = (kind, T, type, c = {}) => {
+    const k = kit(), n = c.n || 3, h = T / 2, W = 1000, L = n * W, di = c.u ? c.di ?? 1 : -1, gap = c.u ? [di * W + 28.5, (di + 1) * W - 28.5] : null, X3 = (...q) => { for (const [a, b] of segs(q[3], q[4], gap)) k.X(q[0], q[1], q[2], a, b, q[5], q[6]); }, by = kind === 'clip' ? 70 : 100, topY = H - 32, lv = { lv: 1 };
+    const vert = (x, s) => [stroke([[x + s * 28, -h + 14], [x + s * 28, -h + 2], [x + s * 24, -h + 2]], 1.6), stroke([[x + s * 28, -h + 14], [x + s * 14, -h + 14], [x + s * 14, h - 14], [x + s * 28, h - 14]], 1.6), stroke([[x + s * 28, h - 14], [x + s * 28, h - 2], [x + s * 24, h - 2]], 1.6)];
     /* 바닥 */
     if (kind === 'clip') {
-      k.X('inner', '이너 베이스 찬넬', 'char', 0, L, [stroke([[-h + 4, 26], [-h + 4, 1], [h - 4, 1], [h - 4, 26]], 1.6), stroke([[-13, 1], [-13, 17], [13, 17], [13, 1]], 1.6)], { e: [0, -170, 0], lv: 1 });
-      k.X('outer', '아웃 베이스 찬넬', 'char', 0, L, [stroke([[-h + 1, 8], [-h + 1, by - 1], [-15, by - 1], [-15, by - 22], [15, by - 22], [15, by - 1], [h - 1, by - 1], [h - 1, 8]], 1.6)], { e: [0, -60, 0] });
+      X3('inner', '이너 베이스 찬넬', 'char', 0, L, [stroke([[-h + 4, 26], [-h + 4, 1], [h - 4, 1], [h - 4, 26]], 1.6), stroke([[-13, 1], [-13, 17], [13, 17], [13, 1]], 1.6)], { e: [0, -170, 0], lv: 1 });
+      X3('outer', '아웃 베이스 찬넬', 'char', 0, L, [stroke([[-h + 1, 8], [-h + 1, by - 1], [-15, by - 1], [-15, by - 22], [15, by - 22], [15, by - 1], [h - 1, by - 1], [h - 1, 8]], 1.6)], { e: [0, -60, 0] });
     } else {
-      k.X('inner', '바닥 채널', 'char', 0, L, [stroke([[-h + 5, 34], [-h + 5, 1], [h - 5, 1], [h - 5, 34]], 1.6)], { e: [0, -170, 0], lv: 1 });
-      k.X('outer', '베이스 채널', 'char', 0, L, [stroke([[-h + 1, 12], [-h + 1, by - 1], [h - 1, by - 1], [h - 1, 12]], 1.4)], { e: [0, -60, 0] });
-      k.X('ret', '베이스 리테이너 클립', 'pvc', 0, L, [stroke([[-20, by + 9], [-14, by + 2], [14, by + 2], [20, by + 9]], 2)], { e: [0, -20, 0] });
+      X3('inner', '바닥 채널', 'char', 0, L, [stroke([[-h + 5, 34], [-h + 5, 1], [h - 5, 1], [h - 5, 34]], 1.6)], { e: [0, -170, 0], lv: 1 });
+      X3('outer', '베이스 채널', 'char', 0, L, [stroke([[-h + 1, 12], [-h + 1, by - 1], [h - 1, by - 1], [h - 1, 12]], 1.4)], { e: [0, -60, 0] });
+      X3('ret', '베이스 리테이너 클립', 'pvc', 0, L, [stroke([[-20, by + 9], [-14, by + 2], [14, by + 2], [20, by + 9]], 2)], { e: [0, -20, 0] });
     }
-    for (let i = 0; i < n; i++) for (const f of [.12, .88]) leveler(k, (i + f) * W, 4, by - 2, lv);
+    for (let i = 0; i < n; i++) if (i !== di) for (const f of [.12, .88]) leveler(k, (i + f) * W, 4, by - 2, lv);
     /* 천장 */
     k.X('ceil', 'AL 천장 채널', 'alu', 0, L, [stroke([[-11, H - 66], [-11, H - .8], [11, H - .8], [11, H - 66]], 1.4), stroke([[-10, H - 16], [10, H - 16]], 1.4)], { e: [0, 170, 0] });
     for (let i = 0; i < n; i++) {
-      const x0 = i * W + (i ? 28.5 : 0), x1 = (i + 1) * W - (i < n - 1 ? 28.5 : 0), ty = i < 2 ? type : 'AS', zs = ZONES[ty](by).map(z => [z[0], z[1], Math.min(z[2], topY)]);
+      const x0 = i * W + (i ? 28.5 : 0), x1 = (i + 1) * W - (i < n - 1 ? 28.5 : 0), ty = i < 2 ? type : 'AS', zs = (i === di ? [['s', 2100, H]] : ZONES[ty](by)).map(z => [z[0], z[1], Math.min(z[2], topY)]);
       for (const s of [-1, 1]) k.X('tre', '상부 보강재', 'steel', x0, x1, [stroke([[s * (h - 1.5), topY - 82], [s * (h - 1.5), topY - 2], [s * 14, topY - 2], [s * 14, topY - 40]], 1.4)], { p: i, e: [0, 60, 0] });
       zs.forEach(([q, a, b], j) => {
         const ta = j === 0 ? 0 : 0;
@@ -917,77 +1028,119 @@ const LU = (() => {
         }
       });
       /* 세로 조인트 */
+      for (const [x, s] of [...(i === n - 1 && c.re ? [[L + 23, -1]] : []), ...(i === 0 && c.le ? [[-23, 1]] : [])]) k.Y('vert', 'AL 세로 프레임', 'alu', by, topY, vert(x, s), { e: [s * 60, 0, 0] });
       if (i < n - 1) {
         const x = (i + 1) * W, y0 = by, y1 = topY;
-        for (const s of [-1, 1]) k.Y('vert', 'AL 세로 프레임', 'alu', y0, y1, [stroke([[x + s * 28, -h + 14], [x + s * 28, -h + 2], [x + s * 24, -h + 2]], 1.6), stroke([[x + s * 28, -h + 14], [x + s * 14, -h + 14], [x + s * 14, h - 14], [x + s * 28, h - 14]], 1.6), stroke([[x + s * 28, h - 14], [x + s * 28, h - 2], [x + s * 24, h - 2]], 1.6)], { e: [s * 60, 0, 0] });
+        for (const s of [-1, 1]) k.Y('vert', 'AL 세로 프레임', 'alu', y0, y1, vert(x, s), { e: [s * 60, 0, 0] });
         if (kind === 'plus') k.Y('key', '정션 키', 'rubber', y0, y1, [[[x - 13, -5], [x - 7, -11], [x, -6], [x + 7, -11], [x + 13, -5], [x + 8, 0], [x + 13, 5], [x + 7, 11], [x, 6], [x - 7, 11], [x - 13, 5], [x - 8, 0]]], { e: [0, 260, 0] });
         else if (kind === 'prem') k.Y('key', '조인트 각관', 'steel', y0, y1, [stroke([[x - 11, -11], [x + 11, -11], [x + 11, 11], [x - 11, 11], [x - 11, -9.5]], 1.6)], { e: [0, 260, 0] });
         if (kind !== 'plus') for (const s of [-1, 1]) for (let y = by + 160; y < y1; y += 420) k.B('clip', '포인트 클립', 'red', x - 10, x + 10, y, y + 40, s * (h - 15), s * (h - 6), { e: [0, 0, s * 130] });
         for (const s of [-1, 1]) k.Y('cap', kind === 'prem' ? '스틸 캡' : 'AL 포스트 캡', 'skin', y0, y1, [stroke([[x - 22, s * (h - 9)], [x - 25, s * (h - 1)], [x - 28, s * (h - .8)], [x + 28, s * (h - .8)], [x + 25, s * (h - 1)], [x + 22, s * (h - 9)]].filter((_, j) => j !== 1 && j !== 4), 1.4)], { e: [0, 0, s * 260] });
       }
     }
-    return { parts: k.parts, L, H, T, ceil: H, level: 20, steps: [
+    const d = c.u === 1 ? swing(k, { X0: gap[0], X1: gap[1], T, fl: 22.5, bot: 9 }) : c.u === 2 ? slide(k, { X0: gap[0], X1: gap[1], T, W }) : null;
+    return withDoor({ parts: k.parts, L, H, T, W, n, ceil: H, level: d ? 0 : 20, steps: [
       [kind === 'clip' ? '이너 베이스 놓기' : '바닥 채널 놓기', '바닥에 구멍을 거의 내지 않고 놓습니다.', ['inner']],
       ['천장 채널 고정', 'AL 천장 채널을 천장에 고정합니다. 패널 윗면은 채널에 물리기만 합니다.', ['ceil']],
       ['레벨러와 베이스', '레벨러 볼트로 높이를 맞춘 뒤 베이스 채널을 얹습니다.', ['lev', 'levn', 'outer', 'ret']],
       ['패널 세우기', '공장에서 만든 패널을 상부 채널에 끼우고 베이스에 내려놓습니다.', ['core', 'skin', 'tre', 'glass', 'gfr', 'gsk', 'vert']],
       [kind === 'plus' ? '정션 키 끼우기' : '클립으로 잇기', kind === 'plus' ? '양쪽 세로 프레임 사이에 정션 키를 끼워 잇습니다.' : '포인트 클립으로 옆 패널과 잇습니다.', ['key', 'clip']],
       ['캡 덮기', '57 mm 폭 캡을 눌러 끼워 조인트를 덮습니다.', ['cap']]],
-      spec: [['두께', `${T} mm`], ['강판', `PCM ${T === 80 ? '0.8' : '0.7'}T`], ['조인트', { prem: '각관 + 클립, 57 mm 캡', clip: '포인트 클립 + AL 포스트 캡 57 mm', plus: '정션 키 + AL 캡 57 mm' }[kind]], ['베이스 높이', `${by} mm`], ['천장 여유', '32 mm'], ['높이 조절', '하부 ±20 mm']] };
+      spec: [['두께', `${T} mm`], ['강판', `PCM ${T === 80 ? '0.8' : '0.7'}T`], ['조인트', { prem: '각관 + 클립, 57 mm 캡', clip: '포인트 클립 + AL 포스트 캡 57 mm', plus: '정션 키 + AL 캡 57 mm' }[kind]], ['베이스 높이', `${by} mm`], ['천장 여유', '32 mm'], ['높이 조절', '하부 ±20 mm']] }, d, c.u === 2 ? '자동 슬라이딩, 레일 커버 110×184' : '여닫이, 문짝 892×2064×45');
+  };
+  /* 포스트로 잇기: 기둥은 벽 두께와 같은 사각, 벽이 없는 면은 캡으로 덮는다 */
+  const prem = (kind, T, type, c, u) => {
+    if (!c || c === 'I') return prem1(kind, T, type, { u });
+    const two = c === 'T' || c === 'X', h = T / 2, by = kind === 'clip' ? 70 : 100, y0 = by, y1 = H - 32, k = kit();
+    const M = prem1(kind, T, type, { n: two ? 2 : 3, re: 1, u, di: two ? 0 : 1 }), L = M.L, br = n => prem1(kind, T, 'AS', { n, le: 1 });
+    const loop = (p, t) => stroke([...p, [p[0][0] + (p[1][0] - p[0][0]) * .02, p[0][1] + (p[1][1] - p[0][1]) * .02]], t);
+    const base = (p, a, b, m) => k.Y('post', m, 'char', a, b, [p], { e: [0, -60, 0] });
+    if (c === 'A') {
+      const t8 = Math.tan(Math.PI / 8), a = h * t8 + 14, C = [L + a, 0], r = Math.SQRT1_2, d = [r, r], N = [r, -r], S = [C[0] + a * d[0], a * d[1]];
+      const side = (o, s) => [[L + 1, -s * o], [C[0] + s * o * t8, -s * o], [S[0] + s * o * N[0] - d[0], S[1] + s * o * N[1] - d[1]]];
+      const i = h - 9.7, A = side(i, 1), B = side(i, -1);
+      k.Y('post', '135° 포스트', 'alu', y0, y1, [loop([...A, ...B.slice().reverse()], 1.6)], { e: [0, 260, 0] }); base([...side(h - 1, 1), ...side(h - 1, -1).reverse()], 0, by - 1, '포스트 받침');
+      for (const s of [1, -1]) { const q = side(h - .8, s), w = side(h - 8, s); k.Y('pcap', '135° 포스트 캡', 'skin', y0, y1, [stroke([[w[0][0] + 5, w[0][1]], [q[0][0] + .8, q[0][1]], q[1], [q[2][0] - d[0] * .8, q[2][1] - d[1] * .8], [w[2][0] - d[0] * 5, w[2][1] - d[1] * 5]], 1.4)], { e: [s * 90, 0, -s * 220] }); }
+      return join(M, [[br(2), [S[0], S[1], -Math.PI / 4]]], k.parts, [C[0], 0], c, ['포스트로 잇기', '꺾인 포스트에 양쪽 패널을 클립으로 물리고 캡을 덮습니다.']);
+    }
+    const cx = L + h, i = h - 9.7, w = (T - 3) / 2;
+    k.Y('post', `포스트 ${T}×${T}`, 'alu', y0, y1, [loop([[cx - i, -i], [cx + i, -i], [cx + i, i], [cx - i, i]], 1.6)], { e: [0, 260, 0] }); base(rect(cx - h + 1, cx + h - 1, -h + 1, h - 1), 0, by - 1, '포스트 받침');
+    for (const [nx, nz] of c === 'L' ? [[0, -1], [1, 0]] : c === 'T' ? [[0, -1]] : []) {
+      const at = (u, v) => [cx + nx * v - nz * u, nz * v + nx * u], e = [nx * 260, 0, nz * 260];
+      k.Y('pcap', `포스트 캡 ${T - 3} mm`, 'skin', y0, y1, [stroke([at(-w + 6, h - 9), at(-w, h - .8), at(w, h - .8), at(w - 6, h - 9)], 1.4)], { e });
+      for (let y = by + 160; y < y1; y += 420) k.Y('pclip', '포인트 클립', 'red', y, y + 40, [[at(-10, h - 9.4), at(10, h - 9.4), at(10, h - 4), at(-10, h - 4)]], { e: e.map(v => v / 2) });
+    }
+    const o = [[br(2), [cx, h, -Q]]]; if (two) o.push([br(1), [L + T, 0, 0]]); if (c === 'X') o.push([br(2), [cx, -h, Q]]);
+    return join(M, o, k.parts, [cx, 0], c, ['포스트로 잇기', c === 'X' ? '사각 포스트의 네 면에 패널을 클립으로 물립니다.' : '사각 포스트에 패널을 클립으로 물리고, 남은 면은 캡으로 덮습니다.']);
   };
 
   /* ---------- 알파 80 : 도면의 이너/아우터 베이스·글라스 채널·사이드 비드 ---------- */
-  const a80 = dbl => {
-    const k = kit(), n = 4, W = 900, L = n * W;
+  const a80x = (dbl, c = {}) => {
+    const k = kit(), n = c.n || 4, W = 900, L = n * W, di = c.u ? 1 : -1, gap = c.u ? [di * W, (di + 1) * W] : null, R = L + (c.cr || 0), X3 = (...q) => { for (const [a, b] of segs(q[3], q[4], gap)) k.X(q[0], q[1], q[2], a, b, q[5], q[6]); }, gl = z => c.gl ? c.gl(z) : 0, gr = z => c.gr ? c.gr(z) : 0;
     const bd = [stroke([[-38.2, 79], [-38.2, 106.4], [-8.5, 106.4], [-8.5, 95.2], [-38.2, 95.2]], 1.3), stroke([[-23.4, 95.8], [-23.4, 105.8]], 1.2), stroke([[-14, 92], [-17.5, 92], [-17.5, 79]], 1.1)];
     const bd2 = [stroke([[-38.2, 79], [-38.2, 84]], 1.3), stroke([[-20, 79], [-20, 106.4], [20, 106.4], [20, 79]], 1.3)];
     const beads = dbl ? [bd2] : [bd, bd.map(p => flip(p))], zs = dbl ? [-29, 29] : [0], up2 = p => up(p, H + 29, -1).reverse();
-    k.X('inner', '이너 베이스', 'alu', 0, L, [stroke([[-37.7, 32], [-37.7, .6], [37.7, .6], [37.7, 32]], 1.3), stroke([[-14, 1], [-14, 12], [14, 12], [14, 1]], 1.2)], { e: [0, -170, 0], lv: 1 });
-    k.X('outer', '아우터 베이스', 'alu', 0, L, [stroke([[-39, 5], [-39, 49.4], [-15, 49.4], [-15, 30], [15, 30], [15, 49.4], [39, 49.4], [39, 5]], 1.3)], { e: [0, -80, 0] });
-    k.X('gch', '하부 글라스 채널', 'alu', 0, L, [stroke([[-38.2, 52], [-38.2, 78], [38.2, 78], [38.2, 52]], 1.3)], { e: [0, 0, 0] });
-    k.X('tch', '상부 천장 채널', 'alu', 0, L, [stroke([[-35.8, H - 28], [-35.8, H - .7], [35.8, H - .7], [35.8, H - 28]], 1.3)], { e: [0, 190, 0] });
-    k.X('tgc', '상부 글라스 채널', 'alu', 0, L, [stroke([[-33.2, H - 15], [-33.2, H - 39.5], [33.2, H - 39.5], [33.2, H - 15]], 1.2), stroke([[-37.5, H - 41], [-37.5, H - 49], [37.5, H - 49], [37.5, H - 41]], 1.2)], { e: [0, 100, 0] });
-    for (let i = 0; i < n; i++) for (const f of [.12, .88]) leveler(k, (i + f) * W, 2, 48, { lv: 1 });
-    beads.forEach((b, j) => { const s = dbl ? 0 : j ? 1 : -1; k.X('bead', '하부 사이드 비드', 'alu', 0, L, b, { e: [0, 40, s * 130] }); k.X('bead', '상부 사이드 비드', 'alu', 0, L, b.map(up2), { e: [0, -40, s * 130] }); });
+    X3('inner', '이너 베이스', 'alu', 0, R, [stroke([[-37.7, 32], [-37.7, .6], [37.7, .6], [37.7, 32]], 1.3), stroke([[-14, 1], [-14, 12], [14, 12], [14, 1]], 1.2)], { e: [0, -170, 0], lv: 1 });
+    X3('outer', '아우터 베이스', 'alu', 0, R, [stroke([[-39, 5], [-39, 49.4], [-15, 49.4], [-15, 30], [15, 30], [15, 49.4], [39, 49.4], [39, 5]], 1.3)], { e: [0, -80, 0] });
+    X3('gch', '하부 글라스 채널', 'alu', 0, R, [stroke([[-38.2, 52], [-38.2, 78], [38.2, 78], [38.2, 52]], 1.3)], { e: [0, 0, 0] });
+    k.X('tch', '상부 천장 채널', 'alu', 0, R, [stroke([[-35.8, H - 28], [-35.8, H - .7], [35.8, H - .7], [35.8, H - 28]], 1.3)], { e: [0, 190, 0] });
+    k.X('tgc', '상부 글라스 채널', 'alu', 0, R, [stroke([[-33.2, H - 15], [-33.2, H - 39.5], [33.2, H - 39.5], [33.2, H - 15]], 1.2), stroke([[-37.5, H - 41], [-37.5, H - 49], [37.5, H - 49], [37.5, H - 41]], 1.2)], { e: [0, 100, 0] });
+    for (let i = 0; i < n; i++) if (i !== di) for (const f of [.12, .88]) leveler(k, (i + f) * W, 2, 48, { lv: 1 });
+    beads.forEach((b, j) => { const s = dbl ? 0 : j ? 1 : -1; X3('bead', '하부 사이드 비드', 'alu', 0, R, b, { e: [0, 40, s * 130] }); k.X('bead', '상부 사이드 비드', 'alu', 0, R, b.map(up2), { e: [0, -40, s * 130] }); });
     for (const z of zs) {
-      for (const s of [-1, 1]) { k.X('gsk', '글레이징 고무', 'rubber', 0, L, [rect(z + s * 5, z + s * 8, 96, 107), rect(z + s * 5, z + s * 8, H - 78, H - 67)], { e: [0, 0, s * 60] }); }
+      for (const s of [-1, 1]) { X3('gsk', '글레이징 고무', 'rubber', 0, L, [rect(z + s * 5, z + s * 8, 96, 107)], { e: [0, 0, s * 60] }); k.X('gsk', '글레이징 고무', 'rubber', 0, L, [rect(z + s * 5, z + s * 8, H - 78, H - 67)], { e: [0, 0, s * 60] }); }
       for (let i = 0; i < n; i++) {
-        k.B('glass', '강화유리 10 mm', 'glass', i * W + 1.5, (i + 1) * W - 1.5, 82, H - 53, z - 5, z + 5, { p: i, e: [0, 0, z ? Math.sign(z) * 90 : 0] });
-        if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', 107, H - 78, [[[i * W - 6, z - 6.5], [i * W + 6, z - 6.5], [i * W + 1.4, z - 4.5], [i * W + 1.4, z + 4.5], [i * W + 6, z + 6.5], [i * W - 6, z + 6.5], [i * W - 1.4, z + 4.5], [i * W - 1.4, z - 4.5]]], { e: [0, 0, 0] });
+        k.B('glass', '강화유리 10 mm', 'glass', i * W + 1.5 - (i ? 0 : gl(z)), (i + 1) * W - 1.5 + (i === n - 1 ? gr(z) : 0), i === di ? 2140 : 82, H - 53, z - 5, z + 5, { p: i, e: [0, 0, z ? Math.sign(z) * 90 : 0] });
+        if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', i === di || i === di + 1 ? 2150 : 107, H - 78, [[[i * W - 6, z - 6.5], [i * W + 6, z - 6.5], [i * W + 1.4, z - 4.5], [i * W + 1.4, z + 4.5], [i * W + 6, z + 6.5], [i * W - 6, z + 6.5], [i * W - 1.4, z + 4.5], [i * W - 1.4, z - 4.5]]], { e: [0, 0, 0] });
       }
     }
-    return { parts: k.parts, L, H, T: 80, ceil: H, level: 20, steps: [
+    const d = c.u ? gdoor(k, { X0: gap[0], X1: gap[1], th: 10 }) : null;
+    return withDoor({ parts: k.parts, L, H, T: 80, W, n, ceil: H, level: d ? 0 : 20, steps: [
       ['천장·바닥 채널', '상부 천장 채널은 300 mm 간격으로 고정하고, 이너 베이스를 바닥에 놓습니다.', ['tch', 'inner']],
       ['레벨러와 아우터 베이스', '레벨러로 수평을 잡고 아우터 베이스를 얹습니다. 조절 폭은 ±20 mm입니다.', ['lev', 'levn', 'outer']],
       ['글라스 채널', '상·하부 글라스 채널을 끼웁니다. 안쪽 빈 곳으로 전선을 지나가게 할 수 있습니다.', ['gch', 'tgc']],
       ['유리 세우기', dbl ? '10 mm 강화유리를 양쪽에 두 장 세웁니다.' : '10 mm 강화유리를 가운데에 세웁니다.', ['glass']],
       ['폴리카보네이트 조인트', '유리와 유리 사이를 투명 조인트로 메웁니다.', ['poly']],
       ['사이드 비드', '비드를 눌러 끼우고 고무로 유리를 잡습니다.', ['bead', 'gsk']]],
-      spec: [['두께', '80 mm'], ['유리', dbl ? '강화 10 mm × 2장' : '강화 10 mm'], ['높이 조절', '±20 mm'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트, 프레임 없음'], ['프레임', '알루미늄 압출']] };
+      spec: [['두께', '80 mm'], ['유리', dbl ? '강화 10 mm × 2장' : '강화 10 mm'], ['높이 조절', '±20 mm'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트, 프레임 없음'], ['프레임', '알루미늄 압출']] }, d, '여닫이 유리문, 바닥 힌지');
   };
+  /* 유리벽 잇기: 유리 끝을 맞대고 투명 조인트로 메운다 */
+  const glassJoin = (mk, T, zs, y0, y1) => (c, u) => {
+    const h = T / 2, k = kit(), step = ['유리 모서리 잇기', c === 'L' ? '두 유리의 끝을 직각으로 맞대고 투명 코너 조인트로 메웁니다.' : '지나가는 유리에 갈라지는 유리의 끝을 맞대고 투명 조인트로 메웁니다.'], ex = z => h - z - 8;
+    const M = mk({ n: c === 'L' ? 3 : 4, u, ...(c === 'L' ? { cr: T, gr: z => ex(z) + 1.5 } : {}) }), x = c === 'L' ? M.L + h : 2700, zm = Math.max(...zs);
+    const B = mk({ n: 2, gl: c === 'L' ? z => ex(z) + 1.5 : () => h - zm - 8 + 1.5 });
+    for (const z of zs) {
+      if (c === 'L') { const a = x - z, b = z; k.Y('gpo', '투명 코너 조인트', 'poly', y0, y1, [[[a - 8, b - 5], [a + 5, b - 5], [a + 5, b + 8], [a - 5, b + 8], [a - 5, b + 5], [a - 8, b + 5]]], { e: [0, 0, 0] }); }
+      else k.Y('gpo', '투명 T자 조인트', 'poly', y0, y1, [rect(x - z - 5, x - z + 5, zm + 5, zm + 8)], { e: [0, 0, 0] });
+    }
+    return join(M, [[B, [x, h, -Q]]], k.parts, [x, 0], c, step);
+  };
+  const a80 = (dbl, c, u) => { const mk = q => a80x(dbl, q); return c && c !== 'I' ? glassJoin(mk, 80, dbl ? [-29, 29] : [0], 107, H - 78)(c, u) : mk({ u }); };
 
   /* ---------- 알파 35 ---------- */
-  const a35 = () => {
-    const k = kit(), n = 4, W = 900, L = n * W, T = 35;
+  const a35x = (c = {}) => {
+    const k = kit(), n = c.n || 4, W = 900, L = n * W, T = 35, di = c.u ? 1 : -1, gap = c.u ? [di * W, (di + 1) * W] : null, R = L + (c.cr || 0), gl = c.gl ? c.gl(0) : 0, gr = c.gr ? c.gr(0) : 0, X3 = (...q) => { for (const [a, b] of segs(q[3], q[4], gap)) k.X(q[0], q[1], q[2], a, b, q[5], q[6]); };
     const ch = [stroke([[-16.7, 40], [-16.7, .8]], 1.6), stroke([[16.7, 40], [16.7, .8]], 1.6), stroke([[-16.7, 15.5], [-6.5, 18.5]], 1.4), stroke([[16.7, 15.5], [6.5, 18.5]], 1.4), stroke([[-16, 20], [-9.5, 21], [-9.5, 31], [-13, 34], [-12.5, 39.4], [-16, 39.4]], 1.2), stroke([[16, 20], [9.5, 21], [9.5, 31], [13, 34], [12.5, 39.4], [16, 39.4]], 1.2)];
     const cap = [stroke([[-15.5, 14], [-15.5, 1], [15.5, 1], [15.5, 14], [10, 14]], 1.4), stroke(circ(2.6, 14, -6.5, 7.5).concat([[-3.9, 7.4]]), 1.3), stroke(circ(2.6, 14, 6.5, 7.5).concat([[9.1, 7.4]]), 1.3)];
     const gum = [[-5.2, 29], [-9, 33], [-12, 35], [-17, 41], [-11, 43], [-5.2, 42.6]], T2 = p => up(p, H, -1).reverse();
-    k.X('cap', '마감 캡', 'alu', 0, L, cap, { e: [0, -120, 0] }); k.X('cap', '마감 캡', 'alu', 0, L, cap.map(T2), { e: [0, 170, 0] });
-    k.X('ch', '하부 글라스 채널', 'alu', 0, L, ch, { e: [0, -50, 0] }); k.X('ch', '상부 글라스 채널', 'alu', 0, L, ch.map(T2), { e: [0, 90, 0] });
-    for (const s of [-1, 1]) { const g = s > 0 ? flip(gum) : gum; k.X('gum', '하부 글레이징 고무', 'rubber', 0, L, [g], { e: [0, 60, s * 80] }); k.X('gum', '상부 글레이징 고무', 'rubber', 0, L, [T2(g)], { e: [0, -60, s * 80] }); }
+    X3('cap', '마감 캡', 'alu', 0, R, cap, { e: [0, -120, 0] }); k.X('cap', '마감 캡', 'alu', 0, R, cap.map(T2), { e: [0, 170, 0] });
+    X3('ch', '하부 글라스 채널', 'alu', 0, R, ch, { e: [0, -50, 0] }); k.X('ch', '상부 글라스 채널', 'alu', 0, R, ch.map(T2), { e: [0, 90, 0] });
+    for (const s of [-1, 1]) { const g = s > 0 ? flip(gum) : gum; X3('gum', '하부 글레이징 고무', 'rubber', 0, L, [g], { e: [0, 60, s * 80] }); k.X('gum', '상부 글레이징 고무', 'rubber', 0, L, [T2(g)], { e: [0, -60, s * 80] }); }
     for (let i = 0; i < n; i++) {
-      for (const f of [.15, .85]) { k.B('pad', '유리 고임목', 'green', (i + f) * W - 40, (i + f) * W + 40, 19.6, 23.5, -5, 5, { e: [0, 20, 0], lv: 0 }); k.B('plate', '고임목 플레이트 2.0T', 'steel', (i + f) * W - 45, (i + f) * W + 45, 17.6, 19.6, -7, 7, { e: [0, -10, 0] }); }
-      k.B('glass', '강화유리 10 mm', 'glass', i * W + 1.5, (i + 1) * W - 1.5, 23.5, H - 21, -5, 5, { p: i });
-      if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', 43, H - 43, [[[i * W - 5, -6.3], [i * W + 5, -6.3], [i * W + 1.4, -4.5], [i * W + 1.4, 4.5], [i * W + 5, 6.3], [i * W - 5, 6.3], [i * W - 1.4, 4.5], [i * W - 1.4, -4.5]]], {});
+      if (i !== di) for (const f of [.15, .85]) { k.B('pad', '유리 고임목', 'green', (i + f) * W - 40, (i + f) * W + 40, 19.6, 23.5, -5, 5, { e: [0, 20, 0], lv: 0 }); k.B('plate', '고임목 플레이트 2.0T', 'steel', (i + f) * W - 45, (i + f) * W + 45, 17.6, 19.6, -7, 7, { e: [0, -10, 0] }); }
+      k.B('glass', '강화유리 10 mm', 'glass', i * W + 1.5 - (i ? 0 : gl), (i + 1) * W - 1.5 + (i === n - 1 ? gr : 0), i === di ? 2140 : 23.5, H - 21, -5, 5, { p: i });
+      if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', i === di || i === di + 1 ? 2150 : 43, H - 43, [[[i * W - 5, -6.3], [i * W + 5, -6.3], [i * W + 1.4, -4.5], [i * W + 1.4, 4.5], [i * W + 5, 6.3], [i * W - 5, 6.3], [i * W - 1.4, 4.5], [i * W - 1.4, -4.5]]], {});
     }
-    return { parts: k.parts, L, H, T, ceil: H, steps: [
+    const d = c.u ? gdoor(k, { X0: gap[0], X1: gap[1], th: 10 }) : null;
+    return withDoor({ parts: k.parts, L, H, T, W, n, ceil: H, steps: [
       ['채널 고정', '상부 채널은 300 mm 간격으로 천장에, 하부 채널은 바닥에 고정합니다.', ['cap', 'ch']],
       ['고임목 놓기', '2.0T 플레이트와 고임목으로 유리 높이를 맞춥니다.', ['plate', 'pad']],
       ['유리 세우기', '10 mm 강화유리를 위 채널에 먼저 넣고 아래로 내려 앉힙니다.', ['glass']],
       ['폴리카보네이트 조인트', '유리 사이를 투명 조인트로 메웁니다.', ['poly']],
       ['글레이징 고무', '양쪽에서 고무를 눌러 끼워 유리를 고정합니다.', ['gum']]],
-      spec: [['채널', '35 × 40 mm'], ['유리', '강화 10 mm'], ['높이 조절', '유리 고임목'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트']] };
+      spec: [['채널', '35 × 40 mm'], ['유리', '강화 10 mm'], ['높이 조절', '유리 고임목'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트']] }, d, '여닫이 유리문, 바닥 힌지');
   };
+  const a35 = (c, u) => { const mk = q => a35x(q); return c && c !== 'I' ? glassJoin(mk, 35, [0], 43, H - 43)(c, u) : mk({ u }); };
 
   /* ---------- 레일과 트롤리 ---------- */
   const RAIL = {
@@ -1003,27 +1156,41 @@ const LU = (() => {
     k.Y('tnut', '조절 너트', 'bolt', yb + 6, yb + 22, [circ(16, 6, x, 0)], g);
   };
 
-  /* 직각 격납: 패널마다 트롤리가 둘. 앞 트롤리가 분기 레일로 내려가며 패널이 90° 돌고, 두 평행 레일을 따라 옆으로 쌓인다 */
-  const storage = ({ n, W, d, off, pitch, order }) => t => {
-    /* 결과: 패널 i의 [x, z, 회전]. x,z는 패널 중심 */
-    const out = [], X0 = 0; // 분기점 x = X0 (벽 왼쪽 끝 바깥)
+  /* 격납 세 방식(자료실 '무빙월 격납' 도면). 패널마다 트롤리가 둘이고 간격 d는 변하지 않는다.
+     R 직각: 앞 트롤리가 분기 레일로 내려가며 90° 돌고, 두 평행 레일을 따라 옆으로 쌓인다
+     G 유도: 기둥이 튀어나온 곳. 90° 돈 다음 기둥 깊이 D만큼 더 내려가서 옆으로 쌓인다
+     P 평행: 분기 레일 둘을 나란히 내려가며 돌지 않고 앞으로 쌓인다 */
+  const storage = ({ n, W, d, mode = 'R', D = 0, pitch }) => t => {
+    const res = [];
     for (let i = 0; i < n; i++) {
-      const home = off + (i + .5) * W, k = order === -1 ? n - 1 - i : i, stack = X0 - 220 - (n - 1 - k) * pitch;
-      const s1 = home - d / 2 - X0, s2 = d * Math.PI / 2, s3 = X0 - stack, S = s1 + s2 + s3;
-      const u0 = k / n * .72, q = Math.max(0, Math.min(1, (t - u0) / .28)), e = q * q * (3 - 2 * q), s = e * S;
-      if (s <= s1) out.push([home - s, 0, 0]);
-      else if (s <= s1 + s2) { const a = (s - s1) / s2 * Math.PI / 2, zA = d * Math.sin(a), xB = d * Math.cos(a); out.push([X0 + xB / 2, zA / 2, a]); } // 앞 트롤리 (X0,zA), 뒤 트롤리 (X0+xB,0)
-      else out.push([X0 - (s - s1 - s2), d / 2, Math.PI / 2]);
+      const home = (i + .5) * W, u0 = i / n * .72, q = Math.max(0, Math.min(1, (t - u0) / .28)), e = q * q * (3 - 2 * q);
+      if (mode === 'P') { const s1 = home - d / 2, s2 = 200 + (n - 1 - i) * pitch, s = e * (s1 + s2); res.push(s <= s1 ? [home - s, 0, 0] : [d / 2, s - s1, 0]); continue; }
+      const stack = -220 - (n - 1 - i) * pitch, s1 = home - d / 2, s2 = d * Q, s3 = -stack, s = e * (s1 + s2 + D + s3);
+      if (s <= s1) res.push([home - s, 0, 0]);
+      else if (s <= s1 + s2) { const a = (s - s1) / d; res.push([d * Math.cos(a) / 2, d * Math.sin(a) / 2, a]); } // 앞 트롤리 (0, d·sin a), 뒤 트롤리 (d·cos a, 0)
+      else if (s <= s1 + s2 + D) res.push([0, d / 2 + s - s1 - s2, Q]);
+      else res.push([-(s - s1 - s2 - D), D + d / 2, Q]);
     }
-    return out;
+    return res;
   };
+  /* 레일 배치: 선분 [x0, z0, x1, z1]과 부품 */
+  const rails = (k, r, rn, L, d, mode, D, n, pitch) => {
+    const nm = s => `${s} BNC ${rn}`, o = { e: [0, 220, 0], fix: 1 }, w = r.w / 2, z1 = 200 + n * pitch, p = railProf(r, H), X = -900;
+    const S = mode === 'P' ? [[0, 0, L, 0], [0, 0, 0, z1], [d, 0, d, z1]] : mode === 'G' ? [[0, 0, L, 0], [0, 0, 0, D + d], [X, D, 0, D], [X, D + d, 0, D + d]] : [[X, 0, L, 0], [0, 0, 0, d], [X, d, 0, d]];
+    S.forEach(([a, b, a2, b2], i) => {
+      if (b === b2) k.X('rail', nm(i ? '격납 레일' : '알루미늄 레일'), 'alu', mode === 'R' || i ? a : -w, i ? w : a2, p, b ? { at: [0, b], ...o } : o);
+      else k.Z('rail', nm('분기 레일'), 'alu', w, mode === 'P' ? b2 : b2 - w, p, a ? { at: [a, 0], ...o } : o);
+    });
+    if (mode === 'G') k.B('col', '건물 기둥', 'conc', X, -240, 0, H, -40, D - 215, { fix: 1 });
+    return S;
+  };
+  const STO = { R: '직각 격납', G: '유도 격납', P: '평행 격납' };
 
   /* ---------- 무빙월 ---------- */
-  const mw = (T, load, ac) => {
+  const mw = (T, load, ac, mode = 'R', art = 0) => {
+    if (art) T = 75;
     const rn = { light: 'AL-5000', mid: 'AL-6000', heavy: 'AL-4000' }[load], r = RAIL[rn], k = kit(), n = 4, W = 1000, L = n * W, h = T / 2, core = h - 8, y0 = 25, y1 = H - 25, pw = T >= 100 ? [75, 45] : T === 60 ? [40, 20] : [50, 30], d = 620;
-    k.X('rail', `알루미늄 레일 BNC ${rn}`, 'alu', -900, L, railProf(r, H), { e: [0, 220, 0], fix: 1 });
-    k.X('rail', `격납 레일 BNC ${rn}`, 'alu', -900, r.w / 2, railProf(r, H), { at: [0, d], e: [0, 220, 0], fix: 1 });
-    k.Z('rail', `분기 레일 BNC ${rn}`, 'alu', r.w / 2, d - r.w / 2, railProf(r, H).map(p => p), { e: [0, 220, 0], fix: 1 });
+    const D = mode === 'G' ? 450 : 0, pitch = T + 25, S = rails(k, r, rn, L, d, mode, D, n, pitch);
     for (let x = 100; x < L; x += 1000) for (const s of [-1, 1]) k.B('ang', '스틸 앵글 30×30 @1000', 'steel', x - 15, x + 15, H + r.h, H + r.h + 170, s * (r.w / 2 - 6) - 2 + s * 14, s * (r.w / 2 - 6) + 2 + s * 14, { e: [0, 320, 0], fix: 1, tilt: s });
     const hs = 28 * (T / 75);
     for (let i = 0; i < n; i++) {
@@ -1037,28 +1204,34 @@ const LU = (() => {
       k.Z('jack', '업·다운 장치', 'bolt', -12, 12, [circ(17, 8, mid + 330, 1100)], { ...g, e: [0, 0, 0] });
       for (const s of [-1, 1]) {
         k.B('stl', '강판 0.5T', 'steel', x0 + 6, x1 - 6, y0 + 10, y1 - 10, s * core, s * (core + .7), { ...g, e: [0, 0, s * 120] });
-        k.B('skin', 'MDF 7.5T + 마감재', 'skin', x0 + 6, x1 - 6, y0 + 10, y1 - 10, s * (core + .7), s * h, { ...g, e: [0, 0, s * 220] });
+        for (const [a, b] of art ? [[y0 + 10, y1 - 112], [y1 - 88, y1 - 10]] : [[y0 + 10, y1 - 10]]) k.B('skin', 'MDF 7.5T + 마감재', 'skin', x0 + 6, x1 - 6, a, b, s * (core + .7), s * h, { ...g, e: [0, 0, s * 220] });
+        if (art) k.X('pic', '걸이 레일(알루미늄 몰딩)', 'alu', x0 + 6, x1 - 6, [stroke([[s * (h - .4), y1 - 88.6], [s * (core - 6), y1 - 88.6], [s * (core - 6), y1 - 111.4], [s * (h - .4), y1 - 111.4], [s * (h - .4), y1 - 104]], 1.4)], { ...g, e: [0, 0, s * 220] });
       }
       /* 옆면 프레임: 한쪽은 볼록, 한쪽은 오목 */
       k.Y('side', '알루미늄 옆 프레임', 'alu', y0 + 8, y1 - 8, [stroke([[x0 + 40, -core + 1.2], [x0 + 4, -core + 1.2], [x0 + 4, -9], [x0 + 15, -6], [x0 + 15, 6], [x0 + 4, 9], [x0 + 4, core - 1.2], [x0 + 40, core - 1.2]], 1.8)], { ...g, e: [-60, 0, 0] });
       k.Y('side', '알루미늄 옆 프레임', 'alu', y0 + 8, y1 - 8, [stroke([[x1 - 40, -core + 1.2], [x1 - 4, -core + 1.2], [x1 - 4, -7], [x1 + 7, -4], [x1 + 7, 4], [x1 - 4, 7], [x1 - 4, core - 1.2], [x1 - 40, core - 1.2]], 1.8)], { ...g, e: [60, 0, 0] });
       k.Y('mag', '사이드 씰', 'rubber', y0 + 8, y1 - 8, [circ(3.4, 14, x0 + 11, 0)], { ...g, e: [-90, 0, 0] });
     }
-    return { parts: k.parts, L, H, T, ceil: H, n, W, move: storage({ n, W, d, off: 0, pitch: T + 25, order: 1 }), moveName: '격납', sealGap: 22, steps: [
-      ['레일 달기', `구조체에 앵글로 ${rn} 레일을 매답니다. 앵글은 1000 mm 간격입니다.`, ['ang', 'rail']],
+    if (art) for (let i = 0; i < n; i++) { // 와이어와 그림(예시)
+      const m = (i + .5) * W, g = { p: i, hung: 1, e: [0, 0, 420] }, w = i % 2 ? 620 : 520, hh = i % 2 ? 460 : 720, y = 1500, z = h + 2;
+      for (const s of [-1, 1]) { k.Y('wire', '걸이 와이어', 'bolt', y + hh / 2 - 60, y1 - 100, [circ(1.4, 8, m + s * w * .36, z)], g); k.B('wire', '와이어 고리', 'bolt', m + s * w * .36 - 5, m + s * w * .36 + 5, y1 - 112, y1 - 92, h - 3, h + 5, g); k.B('wire', '높이 조절 고리', 'bolt', m + s * w * .36 - 7, m + s * w * .36 + 7, y + hh / 2 - 90, y + hh / 2 - 56, z - 2, z + 9, g); }
+      k.Z('art', '그림(예시)', 'char', h + 8, h + 34, [rect(m - w / 2, m + w / 2, y - hh / 2, y - hh / 2 + 16), rect(m - w / 2, m + w / 2, y + hh / 2 - 16, y + hh / 2), rect(m - w / 2, m - w / 2 + 16, y - hh / 2 + 16, y + hh / 2 - 16), rect(m + w / 2 - 16, m + w / 2, y - hh / 2 + 16, y + hh / 2 - 16)], g);
+      k.B('art', '그림(예시)', 'gyp', m - w / 2 + 16, m + w / 2 - 16, y - hh / 2 + 16, y + hh / 2 - 16, h + 10, h + 24, g);
+      k.B('art', '그림(예시)', ['nylon', 'red', 'green', 'alu'][i], m - w * .28, m + w * .28, y - hh * .28, y + hh * .28, h + 24, h + 24.8, g);
+    }
+    return { parts: k.parts, L, H, T, ceil: H, n, W, d, rails: S, move: storage({ n, W, d, mode, D, pitch }), moveName: STO[mode], sealGap: 22, steps: [
+      ['레일 달기', `구조체에 앵글로 ${rn} 레일을 매답니다. 앵글은 1000 mm 간격입니다.`, ['ang', 'rail', 'col']],
       ['패널 뼈대', '각관과 옆 프레임으로 뼈대를 짜고 속을 채웁니다.', ['pipe', 'side', 'mag', 'core', 'jack']],
       ['몰딩과 씰', '위아래 몰딩을 끼웁니다. 크랭크를 돌리면 25 mm 나와 천장과 바닥을 누릅니다.', ['mold', 'seal']],
-      ['표면 붙이기', '강판 0.5T와 MDF 7.5T를 양쪽에 붙입니다.', ['stl', 'skin']],
-      ['트롤리로 걸기', `패널마다 트롤리 ${r.tr[0]} 두 개를 레일에 겁니다.`, ['tro', 'tnut']]],
-      spec: [['두께', `${T} mm`], ['레일', `BNC ${rn} (${r.w}×${r.h})`], ['트롤리', `BNC-${r.tr[0]}`], ['표면', '강판 0.5T + MDF 7.5T'], ['위아래 틈', '각 25 mm, 씰로 막음'], ['하중 등급', { light: '저하중용', mid: '중하중용', heavy: '고하중용' }[load]]] };
+      ['표면 붙이기', art ? '강판 0.5T와 MDF 7.5T를 붙이고 위에서 100 mm 아래에 걸이 레일을 넣습니다.' : '강판 0.5T와 MDF 7.5T를 양쪽에 붙입니다.', ['stl', 'skin', 'pic']],
+      ['트롤리로 걸기', `패널마다 트롤리 ${r.tr[0]} 두 개를 레일에 겁니다.`, ['tro', 'tnut']], ...(art ? [['그림 걸기', '레일에 와이어를 걸고 고리로 높이를 맞춥니다. 격납할 때는 그림을 뗍니다. 그림은 예시입니다.', ['wire', 'art']]] : [])],
+      spec: [['격납', { R: '직각: 90° 돌려 옆으로', G: '유도: 기둥을 비켜 옆으로', P: '평행: 돌리지 않고 앞으로' }[mode]], ['두께', `${T} mm${art ? ' 전시용' : ''}`], ['레일', `BNC ${rn} (${r.w}×${r.h})`], ['트롤리', `BNC-${r.tr[0]}`], ['표면', '강판 0.5T + MDF 7.5T'], ['위아래 틈', '각 25 mm, 씰로 막음'], ['하중 등급', { light: '저하중용', mid: '중하중용', heavy: '고하중용' }[load]]] };
   };
 
   /* ---------- 글라스월 511 ---------- */
   const gw = () => {
     const r = RAIL['AL-5000'], k = kit(), n = 4, W = 1000, L = n * W, d = 620;
-    k.X('rail', '알루미늄 레일 BNC AL-5000', 'alu', -900, L, railProf(r, H), { e: [0, 220, 0], fix: 1 });
-    k.X('rail', '격납 레일 BNC AL-5000', 'alu', -900, 40, railProf(r, H), { at: [0, d], e: [0, 220, 0], fix: 1 });
-    k.Z('rail', '분기 레일 BNC AL-5000', 'alu', 40, d - 40, railProf(r, H), { e: [0, 220, 0], fix: 1 });
+    const S = rails(k, r, 'AL-5000', L, d, 'R', 0, n, 62);
     for (let x = 100; x < L; x += 1000) for (const s of [-1, 1]) k.B('ang', '스틸 앵글 30×30 @1000', 'steel', x - 15, x + 15, H + 80, H + 250, s * 46 - 2, s * 46 + 2, { e: [0, 320, 0], fix: 1, tilt: s });
     const cov = s => [[s * 8.6, 0], [s * 17, 3], [s * 17, 72], [s * 14.5, 88], [s * 10, 99], [s * 6.6, 100], [s * 6.6, 97], [s * 9, 94], [s * 12.6, 86], [s * 14.8, 71], [s * 14.8, 5], [s * 8.6, 3]];
     for (let i = 0; i < n; i++) {
@@ -1071,7 +1244,7 @@ const LU = (() => {
       k.Y('bolt', '바닥 고정 볼트', 'bolt', -22, yb + 6, [circ(8, 20, x0 + 90, 0)], { ...g, seal: -1, e: [0, -120, 0] });
       for (const s of [-1, 1]) k.Z('hand', '손잡이', 'alu', ...(s > 0 ? [6, 30] : [-30, -6]), [circ(24, 32, x1 - 90, 1000)], { ...g, e: [0, 0, s * 160] });
     }
-    return { parts: k.parts, L, H, T: 34, ceil: H, n, W, move: storage({ n, W, d, off: 0, pitch: 62, order: 1 }), moveName: '격납', sealGap: 20, steps: [
+    return { parts: k.parts, L, H, T: 34, ceil: H, n, W, d, rails: S, move: storage({ n, W, d, pitch: 62 }), moveName: '격납', sealGap: 20, steps: [
       ['레일 달기', '구조체에 앵글로 AL-5000 레일을 매답니다.', ['ang', 'rail']],
       ['유리 물리기', '12 mm 강화유리 위아래를 AL 프레임으로 물립니다.', ['glass', 'uf']],
       ['커버와 손잡이', '프레임 커버를 끼우고 손잡이를 답니다.', ['cov', 'hand', 'brush']],
@@ -1147,19 +1320,87 @@ const LU = (() => {
 
   /* 제품 목록: [키, 이름, 설명, 도면 수, 선택지, 만들기] */
   const LIST = [
-    { id: 'sgp', name: 'SGP', ko: '석고 강판 칸막이', dw: '도면 5장', opt: [['T', '두께', [[65, '65T'], [75, '75T'], [100, '100T']], 100], ['y', '창', [['A', '없음'], ['B', '위쪽'], ['C', '가운데'], ['D', '전면']], 'B'], ['a', '속재', [[0, '일반형'], [1, '차음형']], 0]], make: o => sgp(o.T, o.y, o.a) },
-    { id: 'lsp', name: 'LSP', ko: '숨은 피스 강판 칸막이', dw: '도면 17장', opt: [['T', '두께', [[75, '75T'], [100, '100T'], [125, '125T'], [55, '벽체 55T']], 75], ['y', '창', [['A', '없음'], ['B', '위쪽'], ['C', '가운데']], 'A']], make: o => lsp(o.T, o.T === 55 ? 'A' : o.y) },
-    { id: 'prem', name: '프리미엄', ko: '모노블록 칸막이', dw: '도면 2장', opt: [['y', '패널', [['AS', 'AS'], ['GT', 'GT'], ['HG', 'HG'], ['HGST', 'HGST'], ['MG', 'MG'], ['AG', 'AG']], 'HGST']], make: o => prem('prem', 60, o.y) },
-    { id: 'clip', name: '플러스 클립', ko: '클립 결합 칸막이', dw: '도면 12장', opt: [['T', '두께', [[60, '60T'], [80, '80T']], 80], ['y', '패널', [['AS', 'AS'], ['GT', 'GT'], ['HG', 'HG'], ['HGST', 'HGST'], ['MG', 'MG'], ['AG', 'AG']], 'HG']], make: o => prem('clip', o.T, o.y) },
-    { id: 'plus', name: '플러스', ko: '정션 키 칸막이', dw: '도면 1장', opt: [['y', '패널', [['AS', 'AS'], ['GT', 'GT'], ['HG', 'HG'], ['HGST', 'HGST'], ['MG', 'MG'], ['AG', 'AG']], 'AG']], make: o => prem('plus', 60, o.y) },
-    { id: 'a80', name: '알파 80', ko: '유리 칸막이', dw: '도면 2장', opt: [['d', '유리', [[0, '한 장'], [1, '두 장']], 0]], make: o => a80(o.d) },
-    { id: 'a35', name: '알파 35', ko: '얇은 유리 칸막이', dw: '도면 1장', opt: [], make: () => a35() },
-    { id: 'mw', name: '무빙월', ko: '이동식 칸막이', dw: '도면 13장', opt: [['T', '두께', [[60, '60T'], [75, '75T'], [100, '100T']], 75], ['l', '하중', [['light', '저하중'], ['mid', '중하중'], ['heavy', '고하중']], 'mid'], ['a', '속재', [[0, '일반형'], [1, '차음형']], 0]], make: o => mw(o.T, o.l, o.a) },
+    { id: 'sgp', name: 'SGP', ko: '석고 강판 칸막이', dw: '도면 5장', opt: [['T', '두께', [[65, '65T'], [75, '75T'], [100, '100T']], 100], ['y', '창', [['A', '없음'], ['B', '위쪽'], ['C', '가운데'], ['D', '전면']], 'B'], ['a', '속재', [[0, '일반형'], [1, '차음형']], 0], ['u', '문', [[0, '없음'], [1, '여닫이']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자']], 'I']], make: o => sgp(o.T, o.y, o.a, o.c, o.u) },
+    { id: 'lsp', name: 'LSP', ko: '숨은 피스 강판 칸막이', dw: '도면 17장', opt: [['T', '두께', [[75, '75T'], [100, '100T'], [125, '125T'], [55, '벽체 55T']], 75], ['y', '창', [['A', '없음'], ['B', '위쪽'], ['C', '가운데']], 'A'], ['u', '문', [[0, '없음'], [1, '여닫이']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자']], 'I']], fix: o => { if (o.T === 55) { o.y = 'A'; o.u = 0; o.c = 'I'; } }, make: o => lsp(o.T, o.T === 55 ? 'A' : o.y, o.c, o.u) },
+    { id: 'prem', name: '프리미엄', ko: '모노블록 칸막이', dw: '도면 2장', opt: [['y', '패널', [['AS', 'AS'], ['GT', 'GT'], ['HG', 'HG'], ['HGST', 'HGST'], ['MG', 'MG'], ['AG', 'AG']], 'HGST'], ['u', '문', [[0, '없음'], [1, '여닫이'], [2, '자동 슬라이딩']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자'], ['X', '십자'], ['A', '135°']], 'I']], make: o => prem('prem', 60, o.y, o.c, o.u) },
+    { id: 'clip', name: '플러스 클립', ko: '클립 결합 칸막이', dw: '도면 12장', opt: [['T', '두께', [[60, '60T'], [80, '80T']], 80], ['y', '패널', [['AS', 'AS'], ['GT', 'GT'], ['HG', 'HG'], ['HGST', 'HGST'], ['MG', 'MG'], ['AG', 'AG']], 'HG'], ['u', '문', [[0, '없음'], [1, '여닫이'], [2, '자동 슬라이딩']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자'], ['X', '십자'], ['A', '135°']], 'I']], make: o => prem('clip', o.T, o.y, o.c, o.u) },
+    { id: 'plus', name: '플러스', ko: '정션 키 칸막이', dw: '도면 1장', opt: [['y', '패널', [['AS', 'AS'], ['GT', 'GT'], ['HG', 'HG'], ['HGST', 'HGST'], ['MG', 'MG'], ['AG', 'AG']], 'AG'], ['u', '문', [[0, '없음'], [1, '여닫이'], [2, '자동 슬라이딩']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자'], ['X', '십자'], ['A', '135°']], 'I']], make: o => prem('plus', 60, o.y, o.c, o.u) },
+    { id: 'a80', name: '알파 80', ko: '유리 칸막이', dw: '도면 2장', opt: [['d', '유리', [[0, '한 장'], [1, '두 장']], 0], ['u', '문', [[0, '없음'], [1, '여닫이']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자']], 'I']], make: o => a80(o.d, o.c, o.u) },
+    { id: 'a35', name: '알파 35', ko: '얇은 유리 칸막이', dw: '도면 1장', opt: [['u', '문', [[0, '없음'], [1, '여닫이']], 0], ['c', '연결', [['I', '일자'], ['L', '코너'], ['T', 'T자']], 'I']], make: o => a35(o.c, o.u) },
+    { id: 'mw', name: '무빙월', ko: '이동식 칸막이', dw: '도면 13장', opt: [['T', '두께', [[60, '60T'], [75, '75T'], [100, '100T']], 75], ['l', '하중', [['light', '저하중'], ['mid', '중하중'], ['heavy', '고하중']], 'mid'], ['a', '속재', [[0, '일반형'], [1, '차음형']], 0], ['s', '격납', [['R', '직각'], ['G', '유도'], ['P', '평행']], 'R'], ['f', '패널', [[0, '일반'], [1, '전시용 75T']], 0]], fix: (o, k) => { if (k === 'f' && o.f) o.T = 75; if (k === 'T' && o.T !== 75) o.f = 0; }, make: o => mw(o.T, o.l, o.a, o.s, o.f) },
     { id: 'gw', name: '글라스월', ko: '이동식 유리벽 511', dw: '도면 5장', opt: [], make: () => gw() },
     { id: 'fd', name: '폴딩도어', ko: 'BNC-50 단열 접이문', dw: '도면 15장', opt: [['o', '열림', [[0, '양쪽'], [1, '한쪽']], 0]], make: o => fd(o.o) },
     { id: 'air', name: '정화 패널', ko: '미세먼지 정화 조립식 패널', dw: '도면 1장', opt: [], make: () => air() },
   ];
-  return { LIST, H };
+  return { LIST, H, kit, stroke, bounds };
+})();
+/* ---- 지진 비교: 같은 크기의 벽과 같은 지진파에서 일반 제품과 SAPER WALL을 나란히 계산한다.
+   도면에 있는 틈과 물림 깊이는 그대로 쓰고, 고정부 내력·강성·중량처럼 도면에 없는 값은 가정이다(note에 '가정'으로 표시) ---- */
+const QK = (() => {
+  const k = .001, FREE = { ks: 0, F0: 0, gd: 0, kpin: 0, slot: .5 };
+  const SP = {
+    SAGP: { ko: '석고보드', m: 28.6, gd: 6.4, gb: .7, gt: .4, gv: 9.7, eg: 56.5, gj: 10, ge: 10 },
+    SASP: { ko: '스틸', m: 18.1, gd: 5, gb: .5, gt: .6, gv: 30.6, eg: 31, gj: 2, ge: 10 },
+    SAAP: { ko: '유리', m: 27.4, gd: 4.9, gb: .5, gt: 1.3, gv: 10.7, eg: 12.8, gj: 2, ge: 10.6 },
+    SAWC: { ko: '벽체 마감', m: 16.1, gd: 6.4, gb: .5, gt: .3, gv: 14.9, eg: 51.6, gj: 10, ge: 10 },
+  };
+  /* 제품별: 짝, 면적당 무게(kg/m²), 계산값(m, N), 고정 방식 설명 */
+  const pin = { ks: 0, F0: 0, gd: 0, kpin: 2e6, cb: 750, ct: 375 }, clip = { ...FREE, kt: 1e6, tc: 1000, gb: .5, gt: .6, gv: 32, gj: .5, ge: 10 };
+  const hang = { ...FREE, kh: 1.5e6, free: 1, gb: 60, gt: 2 };
+  const G = {
+    sgp: o => ({ pair: 'SAGP', m: { 65: 25.6, 75: 26.4, 100: 28.6 }[o.T] + (o.a ? 4 : 0), v: { ...pin, gb: .3, gt: .3, gv: 10, gj: 10, ge: 10 }, eg: 38, how: ['바닥: 힐티 핀 600 간격으로 고정', '천장: 상부 채널에 피스로 고정'], as: ['핀 한 개의 전단 내력 약 1.0 kN', '상부 피스 한 개의 전단 내력 약 0.5 kN'] }),
+    lsp: o => ({ pair: o.T === 55 ? 'SAWC' : 'SAGP', m: { 55: 16, 75: 27, 100: 45, 125: 45.5 }[o.T], v: { ...pin, gb: .3, gt: .3, gv: 4, gj: 1, ge: 5 }, eg: 41, how: ['바닥: 콘크리트 못 600 간격으로 고정', '천장: 상부 찬넬에 피스로 고정', '패널끼리 겹쳐 피스로 이음'], as: ['못 한 개의 전단 내력 약 1.0 kN', '상부 피스 한 개의 전단 내력 약 0.5 kN', '겹침 이음의 틈 1 mm'] }),
+    prem: () => ({ pair: 'SASP', m: 14, v: clip, eg: 34, how: ['바닥: 고정 없이 얹힘', '천장: 채널에 끼워짐', '패널끼리 각관과 클립으로 이음'], as: ['이음 한 곳의 내력 약 1 kN'] }),
+    clip: o => ({ pair: 'SASP', m: o.T === 80 ? 17.6 : 15, v: clip, eg: 34, how: ['바닥: 고정 없이 얹힘', '천장: 채널에 끼워짐', '패널끼리 포인트 클립으로 이음'], as: ['이음 한 곳의 내력 약 1 kN'] }),
+    plus: () => ({ pair: 'SASP', m: 15, v: { ...clip, kt: 4e5, tc: 600 }, eg: 34, how: ['바닥: 고정 없이 얹힘', '천장: 채널에 끼워짐', '패널끼리 정션 키로 이음'], as: ['이음 한 곳의 내력 약 0.6 kN'] }),
+    a80: o => ({ pair: 'SAAP', m: o.d ? 52 : 27.4, v: { ...FREE, gb: .5, gt: 1.3, gv: 10.7, gj: 3, ge: 10.6 }, eg: 12.8, how: ['바닥: 레벨러 위에 얹힘', '천장: 채널에 끼워짐', '유리 사이는 폴리카보네이트'], as: ['유리 사이 틈 3 mm'] }),
+    a35: () => ({ pair: 'SAAP', m: 26, v: { ...FREE, gb: 1, gt: 1, gv: 6, gj: 3, ge: 6 }, eg: 19, how: ['바닥: 고임목 위에 얹힘', '천장: 채널에 끼워지고 고무로 잡음'], as: ['유리와 채널 안쪽 바닥 사이 6 mm', '고무의 버팀은 계산에 넣지 않음'] }),
+    mw: o => ({ pair: 'SASP', m: { 60: 24, 75: 27, 100: 31 }[o.T] + (o.a ? 4 : 0), v: { ...hang, F0: 300, ks: 2e4, gd: 25, gv: 25, gj: 2, ge: 10 }, eg: 25, how: ['천장: 트롤리 두 개로 레일에 매달림', '바닥: 씰이 눌러서 버팀'], as: ['바닥 씰이 누르는 힘 한쪽에 약 300 N', '레일과 앵글의 강성 1500 N/mm'] }),
+    gw: () => ({ pair: 'SAAP', m: 32, v: { ...hang, F0: 0, ks: 0, gd: 14, cb: 1000, gb: 1, gv: 20, gj: 4, ge: 6 }, eg: 20, how: ['천장: 러너 두 개로 레일에 매달림', '바닥: 고정 볼트를 내려 잡음'], as: ['바닥 고정 볼트의 내력 약 1 kN', '레일과 앵글의 강성 1500 N/mm'] }),
+    fd: () => ({ pair: 'SAAP', m: 28, v: { ...hang, F0: 0, ks: 0, gd: 10, gb: 2, gv: 10, gj: 2, ge: 5, kt: 1e6, tc: 3000 }, eg: 20, how: ['천장: 러너로 상부 레일에 매달림', '바닥: 하부 레일이 앞뒤만 잡음', '문짝끼리 경첩으로 이음'], as: ['경첩 이음의 내력 약 3 kN', '러너마다 같은 무게를 받는다고 봄'] }),
+    air: () => ({ pair: 'SASP', m: 18, v: clip, eg: 34, how: ['바닥: 고정 없이 얹힘', '천장: 채널에 끼워짐'], as: ['천장 속 유닛과 덕트의 무게는 넣지 않음'] }),
+  };
+  const LV = [['약', .1, .3], ['중', .2, .6], ['강', .3, 1], ['극한', .5, 2]];
+  /* 비교 한 쌍의 입력: a = 일반 제품, b = SAPER WALL */
+  const pairOf = (id, o, M, lv = 2, dir = 0) => {
+    const g = G[id](o), s = SP[g.pair], n = M.n || (id === 'air' ? 1 : id === 'a80' || id === 'a35' ? 4 : 3), H = M.H * k, B = M.L / n * k, [, pga, dr] = LV[lv], d = [[1, .3], [.3, 1]][dir];
+    const c = { wave: 'q', seed: 1, dur: 20, pga, rx: d[0], ry: d[1], rz: .65, fg: 2.5, fs: 2, Tb: .5, drift: dr / 100, dz: .003, H, B, n, inset: Math.min(.06, B * .1), Kc: 5e5, Kp: 3e6, zc: .2, zs: .05, mu: .3, slot: .015, ends: true, dt: 1e-4 };
+    const mm = q => Object.fromEntries(Object.entries(q).map(([a, v]) => [a, 'gd gb gt gv gj ge slot'.includes(a) ? v * k : v]));
+    const mA = g.m * B * H; const a = { ...c, m: mA, ...mm(g.v) };
+    if (g.v.kh) { a.h0 = mA * 9.80665 / 2; a.slot = 1; }
+    if (g.v.slot && !g.v.kh) a.slot = 1; // 붙잡는 핀이 없으므로 이동 제한이 없다
+    const b = { ...c, m: s.m * B * H, ks: 8e4, F0: 450, ...mm({ gd: s.gd, gb: s.gb, gt: s.gt, gv: s.gv, gj: s.gj, ge: s.ge }) };
+    return { a, b, g, s, n, B, H };
+  };
+  /* SAPER WALL을 같은 크기로 세운 부품(products.js의 도면값). ro = 어디에 붙어 움직이는가: f 바닥, c 천장, p 패널 */
+  const saper = (P, prod, n, W, H, LU) => {
+    const q = P[prod], L = n * W, k = LU.kit(), st = LU.stroke, up = (p, d) => p.map(([a, b]) => [a, b + d]), M = { base: 'char', slide: 'steel', rein: 'steel', chan: 'steel', alu: 'alu', wool: 'wool', board: 'gyp', skin: 'skin', glass: 'glass' }, box = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
+    for (const [m, t, p] of q.bf) k.X('f', '', M[m], 0, L, [st(p, t)], { ro: ['f'] });
+    for (const [m, t, p] of q.tf) k.X('c', '', M[m], 0, L, [st(up(p, H), t)], { ro: ['c'] });
+    if (q.wall) k.B('w', '', 'conc', 0, L, 0, H, -140, -40, { ro: ['f'] });
+    for (let i = 0; i < n; i++) {
+      const g = q.gj / 2, x0 = i * W + g, x1 = (i + 1) * W - g, r = { ro: ['p', i] };
+      for (const [m, t, p] of q.bm) k.X('b', '', M[m], x0, x1, [st(p, t)], r);
+      for (const [m, t, p] of q.tm) k.X('t', '', M[m], x0, x1, [st(up(p, H), t)], r);
+      for (const [m, a, b, y0, y1] of q.bd) k.B('d', '', M[m], x0, x1, y0, H + y1, a, b, r);
+      for (const x of [x0 + 60, x1 - 60]) { k.Y('s', '', 'red', 18, 47, [Array.from({ length: 20 }, (_, j) => [x + 13 * Math.cos(j * Math.PI / 10), 13 * Math.sin(j * Math.PI / 10)])], { ro: ['f'] }); k.Y('s', '', 'bolt', 0, 60, [Array.from({ length: 12 }, (_, j) => [x + 5 * Math.cos(j * Math.PI / 6), 5 * Math.sin(j * Math.PI / 6)])], { ro: ['f'] }); }
+      if (i && q.pvc) for (const s of q.wall ? [1] : [-1, 1]) k.Y('v', '', 'pvc', 98, H - 21, [box(i * W - 4.5, i * W + 4.5, s > 0 ? 44 : -48, s > 0 ? 48 : -44)], { ro: ['j', i] });
+    }
+    return { parts: k.parts, L, H, n, W };
+  };
+  /* 일반 제품 부품이 어디에 붙어 있는지 */
+  const role = (q, M, id) => {
+    if (q.p != null) return ['p', q.p];
+    const f = q.polys ? q.polys.flat() : [], y = q.kind === 'c' ? M.H : q.kind === 'y' ? (q.a + q.b) / 2 : f.reduce((s, p) => s + p[1], 0) / f.length;
+    if (id === 'air') return q.id === 'base' ? ['f'] : /^(cc|flex|dif|case|pre|med|fan)$/.test(q.id) ? ['c'] : ['p', 0];
+    if (/^(pin|lev|levn|pad|plate|conc|jamb|base|skirt)$/.test(q.id)) return ['f'];
+    if (q.id === 'ang' || q.kind === 'x') return [y < M.H / 2 ? 'f' : 'c'];
+    const x = q.kind === 'z' || q.kind === 'y' ? f.reduce((s, p) => s + p[0], 0) / f.length : 0;
+    return ['j', Math.max(0, Math.min(M.n || 4, Math.round((x - (M.off || 0)) / (M.W || 900))))];
+  };
+  /* 시각마다 가장 많이 들린 모서리(mm) */
+  const lift = (r, p) => { const o = new Float32Array(r.nr), s = p.B / 2 - p.inset; for (let f = 0; f < r.nr; f++) for (let i = 0; i < r.n; i++) { const j = f * r.n + i; o[f] = Math.max(o[f], (r.rec.z[j] + s * Math.abs(r.rec.th[j])) * 1e3); } return o; };
+  return { G, SP, LV, pairOf, saper, role, lift };
 })();
 /* ---- 전 제품 보기: lineup.js의 부품을 선 그림으로 세우고, 조립·분해·작동을 보여 준다. 실사는 블렌더로 렌더한 사진 ---- */
 const makeLineup = (T, X) => {
@@ -1175,6 +1416,12 @@ const makeLineup = (T, X) => {
   const def = p => Object.fromEntries(p.opt.map(o => [o[0], o[3]])), opts = {}, P0 = id => LU.LIST.find(p => p.id === id);
   LU.LIST.forEach(p => opts[p.id] = def(p));
 
+  /* 조인트 보기는 높이 y에서 수평으로 잘라 속을 보여 준다 */
+  const cutAt = (q, y) => {
+    if (q.kind === 'c') return null; if (q.kind === 'y') return q.a >= y ? null : { ...q, b: Math.min(q.b, y) };
+    const polys = q.polys.map(p => { const o = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], A = a[1] <= y, B = b[1] <= y; if (A) o.push(a); if (A !== B) o.push([a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y]); } return o; }).filter(p => p.length > 2);
+    return polys.length ? { ...q, polys } : null;
+  };
   const geoOf = q => {
     if (q.kind === 'c') { const g = new T.CylinderGeometry(q.r * k, q.r * k, q.l * k, 28); g.rotateZ(Math.PI / 2 + q.ang); g.translate(q.c[0] * k, q.c[1] * k, q.c[2] * k); return [g]; }
     return q.polys.map(p => {
@@ -1188,9 +1435,9 @@ const makeLineup = (T, X) => {
   };
   const free = g => g && g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
   const build = () => {
-    const p = P0(L.o.pr), M = L.M = p.make(opts[p.id]); if (L.G) { sc.remove(L.G); free(L.G); }
+    const p = P0(L.o.pr), M = L.M = p.make(opts[p.id]); L.cut = L.view === 'jt'; const parts = L.cut ? M.parts.map(q => cutAt(q, 900)).filter(Boolean) : M.parts; if (L.G) { sc.remove(L.G); free(L.G); }
     const G = L.G = new T.Group(); L.parts = []; const by = new Map();
-    for (const q of M.parts) { const key = [q.id, q.p ?? '', q.e.join(), q.seal || '', q.lv ? (q.id === 'inner' ? 'i' : q.a + '_' + q.polys[0][0][0]) : '', q.run || '', q.spin || ''].join('|'); (by.get(key) || by.set(key, []).get(key)).push(q); }
+    for (const q of parts) { const key = [q.id, q.mat === 'glass' ? '' : q.mat, q.p ?? '', q.w || '', q.dr || '', q.e.join(), q.seal || '', q.lv ? (q.id === 'inner' ? 'i' : q.a + '_' + q.polys[0][0][0]) : '', q.run || '', q.spin || ''].join('|'); (by.get(key) || by.set(key, []).get(key)).push(q); }
     for (const [, qs] of by) {
       const q = qs[0], g = new T.Group(), pos = [], nor = [], ln = [];
       for (const w of qs) for (const g0 of geoOf(w)) {
@@ -1203,27 +1450,36 @@ const makeLineup = (T, X) => {
       const inn = new T.Group(); inn.add(m, l); g.add(inn); G.add(g); L.parts.push({ q, g, inn, m, l, op, cx: q.p == null || !M.W ? 0 : ((q.p + .5) * M.W + (M.off || 0)) * k });
     }
     /* 바닥과 천장 */
-    const mk = (y, c) => { const g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); const m = new T.Mesh(g, face(c, 1)); m.scale.set((M.L + 1400) * k, 1, 2.2); m.position.set(M.L / 2 * k, y * k, .15); m.renderOrder = -2; return m; };
+    const mk = (y, c) => { const g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); const m = new T.Mesh(g, face(c, 1)), b = M.box; if (b) { m.scale.set((b[1] - b[0] + 1400) * k, 1, (b[3] - b[2] + 1400) * k); m.position.set((b[0] + b[1]) / 2 * k, y * k, (b[2] + b[3]) / 2 * k); } else { m.scale.set((M.L + 1400) * k, 1, M.door ? 3 : 2.2); m.position.set(M.L / 2 * k, y * k, M.door ? .4 : .15); } m.renderOrder = -2; return m; };
     L.fl = mk(-.6, '#f1f3f6'); G.add(L.fl);
     if (M.flow) { const cv = new T.CatmullRomCurve3(M.flow.map(a => new T.Vector3(a[0] * k, a[1] * k, (a[2] || 0) * k)), false, 'centripetal'), n = 90, bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(n * 3), 3)); bg.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(n * 3), 3)); const pt = new T.Points(bg, new T.PointsMaterial({ size: 7, sizeAttenuation: false, vertexColors: true, depthTest: false, transparent: true, opacity: .9 })); pt.renderOrder = 9; pt.frustumCulled = false; G.add(pt); L.flow = { cv, pt, n, j: Array.from({ length: n }, () => [Math.random() - .5, Math.random() - .5, Math.random() - .5]) }; } else L.flow = null;
     sc.add(G); L.dirty = true;
   };
+  const recut = () => { if (L.cut !== (L.view === 'jt')) { build(); size(); } };
   const frameTo = (now) => {
     const M = L.M, w = L.view, pre = matchMedia('(max-width:899px)').matches, x0 = (M.minX ?? (M.sealGap ? -900 : 0)), top = M.minX != null ? M.H + 520 : M.move && M.sealGap ? M.H + 200 : M.H;
-    const o = w === 'all' ? { tg: [(x0 + M.L) / 2, top / 2 - (pre ? .13 : .035) * top, 0], w: (M.L - x0) * 1.02 + 500, h: top * (pre ? 1.55 : 1.27) + (L.exT ? 700 : 0) } : w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 900, 0], w: 300, h: 240 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
-    const a = L.W / L.Hh; const s = Math.max(o.h, o.w / a * (w === 'all' ? .92 : 1)) * k; L.goal = { tg: new T.Vector3(o.tg[0] * k, o.tg[1] * k, 0), s, th: w === 'top' ? -.62 : -.62, ph: w === 'top' ? -.30 : w === 'low' ? .34 : w === 'jt' ? .7 : .30 }; if (now) { L.tg.copy(L.goal.tg); L.size = s; L.th = L.goal.th; L.ph = L.goal.ph; L.goal = null; } L.dirty = true;
+    if (w === 'all' && M.box) { // 꺾인 벽: 상자의 모서리를 화면에 비춰 맞춘다
+      const th = -.55, ph = .42, b = M.box, R = new T.Vector3(Math.cos(th), 0, -Math.sin(th)), U = new T.Vector3(-Math.sin(th) * Math.sin(ph), Math.cos(ph), -Math.cos(th) * Math.sin(ph)), m = [1e9, -1e9, 1e9, -1e9], v = new T.Vector3();
+      for (const x of [b[0], b[1]]) for (const y of [0, M.H + (L.exT ? 200 : 0)]) for (const z of [b[2], b[3]]) { v.set(x * k, y * k, z * k); const p = v.dot(R), q = v.dot(U); m[0] = Math.min(m[0], p); m[1] = Math.max(m[1], p); m[2] = Math.min(m[2], q); m[3] = Math.max(m[3], q); }
+      const a = L.W / L.Hh, hh = (m[3] - m[2]) * (pre ? 1.45 : 1.24) + (L.exT ? .5 : 0), s = Math.max(hh, (m[1] - m[0] + .35 + (L.exT ? .5 : 0)) / a), tg = R.clone().multiplyScalar((m[0] + m[1]) / 2).addScaledVector(U, (m[2] + m[3]) / 2 - s * (pre ? .07 : .045));
+      L.goal = { tg, s, th, ph }; if (now) { L.tg.copy(tg); L.size = s; L.th = th; L.ph = ph; L.goal = null; } L.dirty = true; return;
+    }
+    const o = w === 'all' ? { tg: [(x0 + M.L) / 2, top / 2 - (pre ? .13 : .035) * top, 0], w: (M.L - x0) * 1.02 + 500, h: top * (pre ? 1.55 : 1.27) + (L.exT ? 700 : 0) } : w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
+    const a = L.W / L.Hh; const s = Math.max(o.h, o.w / a * (w === 'all' ? .92 : 1)) * k; L.goal = { tg: new T.Vector3(o.tg[0] * k, o.tg[1] * k, o.tg[2] * k), s, th: w === 'top' ? -.62 : -.62, ph: w === 'top' ? -.30 : w === 'low' ? .34 : w === 'jt' ? .95 : .30 }; if (now) { L.tg.copy(L.goal.tg); L.size = s; L.th = L.goal.th; L.ph = L.goal.ph; L.goal = null; } L.dirty = true;
   };
   const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
   const pose = tm => {
     const M = L.M, S = M.steps, mv = M.move ? M.move(L.t) : null, ret = ss(L.t / .05);
     for (const p of L.parts) {
       const q = p.q, si = S.findIndex(s => s[2].includes(q.id)), on = L.step < 0 || si <= L.step, cur = L.step >= 0 && si === L.step, dr = cur ? 1 - ss(L.an) : 0;
-      p.g.visible = on; if (!on) continue;
+      p.g.visible = on && !(q.hung && L.t > .002) && !(/^p?clip$/.test(q.id) && L.view === 'all' && L.step < 0 && L.ex < .02); if (!p.g.visible) continue;
       const ex = L.ex, e = q.e, f = Math.max(ex, dr * .8);
       let x = e[0] * f, y = e[1] * f, z = e[2] * f; if (ex < .01 && dr > 0 && !x && !y && !z) y = 260 * dr;
       if (q.seal && M.sealGap) y -= q.seal * M.sealGap * ret * (1 - ex);
       p.g.position.set(0, 0, 0); p.g.rotation.set(0, 0, 0); p.inn.position.set(x * k, y * k, z * k); p.inn.rotation.set(0, 0, 0); p.inn.scale.set(1, 1, 1);
       if (mv && q.p != null) { const w = mv[q.p]; p.g.position.set(w[0] * k, 0, w[1] * k); p.g.rotation.y = w[2]; p.inn.position.x -= p.cx; }
+      if (q.xf) { p.g.position.set(q.xf[0] * k, 0, q.xf[1] * k); p.g.rotation.y = q.xf[2]; }
+      if (q.dr && M.door) { const d = M.door; if (d.kind === 'slide') p.g.position.x = d.dx * ss(L.t) * k; else { const a = d.sg * L.t * 95 * Math.PI / 180, C = Math.cos(a), s = Math.sin(a); p.g.rotation.y = a; p.g.position.set((d.x - d.x * C - d.z * s) * k, 0, (d.z + d.x * s - d.z * C) * k); } }
       if (M.level && q.lv) { const v = L.lvv, fl = X => v * (X / M.L - .5) - Math.abs(v) / 2; if (q.id === 'inner') { p.inn.rotation.z = Math.atan(v / M.L); p.inn.position.y += fl(0) * k; } else { const X = q.polys[0].reduce((a, b) => a + b[0], 0) / q.polys[0].length, d = fl(X); if (q.id === 'lev') { const H0 = q.b - q.a, s = (H0 - d) / H0; p.inn.scale.y = s; p.inn.position.y += (q.b - q.b * s) * k; } else if (q.a < 20) p.inn.position.y += d * k; } }
       if (q.spin && L.flow && !calm) { const c = q.spin, a = tm * 6; p.inn.rotation.z = a; p.inn.position.x += (c[0] - c[0] * Math.cos(a) + c[1] * Math.sin(a)) * k; p.inn.position.y += (c[1] - c[0] * Math.sin(a) - c[1] * Math.cos(a)) * k; }
       const dim = L.step >= 0 && !cur && L.an < 5, c = p.m.material.uniforms; c.o.value = p.op; p.l.material.opacity = dim ? .45 : 1; if (cur && q.mat !== 'glass') { c.c.value.copy(hex(COL[q.mat] || '#ddd')).lerp(hex('#a8c0f5'), .55); } else c.c.value.copy(hex(COL[q.mat] || '#ddd'));
@@ -1234,51 +1490,132 @@ const makeLineup = (T, X) => {
   const draw = () => { const a = L.W / L.Hh, h = L.size / 2 / L.z; cam.left = -h * a; cam.right = h * a; cam.top = h; cam.bottom = -h; const d = new T.Vector3(Math.sin(L.th) * Math.cos(L.ph), Math.sin(L.ph), Math.cos(L.th) * Math.cos(L.ph)); VD.value.copy(d); cam.position.copy(L.tg).addScaledVector(d, 20); cam.up.set(0, 1, 0); cam.lookAt(L.tg); cam.updateProjectionMatrix(); r.render(sc, cam); };
   const size = () => { const b = st.getBoundingClientRect(); if (!b.width) return; L.W = b.width; L.Hh = b.height; r.setSize(L.W, L.Hh, false); r.getDrawingBufferSize(RES); RES.divideScalar(r.getPixelRatio()); for (const p of L.parts || []) p.l.material.resolution.copy(RES); L.dirty = true; };
   let last = 0; const loop = t => {
-    if (!L.on) return; requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (L.look !== '3d' && !L.play) return; let mv = L.dirty || !!L.flow; L.dirty = false;
+    if (!L.on) return; requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (L.look === 'eq') { if (QS.play && QS.R) { const D = (QS.R[0].nr - 2) * QS.R[0].fdt; QS.t += dt; if (QS.t >= D) { QS.t = D; QS.play = false; ui(); } L.dirty = true; } if (L.dirty) { L.dirty = false; qPose(); qDraw(); qHud(); } return; }
+    if (L.look !== '3d' && !L.play) return; let mv = L.dirty || !!L.flow; L.dirty = false;
     const E = v => calm ? 1 : 1 - Math.exp(-dt * v); if (Math.abs(L.exT - L.ex) > .002) { L.ex += (L.exT - L.ex) * E(7); mv = true; } else L.ex = L.exT;
     if (L.goal) { const g = L.goal, e = E(6); L.tg.lerp(g.tg, e); L.size += (g.s - L.size) * e; L.th += (g.th - L.th) * e; L.ph += (g.ph - L.ph) * e; if (Math.abs(g.s - L.size) < .001 && L.tg.distanceTo(g.tg) < .001) L.goal = null; mv = true; }
     if (L.step >= 0 && L.an < 1) { L.an = calm ? 1 : Math.min(1, L.an + dt * 1.3); mv = true; }
-    if (L.play) { L.t += dt / 9 * L.dir; if (L.t >= 1 || L.t <= 0) { L.t = Math.max(0, Math.min(1, L.t)); L.play = false; ui(); } op(); mv = true; }
+    if (L.play) { L.t += dt / (L.M.door ? 2.6 : 9) * L.dir; if (L.t >= 1 || L.t <= 0) { L.t = Math.max(0, Math.min(1, L.t)); L.play = false; ui(); } op(); mv = true; }
     if (mv && L.look === '3d') { pose(t / 1000); draw(); }
+  };
+  /* 지진 비교: 위는 일반 제품, 아래는 같은 크기의 SAPER WALL. 같은 지진파로 따로 계산해 같은 시각을 보여 준다 */
+  const QS = { lv: 2, dir: 0, mag: 10, t: 0, play: false, key: '', job: 0, th: -.3, ph: .12, R: null }, QC = [];
+  const qPart = (parts, M, sc, id) => {
+    const by = new Map(), put = (r, q) => { const a = r.join('_') + '|' + q.mat; (by.get(a) || by.set(a, { r, mat: q.mat, qs: [] }).get(a)).qs.push(q); };
+    for (const q of parts) { if (q.hung || q.id === 'col' || q.id === 'clip' || q.at || (q.id === 'rail' && q.kind === 'z')) continue; put(q.ro || QK.role(q, M, id), q.kind === 'x' && q.a < 0 && id !== 'air' ? { ...q, a: 0 } : q); }
+    const out = [];
+    for (const { r, mat, qs } of by.values()) {
+      const pos = [], nor = [], ln = [];
+      for (const w of qs) for (const g0 of geoOf(w)) { const e = new T.EdgesGeometry(g0, w.kind === 'c' ? 50 : 28).attributes.position.array; for (let i = 0; i < e.length; i++) ln.push(e[i]); const n = g0.index ? g0.toNonIndexed() : g0, a = n.attributes.position.array, b = n.attributes.normal.array; for (let i = 0; i < a.length; i++) { pos.push(a[i]); nor.push(b[i]); } g0.dispose(); }
+      const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); ge.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+      const op = mat === 'glass' ? .42 : mat === 'poly' ? .55 : 1, m = new T.Mesh(ge, face(COL[mat] || '#dddddd', op)), lm = new LineMaterial({ linewidth: 1.1 }); lm.color.copy(INK); lm.resolution.copy(RES);
+      const lg = new LineSegmentsGeometry(); lg.setPositions(ln); const l = new LineSegments2(lg, lm); m.renderOrder = op < 1 ? 5 : 0; l.renderOrder = op < 1 ? 6 : 2; m.frustumCulled = l.frustumCulled = false;
+      const g = new T.Group(), inn = new T.Group(); inn.add(m, l); g.add(inn); sc.add(g); out.push({ r, g, inn, l });
+    }
+    return out;
+  };
+  const qBuild = () => {
+    const p = P0(L.o.pr), o = { ...opts[p.id] }; if ('u' in o) o.u = 0; if ('c' in o) o.c = 'I'; if ('s' in o) o.s = 'R';
+    const key = JSON.stringify([p.id, o, QS.lv, QS.dir]); if (key === QS.key && QS.R) { L.dirty = true; return; } const geo = JSON.stringify([p.id, o]);
+    const M = p.make(o), q = QK.pairOf(p.id, o, M, QS.lv, QS.dir);
+    if (geo !== QS.geo) {
+      QS.geo = geo; for (const c of QC) free(c.sc); QC.length = 0; const S = QK.saper(P, q.g.pair, q.n, M.L / q.n, M.H, LU);
+      for (const [m, id] of [[M, p.id], [S, 'saper']]) {
+        const sc = new T.Scene(), box = (w, h, d, x, y, z, c) => { const g = new T.BoxGeometry(w, h, d), me = new T.Mesh(g, face(c, 1)), lg = new LineSegmentsGeometry(); me.position.set(x, y, z); lg.setPositions(Array.from(new T.EdgesGeometry(g).attributes.position.array)); const lm = new LineMaterial({ linewidth: 1 }); lm.color.copy(hex('#9aa3b0')); lm.resolution.copy(RES); const l = new LineSegments2(lg, lm); l.position.copy(me.position); const G = new T.Group(); G.add(me, l); sc.add(G); return { G, l }; };
+        const W = M.L * k, h = M.H * k, ge = q[id === 'saper' ? 'b' : 'a'].ge, E = [box(.12, h, .5, -.06 - ge, h / 2, 0, '#e6e9ee'), box(.12, h, .5, W + .06 + ge, h / 2, 0, '#e6e9ee')], fl = box(W + .8, .06, .9, W / 2, -.031, 0, '#eef1f5'), ce = box(W + .8, .06, .5, W / 2, h + .031 + (m.sealGap ? .12 : 0), 0, '#e6e9ee');
+        QC.push({ sc, E, ce, fl, parts: qPart(m.parts, m, sc, id), n: q.n, B: M.L * k / q.n, H: h });
+      }
+    }
+    QS.key = key; QS.q = q; QS.R = null; QS.t = 0; const job = ++QS.job, pr = [q.a, q.b], res = [], fin = (r, i) => { if (job !== QS.job) return; res[i] = r; if (res[0] && res[1]) { QS.R = res; QS.up = [QK.lift(res[0], q.a), QK.lift(res[1], q.b)]; QS.play = !calm; ui(); L.dirty = true; } };
+    pr.forEach((a, i) => { try { const u = URL.createObjectURL(new Blob([$('sim').textContent + ';onmessage=e=>postMessage(simulate(e.data))'], { type: 'text/javascript' })), w = new Worker(u); w.onmessage = e => { fin(e.data, i); w.terminate(); URL.revokeObjectURL(u); }; w.onerror = () => { w.terminate(); setTimeout(() => fin(simulate(a), i), 30); }; w.postMessage(a); } catch (e) { setTimeout(() => fin(simulate(a), i), 30); } });
+    L.dirty = true;
+  };
+  const qPose = () => {
+    if (!QS.R) { for (const c of QC) for (const p of c.parts) { p.g.position.set(0, 0, 0); p.g.rotation.set(0, 0, 0); p.inn.position.set(0, 0, 0); } return; }
+    QC.forEach((c, j) => {
+      const r = QS.R[j], f = Math.max(0, Math.min(r.nr - 1.001, QS.t / r.fdt)), a = Math.floor(f), u = f - a, m = QS.mag, at = (A, i, s = r.n) => A[a * s + i] * (1 - u) + A[(a + 1) * s + i] * u, cx = at(r.mo.cx, 0, 1) * m, cy = at(r.mo.cy, 0, 1) * m, cz = at(r.mo.cz, 0, 1) * m;
+      const D = i => [at(r.rec.x, i), at(r.rec.z, i) - r.sag, at(r.rec.y, i), at(r.rec.th, i), at(r.rec.ph, i)].map(v => v * m);
+      for (const p of c.parts) {
+        const [t, i] = p.r; if (t === 'f') continue; if (t === 'c') { p.g.position.set(cx, cz, cy); continue; }
+        let X, d; if (t === 'p') { d = D(i); X = (i + .5) * c.B; } else { const A = Math.max(0, i - 1), B = Math.min(c.n - 1, i), e = D(A), g = D(B); X = i * c.B; const s = (q, w) => [q[0], q[1] - w * q[3], q[2], q[3], q[4]], q = s(e, i === 0 ? -c.B / 2 : c.B / 2), w = s(g, i === c.n ? c.B / 2 : -c.B / 2); d = q.map((v, n) => (v + w[n]) / 2); }
+        p.g.position.set(X + d[0], c.H / 2 + d[1], d[2]); p.g.rotation.set(d[4], 0, -d[3]); p.inn.position.set(-X, -c.H / 2, 0);
+      }
+      c.ce.G.position.set(cx, cz, cy); c.E.forEach(e => { const h = Math.atan(cx / c.H), v = Math.atan(cy / c.H); e.G.rotation.set(v, 0, -h); });
+    });
+  };
+  const qDraw = () => {
+    const W = L.W, h2 = Math.floor(L.Hh / 2), c0 = QC[0]; if (!c0) return; const bar = matchMedia('(max-width:899px)').matches ? 62 : 74, hd = 34, u0 = h2 - bar - hd, S = Math.max((c0.H + .42) * 1.06, (c0.B * c0.n + .7) * u0 / W) / L.z / u0, dir = new T.Vector3(Math.sin(QS.th) * Math.cos(QS.ph), Math.sin(QS.ph), Math.cos(QS.th) * Math.cos(QS.ph)); VD.value.copy(dir); r.setScissorTest(true);
+    QC.forEach((c, j) => {
+      const y = j ? 0 : h2, h = j ? h2 : L.Hh - h2, use = j ? h - bar - hd : h - hd, a = W / use, w = c.B * c.n, s = S * use; r.setViewport(0, y, W, h); r.setScissor(0, y, W, h);
+      RES.set(W, h); for (const p of c.parts) p.l.material.resolution.copy(RES); for (const e of [...c.E, c.ce, c.fl]) e.l.material.resolution.copy(RES);
+      const px = s / use, top = s / 2 + hd * px, bot = -s / 2 - (j ? bar * px : 0); cam.left = -s * a / 2; cam.right = s * a / 2; cam.top = top; cam.bottom = bot; const tg = new T.Vector3(w / 2, c.H / 2 + .03, 0); cam.position.copy(tg).addScaledVector(dir, 20); cam.up.set(0, 1, 0); cam.lookAt(tg); cam.updateProjectionMatrix(); r.render(c.sc, cam);
+    });
+    r.setScissorTest(false); r.setViewport(0, 0, W, L.Hh);
+  };
+  const N1 = v => v < .05 ? '0' : v.toFixed(1), KN = v => v < 50 ? '없음' : (v / 1000).toFixed(1);
+  const qHud = () => { const e = $('luq'); if (!e || L.look !== 'eq') return; const f = QS.R ? Math.min(QS.R[0].nr - 1, Math.round(QS.t / QS.R[0].fdt)) : 0; ['qa', 'qb'].forEach((i, j) => { $(i).textContent = QS.R ? `들림 ${N1(QS.up[j][f])} mm` : '계산 중'; }); const g = $('lurg'); if (g && QS.R) { const T0 = QS.R[0].nr * QS.R[0].fdt; g.value = QS.t / T0; g.style.setProperty('--p', QS.t / T0 * 100 + '%'); $('luov').textContent = QS.t.toFixed(1) + '초'; } const c = $('qcur'); if (c && QS.R) c.setAttribute('transform', `translate(${(QS.t / (QS.R[0].nr * QS.R[0].fdt) * 300).toFixed(1)} 0)`); };
+  /* 받침에 맞는 조사: SGP와, 프리미엄과 */
+  const jo = (s, a, b) => { const h = s.charCodeAt(s.length - 1), f = h >= 0xac00 && h <= 0xd7a3 ? (h - 0xac00) % 28 > 0 : /[013678LMNR]$/.test(s); return s + (f ? a : b); };
+  const qPanel = p => {
+    const q = QS.q, g = q.g, s = q.s, R = QS.R, sg = (k, a, v) => `<div class="seg">${a.map(([x, t]) => `<button data-${k}="${x}" aria-pressed="${x === v}">${t}</button>`).join('')}</div>`;
+    let h = `<div class="luo"><p>지진 세기</p>${sg('ql', QK.LV.map((v, i) => [i, v[0]]), QS.lv)}<p class="s qn">바닥 최대 가속도 ${QK.LV[QS.lv][1]} g, 층간변위 ${QK.LV[QS.lv][2]}%</p></div><div class="luo"><p>주로 흔들리는 방향</p>${sg('qd', [[0, '벽 방향'], [1, '벽 직각']], QS.dir)}</div><div class="luo"><p>움직임 크게 보기</p>${sg('qm', [[1, '실제 크기'], [10, '10배']], QS.mag)}</div>`;
+    if (!R) return h + '<p class="s" role="status">두 벽을 계산하고 있습니다.</p>';
+    const [a, b] = R.map(r => r.mx), e = [q.a, q.b], left = (m, d) => Math.max(0, d - Math.max(0, m.open.v * 1e3)), row = (t, x, y) => `<tr><th scope="row">${t}</th><td>${x}</td><td>${y}</td></tr>`;
+    const lim = v => v > .995 ? '내력 도달' : (v * 100).toFixed(0) + '%', dn = b.down.v * 1e3;
+    h += `<table class="qt"><caption>20초 동안의 최댓값</caption><thead><tr><td></td><th scope="col">${p.name}</th><th scope="col">${g.pair}</th></tr></thead><tbody>` + row('바닥에서 들림 (mm)', N1(a.lift.v * 1e3), N1(b.lift.v * 1e3)) + row('옆으로 밀림 (mm)', N1(a.slip.v * 1e3), N1(b.slip.v * 1e3)) + row('옆 벽·패널과 충돌 (kN)', KN(a.edge.v), KN(b.edge.v)) + row(`천장에 남은 걸림 (mm)<small>처음 ${g.eg} / ${s.eg}</small>`, left(a, g.eg).toFixed(1), left(b, s.eg).toFixed(1)) + '</tbody></table>';
+    h += `<dl>${q.a.ct ? `<div><dt>${p.name} 상부 피스</dt><dd>${lim(a.tfix.v)}</dd></div>` : ''}${q.a.kt && q.n > 1 ? `<div><dt>${p.name} 패널 이음</dt><dd>${lim(a.tie.v)}</dd></div>` : ''}<div><dt>${g.pair} 이탈방지핀</dt><dd>${(b.pin.v / 1000).toFixed(1)} kN</dd></div><div><dt>${g.pair} 스프링 눌림</dt><dd>${dn >= s.gd ? `${s.gd} mm 한계까지` : `${dn.toFixed(1)} mm (한계 ${s.gd})`}</dd></div></dl>`;
+    const mx = Math.max(1, ...QS.up[0], ...QS.up[1]), path = u => { let d = ''; const n = u.length, st = Math.ceil(n / 300); for (let i = 0; i < n; i += st) { let m = 0; for (let j = i; j < Math.min(n, i + st); j++) m = Math.max(m, u[j]); d += (i ? 'L' : 'M') + (i / n * 300).toFixed(1) + ' ' + (88 - m / mx * 76).toFixed(1); } return d; };
+    h += `<figure class="qf"><figcaption>시간에 따른 들림 <span>최대 ${mx.toFixed(1)} mm</span></figcaption><svg viewBox="0 0 300 92" preserveAspectRatio="none" role="img" aria-label="시간에 따른 들림. ${p.name} 최대 ${N1(a.lift.v * 1e3)} mm, ${g.pair} 최대 ${N1(b.lift.v * 1e3)} mm"><path d="M0 88H300" class="ax"/><path d="${path(QS.up[0])}" class="a"/><path d="${path(QS.up[1])}" class="b"/><path id="qcur" d="M0 0V92" class="c"/></svg><p><i class="a"></i>${p.name}<i class="b"></i>${g.pair}</p></figure>`;
+    return h + `<div class="qd"><p>${jo(p.name, '을', '를')} 이렇게 보고 계산했습니다</p><ul>${g.how.map(v => `<li>${v}</li>`).join('')}</ul></div><div class="qd"><p>가정한 값</p><ul>${[...g.as, `${p.name} ${g.m.toFixed(1)} kg/m², ${g.pair} ${s.m} kg/m²`, '스프링 80 N/mm, 초기 압축력 450 N', '마찰계수 0.3'].map(v => `<li>${v}</li>`).join('')}</ul></div><p class="s">두 벽은 길이와 높이가 같고 같은 지진파를 받습니다. 틈과 걸림 깊이는 도면값이고, 위의 가정한 값이 바뀌면 결과도 바뀝니다. 계산 결과이며 성능 시험 성적이 아닙니다.</p>`;
   };
   /* 사진 */
   const shots = () => { const p = L.o.pr, q = P0(p); return LPH[p] ? { ...LPH[p] } : null; }, im = {};
-  const photo = () => { const s = shots(), I = $('luimg'); I.hidden = L.look !== 'ph'; el.style.visibility = L.look === 'ph' ? 'hidden' : ''; if (L.look !== 'ph' || !s) return; const n = s.n, i = n ? Math.round(L.t * (n - 1)) : 0, f = n && L.view === 'all' ? `lu/${L.o.pr}_${String(i).padStart(2, '0')}.webp` : `lu/${L.o.pr}_${L.view === 'all' ? 'all' : 'det'}.webp`; if (I.dataset.f !== f) { I.dataset.f = f; I.src = f; } if (n && !im[L.o.pr]) im[L.o.pr] = Array.from({ length: n }, (_, j) => { const x = new Image(); x.src = `lu/${L.o.pr}_${String(j).padStart(2, '0')}.webp`; return x; }); };
-  const op = () => { const M = L.M, o = $('luop'), i = $('lurg'); if (!i) return; i.value = M.level ? L.lvv : L.t; i.style.setProperty('--p', (M.level ? (L.lvv + M.level) / (2 * M.level) : L.t) * 100 + '%'); $('luov').textContent = M.level ? (L.lvv > 0 ? '+' : '') + L.lvv.toFixed(0) + ' mm' : Math.round(L.t * 100) + '%'; photo(); };
+  const JP = { L: '코너', T: 'T자', X: '십자', A: '135° 코너' };
+  const XV = { door: ['문', p => p === 'clip' ? '자동 슬라이딩 도어입니다.' : '여닫이문입니다.'], join: ['연결부', p => JP[{ sgp: 'L', lsp: 'T', prem: 'A', clip: 'L', plus: 'X', a80: 'T', a35: 'L' }[p]] + ' 연결입니다. 끝의 흰 기둥은 배경입니다.'], guide: ['유도 격납', () => '건물 기둥을 비켜 격납하는 중입니다.'], par: ['평행 격납', () => '패널을 돌리지 않고 앞으로 쌓는 중입니다.'], art: ['전시용', () => '전시용 75T입니다. 그림은 예시입니다.'] };
+  const photo = () => { const s = shots(), I = $('luimg'); I.hidden = L.look !== 'ph'; el.style.visibility = L.look === 'ph' ? 'hidden' : ''; if (L.look !== 'ph' || !s) return; const n = s.n, i = n ? Math.round(L.t * (n - 1)) : 0, f = XV[L.view] ? `lu/${L.o.pr}_${L.view}.webp` : n && L.view === 'all' ? `lu/${L.o.pr}_${String(i).padStart(2, '0')}.webp` : `lu/${L.o.pr}_${L.view === 'all' ? 'all' : 'det'}.webp`; if (I.dataset.f !== f) { I.dataset.f = f; I.src = f; } if (n && !im[L.o.pr]) im[L.o.pr] = Array.from({ length: n }, (_, j) => { const x = new Image(); x.src = `lu/${L.o.pr}_${String(j).padStart(2, '0')}.webp`; return x; }); };
+  const op = () => { if (L.look === 'eq') return; const M = L.M, o = $('luop'), i = $('lurg'); if (!i) return; i.value = M.level ? L.lvv : L.t; i.style.setProperty('--p', (M.level ? (L.lvv + M.level) / (2 * M.level) : L.t) * 100 + '%'); $('luov').textContent = M.level ? (L.lvv > 0 ? '+' : '') + L.lvv.toFixed(0) + ' mm' : Math.round(L.t * 100) + '%'; photo(); };
   const ui = () => {
     const p = P0(L.o.pr), M = L.M, o = opts[p.id], ph = shots(), b = (a, v, on, t) => `<button data-${a}="${v}" aria-pressed="${on}">${t}</button>`;
     $('lul').innerHTML = LU.LIST.map(q => `<button data-lp="${q.id}" aria-pressed="${q.id === p.id}"><b>${q.name}</b><span>${q.ko}</span></button>`).join('');
-    $('lulook').style.display = LPH[p.id] ? '' : 'none'; $('lulook').innerHTML = b('ll', '3d', L.look === '3d', '3D') + b('ll', 'ph', L.look === 'ph', '실사');
-    $('luv').innerHTML = (L.look === 'ph' ? [['all', '전체'], ['low', '상세']] : [['all', '전체'], ['low', '하부'], ['top', '상부'], ['jt', '조인트']]).map(a => b('lv', a[0], a[0] === L.view, a[1])).join('');
+    $('lulook').innerHTML = b('ll', '3d', L.look === '3d', '3D') + (LPH[p.id] ? b('ll', 'ph', L.look === 'ph', '실사') : '') + b('ll', 'eq', L.look === 'eq', '지진 비교');
+    $('luv').innerHTML = (L.look === 'ph' ? [['all', '전체'], ['low', '상세'], ...Object.keys(XV).filter(v => ph && ph[v]).map(v => [v, XV[v][0]])] : [['all', '전체'], ['low', '하부'], ['top', '상부'], ['jt', '조인트']]).map(a => b('lv', a[0], a[0] === L.view, a[1])).join('');
     $('luex').setAttribute('aria-pressed', L.exT === 1); $('luex').hidden = L.look === 'ph';
-    const has = M.move || M.level; $('luop').hidden = !has || (L.look === 'ph' && (!ph || !ph.n || L.view !== 'all'));
-    $('luop').innerHTML = has ? (M.move ? `<button id="lupl" class="ib" aria-label="${L.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${L.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>` : '') + `<label for="lurg">${M.level ? '바닥 높이 차' : M.moveName}</label><input id="lurg" type="range" min="${M.level ? -M.level : 0}" max="${M.level || 1}" step="${M.level ? 1 : .005}"><output id="luov"></output>` : '';
-    $('lup').innerHTML = `<div class="luh"><h2>${p.name}</h2><p>${p.ko}</p><p class="s">비앤씨 자료실 ${p.dw}</p></div>` + (L.look === 'ph' ? (p.opt.length ? `<p class="s">실사는 기본 사양(${p.opt.map(q => q[2].find(v => v[0] === q[3])[1]).join(', ')})으로 찍었습니다. 다른 사양은 3D에서 볼 수 있습니다.</p>` : '') : p.opt.map(q => `<div class="luo"><p>${q[1]}</p><div class="seg">${q[2].map(v => `<button data-lo="${q[0]}" data-v="${v[0]}" aria-pressed="${o[q[0]] === v[0]}">${v[1]}</button>`).join('')}</div></div>`).join(''))
+    const eq = L.look === 'eq'; $('luq').hidden = !eq; $('luv').hidden = eq;
+    if (eq) {
+      const pl = `<button id="lupl" class="ib" aria-label="${QS.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${QS.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>`;
+      $('luop').hidden = false; $('luex').hidden = true; $('luop').innerHTML = pl + `<label for="lurg">시간</label><input id="lurg" type="range" min="0" max="1" step=".001"><output id="luov"></output>`;
+      $('luq').innerHTML = `<p><b>${p.name}</b><span id="qa"></span></p><p><b>SAPER WALL ${QS.q.g.pair}</b><span id="qb"></span></p>${QS.mag > 1 ? '<em>움직임 10배</em>' : ''}`;
+      $('lup').innerHTML = `<div class="luh"><h2>${jo(p.name, '과', '와')} ${QS.q.g.pair}</h2><p>같은 지진에서 움직임 비교</p></div>` + qPanel(p); photo(); qHud(); return;
+    }
+    const mv = M.move || M.door, has = mv || M.level; $('luop').hidden = !has || (L.look === 'ph' && (!ph || !ph.n || L.view !== 'all'));
+    $('luop').innerHTML = has ? (mv ? `<button id="lupl" class="ib" aria-label="${L.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${L.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>` : '') + `<label for="lurg">${M.level ? '바닥 높이 차' : M.moveName}</label><input id="lurg" type="range" min="${M.level ? -M.level : 0}" max="${M.level || 1}" step="${M.level ? 1 : .005}"><output id="luov"></output>` : '';
+    $('lup').innerHTML = `<div class="luh"><h2>${p.name}</h2><p>${p.ko}</p><p class="s">비앤씨 자료실 ${p.dw}</p></div>` + (L.look === 'ph' ? (XV[L.view] ? `<p class="s">${XV[L.view][1](p.id)} 3D에서 사양을 바꿔 가며 볼 수 있습니다.</p>` : p.opt.length ? `<p class="s">실사는 기본 사양(${p.opt.filter(q => !'uc'.includes(q[0])).map(q => q[2].find(v => v[0] === q[3])[1]).join(', ')})으로 찍었습니다. 다른 사양은 3D에서 볼 수 있습니다.</p>` : '') : p.opt.map(q => `<div class="luo"><p>${q[1]}</p><div class="seg">${q[2].map(v => `<button data-lo="${q[0]}" data-v="${v[0]}" aria-pressed="${o[q[0]] === v[0]}">${v[1]}</button>`).join('')}</div></div>`).join(''))
       + (L.look === 'ph' ? '' : `<div class="lus"><p>조립 순서</p><ol>${M.steps.map((s, i) => `<li><button data-ls="${i}" aria-pressed="${i === L.step}"><i>${i + 1}</i><span><b>${s[0]}</b>${i === L.step ? `<small>${s[1]}</small>` : ''}</span></button></li>`).join('')}</ol>${L.step >= 0 ? '<button class="btn" data-ls="-1">완성 상태로</button>' : ''}</div>`)
       + `<dl>${M.spec.map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><p class="s">치수가 적힌 값은 도면 그대로이고, 치수가 없는 곡면과 조립 순서는 도면 그림에서 옮긴 것입니다.</p>`;
     op(); photo();
   };
   const reset = () => { L.step = -1; L.exT = L.ex = 0; L.t = 0; L.lvv = 0; L.play = false; L.view = 'all'; L.z = 1; L.th = -.62; L.ph = .3; };
-  const pick = id => { L.o.pr = id; reset(); build(); if (L.look === 'ph' && !LPH[id]) L.look = '3d'; ui(); frameTo(true); $('lup').scrollTop = 0; const b = $('lul').querySelector('[aria-pressed=true]'); if (b) { const l = $('lul'); l.scrollLeft = b.offsetLeft - l.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; l.scrollTop = b.offsetTop - l.offsetTop - l.clientHeight / 2; } };
+  const pick = id => { L.o.pr = id; reset(); build(); if (L.look === 'ph' && !LPH[id]) L.look = '3d'; if (L.look === 'eq') qBuild(); ui(); frameTo(true); $('lup').scrollTop = 0; const b = $('lul').querySelector('[aria-pressed=true]'); if (b) { const l = $('lul'); l.scrollLeft = b.offsetLeft - l.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; l.scrollTop = b.offsetTop - l.offsetTop - l.clientHeight / 2; } };
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const d = b.dataset, foc = Object.entries(d).map(([a, v]) => `[data-${a}="${v}"]`).join('') || (b.id ? '#' + b.id : '');
-    if (b.id === 'lux') { close(); return; } if (d.lp) pick(d.lp); else if (d.ll) { L.look = d.ll; L.play = false; if (L.look === 'ph') { L.step = -1; if (L.view !== 'all') L.view = 'low'; } ui(); L.dirty = true; frameTo(true); }
-    else if (d.lv) { L.view = d.lv; L.z = 1; if (d.lv !== 'all') { L.t = 0; L.play = false; } ui(); frameTo(); } else if (d.lo) { const o = P0(L.o.pr).opt.find(q => q[0] === d.lo), v = o[2].find(v => String(v[0]) === d.v)[0]; opts[L.o.pr][d.lo] = v; if (L.o.pr === 'lsp' && v === 55) opts.lsp.y = 'A'; build(); if (L.step >= L.M.steps.length) L.step = -1; ui(); frameTo(); }
-    else if (d.ls) { L.step = +d.ls === L.step ? -1 : +d.ls; L.an = 0; L.exT = 0; L.t = 0; ui(); L.dirty = true; } else if (b.id === 'luex') { L.exT = L.exT ? 0 : 1; L.step = -1; L.t = 0; L.view = 'all'; ui(); frameTo(); }
-    else if (b.id === 'lupl') { L.play = !L.play; L.step = -1; L.exT = 0; L.dir = L.t >= 1 ? -1 : L.dir && L.t > 0 ? L.dir : 1; if (L.play && L.t <= 0) L.dir = 1; const v = L.view; L.view = 'all'; if (v !== 'all' || L.t === 0) { L.t = Math.max(.001, L.t); frameTo(); } ui(); }
+    if (b.id === 'lux') { close(); return; } if (d.lp) pick(d.lp); else if (d.ql) { QS.lv = +d.ql; qBuild(); ui(); } else if (d.qd) { QS.dir = +d.qd; qBuild(); ui(); } else if (d.qm) { QS.mag = +d.qm; ui(); L.dirty = true; } else if (L.look === 'eq' && b.id === 'lupl') { if (!QS.R) return; QS.play = !QS.play; if (QS.play && QS.t >= (QS.R[0].nr - 3) * QS.R[0].fdt) QS.t = 0; ui(); }
+    else if (d.ll) { L.look = d.ll; L.play = false; QS.play = false; L.z = 1; if (L.look === 'eq') qBuild(); else size(); if (L.look === 'ph') { L.step = -1; if (L.view !== 'all') L.view = 'low'; } else if (XV[L.view]) L.view = 'all'; if (L.look === '3d') recut(); ui(); L.dirty = true; frameTo(true); }
+    else if (d.lv) { L.view = d.lv; L.z = 1; if (d.lv !== 'all') { L.t = 0; L.play = false; } recut(); ui(); frameTo(); } else if (d.lo) { const o = P0(L.o.pr).opt.find(q => q[0] === d.lo), v = o[2].find(v => String(v[0]) === d.v)[0]; const p = P0(L.o.pr), q = opts[p.id]; q[d.lo] = v; p.fix && p.fix(q, d.lo); L.t = 0; L.lvv = 0; L.play = false; if (L.view === 'low' || L.view === 'top') L.view = 'all'; build(); if (L.step >= L.M.steps.length) L.step = -1; ui(); frameTo(); }
+    else if (d.ls) { L.step = +d.ls === L.step ? -1 : +d.ls; L.an = 0; L.exT = 0; L.t = 0; ui(); L.dirty = true; } else if (b.id === 'luex') { L.exT = L.exT ? 0 : 1; L.step = -1; L.t = 0; L.view = 'all'; recut(); ui(); frameTo(); }
+    else if (b.id === 'lupl') { L.play = !L.play; L.step = -1; L.exT = 0; L.dir = L.t >= 1 ? -1 : L.dir && L.t > 0 ? L.dir : 1; if (L.play && L.t <= 0) L.dir = 1; const v = L.view; L.view = 'all'; recut(); if (v !== 'all' || L.t === 0) { L.t = Math.max(.001, L.t); frameTo(); } ui(); }
     if (foc && !document.contains(document.activeElement) || document.activeElement === document.body) { const n = root.querySelector(foc); n && n.focus({ preventScroll: true }); }
   });
-  root.addEventListener('input', e => { if (e.target.id !== 'lurg') return; L.play = false; L.step = -1; L.exT = 0; if (L.M.level) L.lvv = +e.target.value; else { const z = L.t === 0; L.t = +e.target.value; if (z && L.view === 'all') frameTo(); } op(); L.dirty = true; });
+  root.addEventListener('input', e => { if (e.target.id !== 'lurg') return; if (L.look === 'eq') { if (!QS.R) return; const w = QS.play; QS.play = false; QS.t = +e.target.value * (QS.R[0].nr - 2) * QS.R[0].fdt; if (w) $('lupl').innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l8.5-5.5z"/></svg>', $('lupl').setAttribute('aria-label', '재생'); L.dirty = true; return; } L.play = false; L.step = -1; L.exT = 0; if (L.M.level) L.lvv = +e.target.value; else { const z = L.t === 0; L.t = +e.target.value; if (z && L.view === 'all') frameTo(); } op(); L.dirty = true; });
   const pt = new Map(); let pd = 0; const zoom = f => { L.z = Math.max(.6, Math.min(12, L.z * f)); L.dirty = true; };
   el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); pd = 0; L.goal = null; });
-  el.addEventListener('pointermove', e => { const q = pt.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 2) { const [a, b] = [...pt.values()], D = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) zoom(D / pd); pd = D; } if (pt.size === 2 || e.shiftKey) { const s = L.size / L.z / L.Hh / (pt.size || 1); L.tg.add(new T.Vector3(-dx * s * Math.cos(L.th), dy * s, dx * s * Math.sin(L.th))); } else { L.th -= dx * .006; L.ph = Math.max(-1.2, Math.min(1.4, L.ph + dy * .005)); } L.dirty = true; });
+  el.addEventListener('pointermove', e => { const q = pt.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 2) { const [a, b] = [...pt.values()], D = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) zoom(D / pd); pd = D; } if (pt.size === 2 || e.shiftKey) { const s = L.size / L.z / L.Hh / (pt.size || 1); L.tg.add(new T.Vector3(-dx * s * Math.cos(L.th), dy * s, dx * s * Math.sin(L.th))); } else if (L.look === 'eq') { QS.th -= dx * .006; QS.ph = Math.max(-.2, Math.min(1.2, QS.ph + dy * .005)); } else { L.th -= dx * .006; L.ph = Math.max(-1.2, Math.min(1.4, L.ph + dy * .005)); } L.dirty = true; });
   const up = e => { pt.delete(e.pointerId); pd = 0; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   el.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .006)); }, { passive: false }); el.addEventListener('dblclick', () => zoom(1.6));
-  el.addEventListener('keydown', e => { const a = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) { L.th += a[0]; L.ph = Math.max(-1.2, Math.min(1.4, L.ph + a[1])); L.dirty = true; } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else return; e.preventDefault(); });
+  el.addEventListener('keydown', e => { const a = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) { const o = L.look === 'eq' ? QS : L; o.th += a[0]; o.ph = Math.max(-1.2, Math.min(1.4, o.ph + a[1])); L.dirty = true; } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else return; e.preventDefault(); });
   new ResizeObserver(() => { if (L.on) { size(); frameTo(true); } }).observe(st);
   let back = null; const close = () => { L.on = false; root.hidden = true; document.documentElement.style.overflow = ''; document.querySelector('main').inert = false; back && back.focus(); if (A) A.dirty = true; };
   root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  return Object.assign(L, { open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
+  return Object.assign(L, { QS, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
 };
 
 const $=i=>document.getElementById(i),mm=v=>v*1000,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
