@@ -166,8 +166,10 @@ const makeLineup = (T, X) => {
   };
   /* 사진 */
   const shots = () => { const p = L.o.pr, q = P0(p); return LPH[p] ? { ...LPH[p] } : null; }, im = {};
-  const JP = { L: '코너', T: 'T자', X: '십자', A: '135° 코너' };
-  const XV = { door: ['문', p => p === 'clip' ? '자동 슬라이딩 도어입니다.' : '여닫이문입니다.'], join: ['연결부', p => JP[{ sgp: 'L', lsp: 'T', prem: 'A', clip: 'L', plus: 'X', a80: 'T', a35: 'L' }[p]] + ' 연결입니다. 끝의 흰 기둥은 배경입니다.'], guide: ['유도 격납', () => '건물 기둥을 비켜 격납하는 중입니다.'], par: ['평행 격납', () => '패널을 돌리지 않고 앞으로 쌓는 중입니다.'], art: ['전시용', () => '전시용 75T입니다. 그림은 예시입니다.'] };
+  const JO = { sgp: 'L', lsp: 'T', prem: 'A', clip: 'L', plus: 'X', a80: 'T', a35: 'L' }, JP = { L: '코너', T: 'T자', X: '십자', A: '135° 코너' };
+  const XV = { door: ['문', p => p === 'clip' ? '자동 슬라이딩 도어입니다.' : '여닫이문입니다.'], join: ['연결부', p => JP[JO[p]] + ' 연결입니다. 끝의 흰 기둥은 배경입니다.'], guide: ['유도 격납', () => '건물 기둥을 비켜 격납하는 중입니다.'], par: ['평행 격납', () => '패널을 돌리지 않고 앞으로 쌓는 중입니다.'], art: ['전시용', () => '전시용 75T입니다. 그림은 예시입니다.'] };
+  /* 사진 옆에는 3D에서 고른 사양이 아니라 그 사진의 사양을 적는다 */
+  const shotSpec = p => { const o = { ...def(p), ...({ door: { u: p.id === 'clip' ? 2 : 1 }, join: { c: JO[p.id] }, guide: { s: 'G' }, par: { s: 'P' }, art: { f: 1 } }[L.view] || {}) }; return p.make(o).spec; };
   const photo = () => { const s = shots(), I = $('luimg'); I.hidden = L.look !== 'ph'; el.style.visibility = L.look === 'ph' ? 'hidden' : ''; if (L.look !== 'ph' || !s) return; const n = s.n, i = n ? Math.round(L.t * (n - 1)) : 0, f = XV[L.view] ? `lu/${L.o.pr}_${L.view}.webp` : n && L.view === 'all' ? `lu/${L.o.pr}_${String(i).padStart(2, '0')}.webp` : `lu/${L.o.pr}_${L.view === 'all' ? 'all' : 'det'}.webp`; if (I.dataset.f !== f) { I.dataset.f = f; I.src = f; } if (n && !im[L.o.pr]) im[L.o.pr] = Array.from({ length: n }, (_, j) => { const x = new Image(); x.src = `lu/${L.o.pr}_${String(j).padStart(2, '0')}.webp`; return x; }); };
   const op = () => { if (L.look === 'eq') return; const M = L.M, o = $('luop'), i = $('lurg'); if (!i) return; i.value = M.level ? L.lvv : L.t; i.style.setProperty('--p', (M.level ? (L.lvv + M.level) / (2 * M.level) : L.t) * 100 + '%'); $('luov').textContent = M.level ? (L.lvv > 0 ? '+' : '') + L.lvv.toFixed(0) + ' mm' : Math.round(L.t * 100) + '%'; photo(); };
   const ui = () => {
@@ -187,7 +189,7 @@ const makeLineup = (T, X) => {
     $('luop').innerHTML = has ? (mv ? `<button id="lupl" class="ib" aria-label="${L.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${L.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>` : '') + `<label for="lurg">${M.level ? '바닥 높이 차' : M.moveName}</label><input id="lurg" type="range" min="${M.level ? -M.level : 0}" max="${M.level || 1}" step="${M.level ? 1 : .005}"><output id="luov"></output>` : '';
     $('lup').innerHTML = `<div class="luh"><h2>${p.name}</h2><p>${p.ko}</p><p class="s">비앤씨 자료실 ${p.dw}</p></div>` + (L.look === 'ph' ? (XV[L.view] ? `<p class="s">${XV[L.view][1](p.id)} 3D에서 사양을 바꿔 가며 볼 수 있습니다.</p>` : p.opt.length ? `<p class="s">실사는 기본 사양(${p.opt.filter(q => !'uc'.includes(q[0])).map(q => q[2].find(v => v[0] === q[3])[1]).join(', ')})으로 찍었습니다. 다른 사양은 3D에서 볼 수 있습니다.</p>` : '') : p.opt.map(q => `<div class="luo"><p>${q[1]}</p><div class="seg">${q[2].map(v => `<button data-lo="${q[0]}" data-v="${v[0]}" aria-pressed="${o[q[0]] === v[0]}">${v[1]}</button>`).join('')}</div></div>`).join(''))
       + (L.look === 'ph' ? '' : `<div class="lus"><p>조립 순서</p><ol>${M.steps.map((s, i) => `<li><button data-ls="${i}" aria-pressed="${i === L.step}"><i>${i + 1}</i><span><b>${s[0]}</b>${i === L.step ? `<small>${s[1]}</small>` : ''}</span></button></li>`).join('')}</ol>${L.step >= 0 ? '<button class="btn" data-ls="-1">완성 상태로</button>' : ''}</div>`)
-      + `<dl>${M.spec.map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><p class="s">치수가 적힌 값은 도면 그대로이고, 치수가 없는 곡면과 조립 순서는 도면 그림에서 옮긴 것입니다.</p>`;
+      + `<dl>${(L.look === 'ph' ? shotSpec(p) : M.spec).map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><p class="s">치수가 적힌 값은 도면 그대로이고, 치수가 없는 곡면과 조립 순서는 도면 그림에서 옮긴 것입니다.</p>`;
     op(); photo();
   };
   const reset = () => { L.step = -1; L.exT = L.ex = 0; L.t = 0; L.lvv = 0; L.play = false; L.view = 'all'; L.z = 1; L.th = -.62; L.ph = .3; };
