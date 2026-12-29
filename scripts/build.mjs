@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = f => read(join(root, 'src', f), 'utf8');
-const { cameras, photos, lineup } = JSON.parse(src('photos.json'));
+const { cameras, photos, lineup, pano } = JSON.parse(src('photos.json'));
 
 const parts = {
   '/*CSS*/': src('style.css'),
@@ -16,6 +16,7 @@ const parts = {
   '/*LINE*/': src('line.js'),
   '/*PHOTOS*/': `const PCAM=${JSON.stringify(cameras)},PHAV=${JSON.stringify(photos)};`,
   '/*PHOTO*/': src('photo.js'),
+  '/*PANO*/': `const P360=${JSON.stringify(pano || [])};\n` + src('pano.js'),
   '/*LINEUP*/': `const LPH=${JSON.stringify(lineup || {})};\n` + src('lineup.js').split('if (typeof module')[0] + src('quake.js').split('if (typeof module')[0] + src('lineup-view.js'),
 };
 

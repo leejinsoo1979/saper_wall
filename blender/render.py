@@ -1,6 +1,6 @@
 import bpy,math,sys,random,json,numpy as np,mathutils,time
 from mathutils import Vector
-A=sys.argv[sys.argv.index('--')+1:]; PR,K,VAR,OUT=A[0],A[1],A[2],A[3]; RW,RH,SPP=int(A[4]),int(A[5]),int(A[6]); PLATE=VAR=='plate'
+A=sys.argv[sys.argv.index('--')+1:]; PR,K,VAR,OUT=A[0],A[1],A[2],A[3]; RW,RH,SPP=int(A[4]),int(A[5]),int(A[6]); PLATE=VAR=='plate'; PANO=K[4:] if K.startswith('pano') else ''; K='all' if PANO else K # 360° 사진: panoA 정면, panoB 벽 가까이
 random.seed(3); H=2.7
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; S.render.engine='CYCLES'; C=S.cycles; C.device='CPU'; C.samples=SPP; C.use_denoising=True; C.denoiser='OPENIMAGEDENOISE'; C.denoising_input_passes='RGB_ALBEDO_NORMAL'
 C.max_bounces=12; C.diffuse_bounces=4; C.glossy_bounces=4; C.transmission_bounces=10; C.transparent_max_bounces=16; C.caustics_reflective=False; C.caustics_refractive=False; C.sample_clamp_indirect=4; C.use_adaptive_sampling=True; C.adaptive_threshold=.015; C.blur_glossy=.6; C.use_light_tree=True
@@ -87,8 +87,8 @@ def mesh(name,v,m,smooth=False):
         for p in me.polygons:p.use_smooth=True
         me.set_sharp_from_angle(angle=math.radians(34))
     return o
-MOV={'slab','ceil','wall'}
-wools=[]; gl=[]
+MOV={'slab','ceil','wall'}; FURN=M['skin'].copy()
+wools=[]; gl=[]; SKINS=[]
 for j,p in enumerate(J['parts']):
     i=p['id']
     if i in MOV or i=='arrow': continue
@@ -101,6 +101,7 @@ for j,p in enumerate(J['parts']):
     if i=='glass': o.data.materials.append(ged); [setattr(q,'material_index',1) for q in o.data.polygons if abs(q.normal.x)>.5]; gl.append(o)
     if i=='board' and K!='all': o.data.materials.append(M['gyp']); [setattr(q,'material_index',1) for q in o.data.polygons if abs(q.normal.y)<.5]
     if i=='wool': wools.append(o)
+    if i=='skin': SKINS.append(o)
 def hair(o,n,L,r):
     me=o.data; me.calc_loop_triangles(); T=me.loop_triangles; V=[x.co for x in me.vertices]; F=[t for t in T if (t.normal.x<-.5 and K!='all') or (t.normal.y<-.5 and K=='all') or (abs(t.normal.z)>.5 and K!='all')]
     x0=min(v.x for v in V); ymx=max(v.y for v in V); ymn=min(v.y for v in V); zmx=max(v.z for v in V); zmn=min(v.z for v in V)
@@ -256,6 +257,37 @@ if not GL:
     cyl(-.45,-1.55,H-.006,H,.115,wpl,.003)
 if PR!='SAWC':
     box('sw',2.18,2.26,-.150,-.14,1.14,1.26,wpl,.004); box('sw1',2.19,2.25,-.1535,-.149,1.155,1.198,wpl,.0015); box('sw2',2.19,2.25,-.1535,-.149,1.202,1.245,wpl,.0015); box('so',2.28,2.36,-.150,-.14,.24,.32,wpl,.004)
+if PANO: # 둘러볼 때 보이는 방의 나머지: 맞은편 칸막이와 문, 책상, 라운지
+    x=FX0
+    while x<FX1-.05: e=min(x+.9,FX1); box('fp',x+.005,e-.005,FY0,FY0+.05,.10,H-.012,FURN,.0008); x=e
+    box('fb',FX0,FX1,FY0,FY0+.038,0,H,blk); box('sk',FX0,FX0+.012,FY0,FY1,0,.10,blk)
+    dk=powder('door2',(.20,.215,.225),.40); D0=1.25; box('dr',D0,D0+.95,FY0+.05,FY0+.075,.012,2.10,dk,.002)
+    for a,b,u,v in((D0-.06,D0-.005,0,2.16),(D0+.955,D0+1.01,0,2.16),(D0-.06,D0+1.01,2.105,2.16)): box('df',a,b,FY0+.04,FY0+.095,u,v,alw,.002)
+    tube([(D0+.86,FY0+.07,1.0),(D0+.86,FY0+.125,1.0),(D0+.75,FY0+.125,1.0)],.010,chrome)
+    top=mat('dtop',(.74,.735,.72),.38)[0]; scr=mat('scr',(.010,.011,.013),.16,0,Coat_Weight=.6,Coat_Roughness=.06)[0]; div=mat('div',(.115,.13,.15),.95,0,Sheen_Weight=.4)[0]
+    random.seed(11)
+    for ox,oy in((4.35,-3.55),(4.35,-6.05)):
+        for i in(0,1):
+            for s in(-1,1):
+                x=ox+(i-.5)*1.62; y=oy+s*.41; box('dt',x-.80,x+.80,y-.39,y+.39,.712,.738,top,.004)
+                for a in(-.74,.74): box('dl',x+a-.022,x+a+.022,y+s*.33-.022,y+s*.33+.022,0,.712,alw,.003)
+                box('mo',x-.31,x+.31,y-s*.20-.010,y-s*.20+.010,.89,1.25,scr,.005); box('ms',x-.03,x+.03,y-s*.23-.012,y-s*.23+.012,.745,1.05,alw,.003); box('mf',x-.12,x+.12,y-s*.22-.09,y-s*.22+.09,.738,.748,alw,.004)
+                box('kb',x-.21,x+.21,y+s*.10-.06,y+s*.10+.06,.738,.752,white if (i+s)%2 else dark,.004); box('ms2',x+.27,x+.33,y+s*.10-.05,y+s*.10+.05,.738,.765,dark,.012); box('pd',x+.44,x+.68,y+s*.02-.16,y+s*.02+.16,0.08,.60,white,.006)
+                chair(x+random.uniform(-.08,.08),y+s*.80,(0 if s>0 else math.pi)+random.uniform(-.35,.35))
+        box('dv',ox-1.62,ox+1.62,oy-.012,oy+.012,.60,1.12,div,.004)
+    glb('SheenChair',(-2.45,-5.15,0),math.radians(62),.80); glb('SheenChair',(-2.40,-6.65,0),math.radians(118),.80); cyl(-2.05,-5.92,.43,.455,.30,white,.004); cyl(-2.05,-5.92,.012,.43,.022,alw); cyl(-2.05,-5.92,0,.014,.17,alw,.003)
+    fab=mat('fabric',(.17,.185,.20),.95,0,Sheen_Weight=.35)[0]
+    for o in bpy.data.objects:
+        if o.type=='MESH' and 'fabric' in o.name.lower(): o.data.materials.clear(); o.data.materials.append(fab)
+    glb('DiffuseTransmissionPlant',(-2.80,-7.05,0),2.1,1.35); glb('DiffuseTransmissionPlant',(6.60,-7.0,0),4.0,1.5)
+if VAR=='mask': # 제품 강판만 흰색인 가림판: 앱에서 마감 색을 입힐 때 쓴다
+    ew=emit((1,1,1),1); ek=emit((0,0,0),0); et=bpy.data.materials.new('tr'); et.use_nodes=True; t_=et.node_tree; t_.nodes.clear(); b_=t_.nodes.new('ShaderNodeBsdfTransparent'); o_=t_.nodes.new('ShaderNodeOutputMaterial'); t_.links.new(b_.outputs[0],o_.inputs[0])
+    for o in bpy.data.objects:
+        if o.type in('MESH','CURVE'): m_=ew if o in SKINS else et if o in gl else ek; o.data=o.data.copy(); o.data.materials.clear(); o.data.materials.append(m_)
+        if o.type=='LIGHT': o.hide_render=True
+    for o in bpy.data.objects:
+        for ps in list(getattr(o,'particle_systems',[])): o.modifiers.remove(next(q for q in o.modifiers if q.type=='PARTICLE_SYSTEM'))
+    S.view_settings.view_transform='Raw'; S.view_settings.look='None'; C.use_denoising=False
 # ---- 카메라
 CAM={('all'):((-.55,-5.25,1.18),(.40,0,1.16),25.5,0),('low'):((J['px']-.60,-.60,.285),(J['px']+.040,-.01,.088),78,2.8),('top'):((J['px']-.60,-.62,H-.40),(J['px']+.045,-.01,H-.085),78,2.8)}[K]
 cd=bpy.data.cameras.new('c'); co_=bpy.data.objects.new('c',cd); S.collection.objects.link(co_); S.camera=co_; p,t,f,fs=Vector(CAM[0]),Vector(CAM[1]),CAM[2],CAM[3]; co_.location=p; cd.lens=f; cd.sensor_width=36; cd.clip_start=.02
@@ -265,7 +297,9 @@ if fs: cd.dof.use_dof=True; cd.dof.focus_distance=(Vector((J['px']+.02,-.02,p.z)
 if K!='all':
     l=bpy.data.lights.new('k','AREA'); l.energy=5.5; l.size=.6; l.color=NEU; o=bpy.data.objects.new('k',l); S.collection.objects.link(o); o.location=(J['px']-.9,-1.2,1.1 if K=='low' else H-1.0); o.rotation_euler=(Vector((J['px'],0,.1 if K=='low' else H-.1))-o.location).to_track_quat('-Z','Y').to_euler(); o.visible_glossy=False
     l=bpy.data.lights.new('card','AREA'); l.energy=1.6; l.shape='RECTANGLE'; l.size=1.3; l.size_y=.9; l.color=(1,.98,.95); o=bpy.data.objects.new('card',l); S.collection.objects.link(o); zc=.45 if K=='low' else H-.55; o.location=(J['px']-1.5,-.10,zc); o.rotation_euler=(math.pi/2,0,-math.pi/2)
-S.view_settings.exposure=float(A[7]) if len(A)>7 else {'all':1.65 if GL else .85,'low':1.2 if GL else 1.1,'top':2.15 if GL else 1.1}[K]
+if PANO: # 눈높이에서 사방을 담는 등장방형 카메라. 사진 가운데가 벽 쪽(+y)
+    co_.location={'A':(-.10,-3.30,1.50),'B':(.25,-1.30,1.50)}[PANO]; co_.rotation_euler=(math.pi/2,0,0); cd.shift_y=0; cd.type='PANO'; (cd if hasattr(cd,'panorama_type') else cd.cycles).panorama_type='EQUIRECTANGULAR'
+S.view_settings.exposure=0 if VAR=='mask' else float(A[7]) if len(A)>7 else {'all':1.65 if GL else .85,'low':1.2 if GL else 1.1,'top':2.15 if GL else 1.1}[K]
 S.render.filepath=OUT; S.render.image_settings.file_format='PNG'
 bpy.context.view_layer.update(); json.dump({'M':[list(r) for r in co_.matrix_world],'lens':f,'w':36},open(OUT.replace('.png','.json'),'w'))
 t0=time.time(); bpy.ops.render.render(write_still=True); print('TIME',round(time.time()-t0,1))
