@@ -1634,7 +1634,7 @@ const makeLineup = (T, X) => {
   return Object.assign(L, { QS, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
 };
 
-const P360=["SAGP","SASP","SAAP"];
+const P360=["SAGP","SASP","SAAP","SAWC"];
 /* ---- 360° 둘러보기: 블렌더로 찍은 등장방형 사진 안에 서서 끄는 만큼만 돌아본다. 자리는 둘(정면, 벽 가까이) ---- */
 const makePano = (T, api) => {
   const root = $('tour'), st = $('trst'), SP = { A: { p: [-.10, -3.30, 1.5], t: '정면' }, B: { p: [.25, -1.30, 1.5], t: '벽 가까이' } };
