@@ -71,3 +71,7 @@ CPU 2코어 기준으로 큰 사진 한 장에 5~10분 걸립니다. 단면 치�
 - [three.js](https://threejs.org) (MIT)
 - [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1, 쓰는 글자만 추림)
 - [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets): SheenChair (Wayfair, CC0), GlassVaseFlowers (CC0), DiffuseTransmissionPlant (Rico Cilliers, Eric Chadwick·DGG, CC BY 4.0)
+
+## 홈페이지 배포
+
+이 저장소의 `main`은 비앤씨 홈페이지의 시뮬레이터 원본입니다. 변경을 푸시하면 GitHub Actions가 테스트와 빌드를 실행하고, 성공 시 홈페이지의 Vercel 배포 훅을 호출합니다. 별도 시뮬레이터 프로젝트의 main 자동 배포는 꺼져 있습니다. 최신 단독 화면은 홈페이지의 `/saper/`에서, 원본 커밋 번호는 `/saper/revision.json`에서 확인합니다.
