@@ -1731,7 +1731,7 @@ const makeLineup = (T, X) => {
   new ResizeObserver(() => { if (L.on) { size(); frameTo(true); } }).observe(st);
   let back = null; const close = () => { L.on = false; root.hidden = true; document.documentElement.style.overflow = ''; document.querySelector('main').inert = false; back && back.focus(); if (A) A.dirty = true; };
   root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  return Object.assign(L, { QS, R3, press, toggle, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
+  return Object.assign(L, { QS, R3, press, toggle, open: (b, id) => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (id || !L.M) pick(id || 'sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
 };
 
 const $=i=>document.getElementById(i),mm=v=>v*1000,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1990,5 +1990,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 window.__f={len:()=>shots().length,go:(i,u)=>{if(!film)setCine(true);let t=0;for(let k=0;k<i;k++)t+=film[k].d;fT=t+film[i].d*u;playing=true;direct(0);playing=false;frame()}};window.__t={set:(t,p=false)=>{playing=p;time=t;frame()},get R(){return Rz}};
 
 $('tdb').addEventListener('click',()=>$('lub').click());
-let LUP=null;$('lub').addEventListener('click',async e=>{e.stopPropagation();const b=e.currentTarget;if(noGL()){toast('3D 그래픽이 꺼져 있어 제품을 보여 드릴 수 없습니다');return}b.disabled=true;try{if(!LUP){TH=TH||await import('three');LUP=makeLineup(TH,Object.assign({},...await IM('lines',['LineSegments2','LineSegmentsGeometry','LineMaterial']),...await IM('postprocessing',['EffectComposer','RenderPass','GTAOPass','OutputPass'])))}LUP.open(b);window.__l=LUP}catch(x){console.warn(x);toast('제품을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요')}b.disabled=false});
+let LUP=null;$('lub').addEventListener('click',async e=>{e.stopPropagation();const b=e.currentTarget;if(noGL()){toast('3D 그래픽이 꺼져 있어 제품을 보여 드릴 수 없습니다');return}b.disabled=true;try{if(!LUP){TH=TH||await import('three');LUP=makeLineup(TH,Object.assign({},...await IM('lines',['LineSegments2','LineSegmentsGeometry','LineMaterial']),...await IM('postprocessing',['EffectComposer','RenderPass','GTAOPass','OutputPass'])))}LUP.open(b,b.dataset.item);delete b.dataset.item;window.__l=LUP}catch(x){console.warn(x);toast('제품을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요')}b.disabled=false});
+/* 주소에 ?item=mw 처럼 제품을 적으면 바로 그 제품의 3D를 연다 */
+{const q=new URLSearchParams(location.search).get('item');if(LU.LIST.some(p=>p.id===q)){$('lub').dataset.item=q;$('lub').click()}}
 </script></body></html>

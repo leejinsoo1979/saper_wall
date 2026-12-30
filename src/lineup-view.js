@@ -239,5 +239,5 @@ const makeLineup = (T, X) => {
   new ResizeObserver(() => { if (L.on) { size(); frameTo(true); } }).observe(st);
   let back = null; const close = () => { L.on = false; root.hidden = true; document.documentElement.style.overflow = ''; document.querySelector('main').inert = false; back && back.focus(); if (A) A.dirty = true; };
   root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  return Object.assign(L, { QS, R3, press, toggle, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
+  return Object.assign(L, { QS, R3, press, toggle, open: (b, id) => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (id || !L.M) pick(id || 'sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
 };
