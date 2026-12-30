@@ -177,7 +177,7 @@ const makeLineup = (T, X) => {
     $('lul').innerHTML = LU.LIST.map(q => `<button data-lp="${q.id}" aria-pressed="${q.id === p.id}"><b>${q.name}</b><span>${q.ko}</span></button>`).join('');
     $('lulook').innerHTML = b('ll', '3d', L.look === '3d', '3D') + (LPH[p.id] ? b('ll', 'ph', L.look === 'ph', '실사') : '') + b('ll', 'eq', L.look === 'eq', '지진 비교');
     $('luv').innerHTML = (L.look === 'ph' ? [['all', '전체'], ['low', '상세'], ...Object.keys(XV).filter(v => ph && ph[v]).map(v => [v, XV[v][0]])] : [['all', '전체'], ['low', '하부'], ['top', '상부'], ['jt', '조인트']]).map(a => b('lv', a[0], a[0] === L.view, a[1])).join('');
-    $('luex').setAttribute('aria-pressed', L.exT === 1); $('luex').hidden = L.look === 'ph';
+    $('luex').setAttribute('aria-pressed', L.exT === 1); $('luex').hidden = L.look === 'ph'; $('lu360').hidden = L.look !== 'ph' || !P360.includes(p.id);
     const eq = L.look === 'eq'; $('luq').hidden = !eq; $('luv').hidden = eq;
     if (eq) {
       const pl = `<button id="lupl" class="ib" aria-label="${QS.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${QS.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>`;
@@ -211,6 +211,7 @@ const makeLineup = (T, X) => {
   el.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .006)); }, { passive: false }); el.addEventListener('dblclick', () => zoom(1.6));
   el.addEventListener('keydown', e => { const a = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) { const o = L.look === 'eq' ? QS : L; o.th += a[0]; o.ph = Math.max(-1.2, Math.min(1.4, o.ph + a[1])); L.dirty = true; } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else return; e.preventDefault(); });
   new ResizeObserver(() => { if (L.on) { size(); frameTo(true); } }).observe(st);
+  $('lu360').addEventListener('click', e => { e.stopPropagation(); L.play = false; tour(e.currentTarget, L.o.pr, id => { if (id !== L.o.pr) pick(id); }); });
   let back = null; const close = () => { L.on = false; root.hidden = true; document.documentElement.style.overflow = ''; document.querySelector('main').inert = false; back && back.focus(); if (A) A.dirty = true; };
   root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   return Object.assign(L, { QS, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });

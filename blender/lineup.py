@@ -1,6 +1,6 @@
 import bpy,math,sys,random,json,numpy as np,mathutils,time
 from mathutils import Vector
-A=sys.argv[sys.argv.index('--')+1:]; FID,VIEW,FR,OUT=A[0],A[1],int(A[2]),A[3]; ID=FID.split('-')[0]; RW,RH,SPP=int(A[4]),int(A[5]),int(A[6]); PR='SAAP' if ID in('a80','a35','gw','fd','mw') else 'SASP'; K='all' if VIEW=='all' else 'low'; VAR='fin'; PLATE=False
+A=sys.argv[sys.argv.index('--')+1:]; FID,VIEW,FR,OUT=A[0],A[1],int(A[2]),A[3]; ID=FID.split('-')[0]; RW,RH,SPP=int(A[4]),int(A[5]),int(A[6]); PR='SAAP' if ID in('a80','a35','gw','fd','mw') else 'SASP'; MASK=VIEW.startswith('mask'); PANO=VIEW[4:] if VIEW[:4] in('pano','mask') else ''; VIEW='all' if PANO else VIEW; K='all' if VIEW=='all' else 'low'; VAR='fin'; PLATE=False # 360° 사진: panoA 정면, panoB 벽 가까이, maskA·maskB 강판 가림판
 random.seed(3); H=2.6
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene; S.render.engine='CYCLES'; C=S.cycles; C.device='CPU'; C.samples=SPP; C.use_denoising=True; C.denoiser='OPENIMAGEDENOISE'; C.denoising_input_passes='RGB_ALBEDO_NORMAL'
 C.max_bounces=12; C.diffuse_bounces=4; C.glossy_bounces=4; C.transmission_bounces=10; C.transparent_max_bounces=16; C.caustics_reflective=False; C.caustics_refractive=False; C.sample_clamp_indirect=4; C.use_adaptive_sampling=True; C.adaptive_threshold=.015; C.blur_glossy=.6; C.use_light_tree=True
@@ -86,7 +86,8 @@ def wood(a,b):
 lin=lambda h:tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 if int(h[i:i+2],16)>10 else int(h[i:i+2],16)/255/12.92 for i in(1,3,5))
 FN={'lsp':('#c89c7a','#eed3ba'),'prem':('#a07344','#cda876'),'mw':('#7f5c4a','#b8967f')}
 M['skin0']=M['skin'].copy()
-if ID in FN: M['skin']=wood(*map(lin,FN[ID]))
+if PANO: pass # 마감 색은 앱에서 입히므로 흰 강판으로 찍는다
+elif ID in FN: M['skin']=wood(*map(lin,FN[ID]))
 elif ID in('clip','plus'): M['skin']=M['skin'].copy(); M['skin'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(*lin('#c2c7d0' if ID=='clip' else '#4a4b57'),1)
 min_,n,co=mat('mineral',(.52,.43,.30),.95); a=n.noise(co,240,6,.75); n.ln(n.ramp(a,[(.3,(.30,.24,.15)),(.5,(.50,.41,.28)),(.72,(.64,.55,.40))]),n.b.inputs['Base Color']); n.ln(n.bump(a,.7,.0014),n.b.inputs['Normal']); poly=mat('poly',(.93,.97,.96),.12,0,Transmission_Weight=.8,IOR=1.5)[0]; ny=mat('ny',(.20,.22,.25),.35)[0]; red=mat('redp',(.45,.02,.02),.35)[0]; grn=mat('grn',(.05,.30,.10),.5)[0]; absm=mat('abs',(.72,.73,.74),.4)[0]; lcd=bpy.data.materials.new('lcd'); lcd.use_nodes=True; lcd.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(.10,.42,.62,1); lcd.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1.4
 if ID in('mw','gw','a80','a35','fd','air','sgp','lsp','prem','clip','plus'): MT={'alu':al,'steel':g,'char':char,'skin':M['skin'],'gyp':M['gyp'],'wool':M['wool'],'mineral':min_,'glass':M['glass'],'rubber':M['rub'],'pvc':M['rub'],'bolt':z,'conc':mat('cc',(.42,.415,.405),.8)[0],'poly':poly,'nylon':ny,'red':red,'green':grn,'duct':al,'abs':absm,'lcd':lcd}
@@ -104,7 +105,7 @@ def ext(q):
         V+=[pt(p,a) for p in P]+[pt(p,b) for p in P]; t=tessellate_polygon([[Vector((p[0],p[1],0)) for p in P]])
         F+=[(o+i,o+j,o+k) for i,j,k in t]+[(o+n+k,o+n+j,o+n+i) for i,j,k in t]+[(o+i,o+(i+1)%n,o+n+(i+1)%n,o+n+i) for i in range(n)]
     return V,F
-SM={'bolt','nylon','duct','alu','rubber','steel'}
+SKINS=[]; gl=[]; SM={'bolt','nylon','duct','alu','rubber','steel'}
 for j,q in enumerate(J['parts']):
     if q.get('id')=='conc': continue
     if ID=='sgp' and q['id']=='base': q['mat']='char'
@@ -126,12 +127,11 @@ for j,q in enumerate(J['parts']):
     if q.get('seal') and ret: V=[(a,b-q['seal']*J['sealGap']/1000*ret,c) for a,b,c in V]
     if mv and q.get('p') is not None:
         cx=((q['p']+.5)*J['W']+J['off'])/1000; w=mv[q['p']]; c_,s_=math.cos(w[2]),math.sin(w[2]); V=[(w[0]/1000+(a-cx)*c_+c*s_,b,w[1]/1000-(a-cx)*s_+c*c_) for a,b,c in V]
-    me=bpy.data.meshes.new(q['id']); me.from_pydata([(a+XO,-c,b) for a,b,c in V],[],F); me.materials.append(THIN if q['id']=='dgl' else MT[q['mat']] if q['id']!='leaf' or q['mat']!='skin' or ID in('clip','plus') else MD); o=bpy.data.objects.new(q['id'],me); S.collection.objects.link(o)
+    me=bpy.data.meshes.new(q['id']); me.from_pydata([(a+XO,-c,b) for a,b,c in V],[],F); me.materials.append(THIN if q['id']=='dgl' else MT[q['mat']] if q['id']!='leaf' or q['mat']!='skin' or ID in('clip','plus') else MD); o=bpy.data.objects.new(q['id'],me); S.collection.objects.link(o); (SKINS if q['mat']=='skin' else gl if q['mat'] in('glass','poly') else []).append(o)
     import bmesh; b=bmesh.new(); b.from_mesh(me); bmesh.ops.recalc_face_normals(b,faces=b.faces); b.to_mesh(me); b.free()
     if q['mat'] in SM and (q['kind']=='c' or (q.get('polys') and len(q['polys'][0])>10)): [setattr(p,'use_smooth',True) for p in me.polygons]; me.set_sharp_from_angle(angle=math.radians(34))
     if q['mat']=='glass':
         me.materials.append(ged); d=[max(v[i] for v in V)-min(v[i] for v in V) for i in range(3)]; big=sorted(me.polygons,key=lambda p:-p.area)[:2]; ids={p.index for p in big}; [setattr(p,'material_index',1) for p in me.polygons if p.index not in ids]
-gl=[]
 # ---- 방
 def box(n,x0,x1,y0,y1,z0,z1,m,bev=0):
     me=bpy.data.meshes.new(n); v=[(x,y,z) for x in(x0,x1) for y in(y0,y1) for z in(z0,z1)]; me.from_pydata(v,[],[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]); o=bpy.data.objects.new(n,me); S.collection.objects.link(o); me.materials.append(m)
@@ -278,6 +278,37 @@ if not GL:
     cyl(-.45,-1.55,H-.006,H,.115,wpl,.003)
 if PR!='SAWC':
     0 and box('sw',2.18,2.26,-.150,-.14,1.14,1.26,wpl,.004); 0 and box('sw1',2.19,2.25,-.1535,-.149,1.155,1.198,wpl,.0015); 0 and box('sw2',2.19,2.25,-.1535,-.149,1.202,1.245,wpl,.0015); 0 and box('so',2.28,2.36,-.150,-.14,.24,.32,wpl,.004)
+if PANO: # 둘러볼 때 보이는 방의 나머지: 맞은편 칸막이와 문, 책상, 라운지
+    x=FX0
+    while x<FX1-.05: e=min(x+.9,FX1); box('fp',x+.005,e-.005,FY0,FY0+.05,.10,H-.012,M['skin0'],.0008); x=e
+    box('fb',FX0,FX1,FY0,FY0+.038,0,H,blk); box('sk',FX0,FX0+.012,FY0,FY1,0,.10,blk)
+    dk=powder('door2',(.20,.215,.225),.40); D0=1.25; box('dr',D0,D0+.95,FY0+.05,FY0+.075,.012,2.10,dk,.002)
+    for a,b,u,v in((D0-.06,D0-.005,0,2.16),(D0+.955,D0+1.01,0,2.16),(D0-.06,D0+1.01,2.105,2.16)): box('df',a,b,FY0+.04,FY0+.095,u,v,alw,.002)
+    tube([(D0+.86,FY0+.07,1.0),(D0+.86,FY0+.125,1.0),(D0+.75,FY0+.125,1.0)],.010,chrome)
+    top=mat('dtop',(.74,.735,.72),.38)[0]; scr=mat('scr',(.010,.011,.013),.16,0,Coat_Weight=.6,Coat_Roughness=.06)[0]; div=mat('div',(.115,.13,.15),.95,0,Sheen_Weight=.4)[0]
+    random.seed(11)
+    for ox,oy in((4.35,-3.55),(4.35,-6.05)):
+        for i in(0,1):
+            for s in(-1,1):
+                x=ox+(i-.5)*1.62; y=oy+s*.41; box('dt',x-.80,x+.80,y-.39,y+.39,.712,.738,top,.004)
+                for a in(-.74,.74): box('dl',x+a-.022,x+a+.022,y+s*.33-.022,y+s*.33+.022,0,.712,alw,.003)
+                box('mo',x-.31,x+.31,y-s*.20-.010,y-s*.20+.010,.89,1.25,scr,.005); box('ms',x-.03,x+.03,y-s*.23-.012,y-s*.23+.012,.745,1.05,alw,.003); box('mf',x-.12,x+.12,y-s*.22-.09,y-s*.22+.09,.738,.748,alw,.004)
+                box('kb',x-.21,x+.21,y+s*.10-.06,y+s*.10+.06,.738,.752,white if (i+s)%2 else dark,.004); box('ms2',x+.27,x+.33,y+s*.10-.05,y+s*.10+.05,.738,.765,dark,.012); box('pd',x+.44,x+.68,y+s*.02-.16,y+s*.02+.16,0.08,.60,white,.006)
+                chair(x+random.uniform(-.08,.08),y+s*.80,(0 if s>0 else math.pi)+random.uniform(-.35,.35))
+        box('dv',ox-1.62,ox+1.62,oy-.012,oy+.012,.60,1.12,div,.004)
+    glb('SheenChair',(-2.45,-5.15,0),math.radians(62),.80); glb('SheenChair',(-2.40,-6.65,0),math.radians(118),.80); cyl(-2.05,-5.92,.43,.455,.30,white,.004); cyl(-2.05,-5.92,.012,.43,.022,alw); cyl(-2.05,-5.92,0,.014,.17,alw,.003)
+    fab=mat('fabric',(.17,.185,.20),.95,0,Sheen_Weight=.35)[0]
+    for o in bpy.data.objects:
+        if o.type=='MESH' and 'fabric' in o.name.lower(): o.data.materials.clear(); o.data.materials.append(fab)
+    glb('DiffuseTransmissionPlant',(-2.80,-7.05,0),2.1,1.35); glb('DiffuseTransmissionPlant',(6.60,-7.0,0),4.0,1.5)
+if MASK: # 제품 강판만 흰색인 가림판: 앱에서 마감 색을 입힐 때 쓴다
+    ew=emit((1,1,1),1); ek=emit((0,0,0),0); et=bpy.data.materials.new('tr'); et.use_nodes=True; t_=et.node_tree; t_.nodes.clear(); b_=t_.nodes.new('ShaderNodeBsdfTransparent'); o_=t_.nodes.new('ShaderNodeOutputMaterial'); t_.links.new(b_.outputs[0],o_.inputs[0])
+    for o in bpy.data.objects:
+        if o.type in('MESH','CURVE'): m_=ew if o in SKINS else et if o in gl else ek; o.data=o.data.copy(); o.data.materials.clear(); o.data.materials.append(m_)
+        if o.type=='LIGHT': o.hide_render=True
+    for o in bpy.data.objects:
+        for ps in list(getattr(o,'particle_systems',[])): o.modifiers.remove(next(q for q in o.modifiers if q.type=='PARTICLE_SYSTEM'))
+    S.view_settings.view_transform='Raw'; S.view_settings.look='None'; C.use_denoising=False
 # ---- 카메라
 J['px']=X0; CAM=((X0-.66,-.66,H+.20),(X0+.075,-.0,H-.012),60,3.2) if MOVER and VIEW!='all' else {('all'):((-.55 if not MOVER else -.85,-5.25 if not MOVER else -5.9,1.18),(.40 if not MOVER else -.35,0,1.16),25.5 if LL<3.8 else 24,0),('low'):((X0-.62,-.62,.30),(X0+.060,-.01,.105),72,2.8)}[K]
 if JV in('L','T','X'): bx=J['jx']/1000+XO; CAM=((bx-2.75,-4.35,1.40),(bx-.72,-.35,1.22),23,0)
@@ -292,7 +323,9 @@ if fs: cd.dof.use_dof=True; cd.dof.focus_distance=(Vector((J['px']+.02,-.02,p.z)
 if K!='all':
     l=bpy.data.lights.new('k','AREA'); l.energy=5.5 if not(MOVER and VIEW!='all') else 9; l.size=.6; l.color=NEU; o=bpy.data.objects.new('k',l); S.collection.objects.link(o); o.location=(J['px']-.9,-1.2,(H+.7 if MOVER else 1.1) if K=='low' else H-1.0); o.rotation_euler=(Vector((J['px'],0,(H if MOVER else .1) if K=='low' else H-.1))-o.location).to_track_quat('-Z','Y').to_euler(); o.visible_glossy=False
     l=bpy.data.lights.new('card','AREA'); l.energy=1.6; l.shape='RECTANGLE'; l.size=1.3; l.size_y=.9; l.color=(1,.98,.95); o=bpy.data.objects.new('card',l); S.collection.objects.link(o); zc=(H+.1 if MOVER else .45) if K=='low' else H-.55; o.location=(J['px']-1.5,-.10,zc); o.rotation_euler=(math.pi/2,0,-math.pi/2)
-S.view_settings.exposure=float(A[7]) if len(A)>7 else {'all':1.65 if GL else .85,'low':1.2 if GL else 1.1,'top':2.15 if GL else 1.1}[K]
+if PANO: # 눈높이에서 사방을 담는 등장방형 카메라. 사진 가운데가 벽 쪽(+y)
+    co_.location=({'A':(-.10,-2.10,1.50),'B':(.10,-.95,1.40)} if ID=='air' else {'A':(-.10,-3.30,1.50),'B':(.25,-1.30,1.50)})[PANO]; co_.rotation_euler=(math.pi/2,0,0); cd.shift_y=0; cd.dof.use_dof=False; cd.type='PANO'; (cd if hasattr(cd,'panorama_type') else cd.cycles).panorama_type='EQUIRECTANGULAR'
+S.view_settings.exposure=0 if MASK else float(A[7]) if len(A)>7 else {'all':1.65 if GL else .85,'low':1.2 if GL else 1.1,'top':2.15 if GL else 1.1}[K]
 S.render.filepath=OUT; S.render.image_settings.file_format='PNG'
 bpy.context.view_layer.update(); 0 and json.dump({'M':[list(r) for r in co_.matrix_world],'lens':f,'w':36},open(OUT.replace('.png','.json'),'w'))
 t0=time.time(); bpy.ops.render.render(write_still=True); print('TIME',round(time.time()-t0,1))
