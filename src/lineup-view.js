@@ -57,7 +57,7 @@ const makeLineup = (T, X) => {
       set(f.tg, f.s, th, ph); return;
     }
     if (w === 'hw') { // 경첩, 레일과 모터
-      const d = M.door, b = LU.bounds(M.parts.filter(q => q.dr)), sl = d.kind === 'slide', o = sl ? { tg: [b[0] + 420, 2170, 90], w: 1150, h: 620, th: -.45, ph: .22 } : M.parts.some(q => q.id === 'pat') ? { tg: [d.x + 60, 70, 0], w: 520, h: 420, th: -.6, ph: .32 } : { tg: [d.x, 1850, 40], w: 460, h: 380, th: -.75, ph: .3 };
+      const d = M.door, b = LU.bounds(M.parts.filter(q => q.dr)), sl = d.kind === 'slide', o = sl ? { tg: [b[0] + 420, 2170, 90], w: 1150, h: 620, th: -.45, ph: .22 } : M.parts.some(q => q.id === 'pat') ? { tg: [d.x - 20, 2130, 0], w: 620, h: 780, th: -.5, ph: .1 } : { tg: [d.x, 1850, 40], w: 460, h: 380, th: -.75, ph: .3 };
       set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * k, o.th, o.ph); return;
     }
     const o = w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
@@ -93,7 +93,7 @@ const makeLineup = (T, X) => {
     if (L.goal) { const g = L.goal, e = E(6); L.tg.lerp(g.tg, e); L.size += (g.s - L.size) * e; L.th += (g.th - L.th) * e; L.ph += (g.ph - L.ph) * e; if (Math.abs(g.s - L.size) < .001 && L.tg.distanceTo(g.tg) < .001) L.goal = null; mv = true; }
     if (L.step >= 0 && L.an < 1) { L.an = calm ? 1 : Math.min(1, L.an + dt * 1.3); mv = true; }
     if (L.play) { L.t += dt / (L.M.door ? 1.9 : 8) * L.dir; if (L.t >= 1 || L.t <= 0) { L.t = Math.max(0, Math.min(1, L.t)); L.play = false; ui(); } op(); hint(); mv = true; }
-    if (mv && L.look === '3d') { pose(t / 1000); draw(); }
+    if (L.look === '3d') { if (mv) { pose(t / 1000); draw(); } else R3.refine(); }
   };
   /* 지진 비교: 위는 일반 제품, 아래는 같은 크기의 SAPER WALL. 같은 지진파로 따로 계산해 같은 시각을 보여 준다 */
   const QS = { lv: 2, dir: 0, mag: 10, t: 0, play: false, key: '', job: 0, th: -.3, ph: .12, R: null }, QC = [];
@@ -199,7 +199,7 @@ const makeLineup = (T, X) => {
   const verb = () => { const o = L.play ? L.dir > 0 : L.t > .5; return L.M.door || L.M.moveName === '접기' ? (L.M.door ? (o ? '닫기' : '열기') : o ? '펴기' : '접기') : o ? '벽 세우기' : '격납하기'; };
   const hint = () => { const h = $('luhint'); if (L.look !== '3d' || !act()) { h.hidden = true; return; } h.hidden = false; const s = `${L.M.door ? '문' : L.M.moveName === '접기' ? '문짝' : '패널'}을 눌러 ${verb()}`; if (h.textContent !== s) h.textContent = s; };
   const toggle = () => { if (!act()) return; L.step = -1; L.exT = 0; L.sel = null; if (L.view === 'jt') { L.view = 'all'; recut(); frameTo(); } if (L.play) L.dir *= -1; else L.dir = L.t >= .5 ? -1 : 1; L.play = true; if (calm) { L.t = L.dir > 0 ? 1 : 0; L.play = false; } tag(); ui(); L.dirty = true; };
-  const how = () => { const M = L.M, o = opts[L.o.pr], id = L.o.pr; if (!M) return ''; if (M.door) return M.door.kind === 'slide' ? '모터가 벨트를 돌리면 행거에 매달린 문짝이 레일을 타고 옆 칸 앞으로 지나갑니다. 바닥의 이탈 방지기가 문짝 아래를 잡아 줍니다. 레일과 모터는 투시를 켜면 보입니다.' : M.parts.some(q => q.id === 'pat') ? '유리 문짝의 위아래를 패치 레일로 물고, 바닥에 묻은 힌지를 축으로 돕니다.' : '손잡이를 내리면 열리고, 경첩 세 개를 축으로 앞쪽으로 돕니다. 닫으면 문틀 고무에 닿아 멈춥니다.';
+  const how = () => { const M = L.M, o = opts[L.o.pr], id = L.o.pr; if (!M) return ''; if (M.door) return M.door.kind === 'slide' ? '모터가 벨트를 돌리면 행거에 매달린 문짝이 레일을 타고 옆 칸 앞으로 지나갑니다. 바닥의 이탈 방지기가 문짝 아래를 잡아 줍니다. 레일과 모터는 투시를 켜면 보입니다.' : M.parts.some(q => q.id === 'pat') ? '프레임 없이 유리끼리 맞닿습니다. 힌지 쪽 모서리를 위아래 물림쇠가 물고, 바닥에 묻은 힌지를 축으로 돕니다. 문 위 유리는 꺾인 팔이 옆 유리에 잡아 줍니다.' : '손잡이를 내리면 열리고, 경첩 세 개를 축으로 앞쪽으로 돕니다. 닫으면 문틀 고무에 닿아 멈춥니다.';
     if (id === 'mw') return '먼저 위아래 씰이 들어가 바닥과 천장에서 떨어집니다. 그다음 패널마다 달린 트롤리 두 개로 레일을 따라 움직입니다. ' + ({ R: '분기 레일에서 90° 돌아 옆으로 쌓입니다.', G: '90° 돈 뒤 건물 기둥을 비켜 내려가 옆으로 쌓입니다.', P: '돌지 않고 분기 레일 둘을 따라 앞으로 쌓입니다.' })[o.s || 'R'];
     if (id === 'gw') return '바닥 고정 볼트를 올린 뒤, 유리 패널이 러너 두 개로 레일을 따라 움직이고 분기 레일에서 90° 돌아 쌓입니다.'; if (id === 'fd') return '문짝끼리 경첩으로 이어져 있고, 위 레일의 러너가 문짝을 끌며 병풍처럼 접힙니다.'; if (M.level) return '바닥이 기울어도 하부 레벨러의 높이를 돌려 맞추면 벽은 수평으로 섭니다. 아래 슬라이더로 바닥을 기울여 보세요.'; if (id === 'air') return '더러운 공기를 아래로 빨아들여 필터를 거친 뒤 천장 디퓨저로 내보냅니다.'; return ''; };
   /* 부품 이름표 */
