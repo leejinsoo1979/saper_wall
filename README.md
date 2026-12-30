@@ -6,7 +6,7 @@
 
 - **도면**: 단계별 조립 순서, 분해도, 지진 시험을 선 그림으로 보여 줍니다.
 - **실사**: Blender Cycles로 계산한 사진을 도면 형상에 입히고, 물리 계산 결과대로 움직입니다. 실제 시공 사진이 아닙니다.
-- **360° 둘러보기**: SAPER WALL과 전체 제품의 실사 화면에서 방 안에 서서 상하좌우로 둘러봅니다. 제품마다 정면과 벽 가까이 두 자리가 있고, 마감 색도 바꿀 수 있습니다. 지진 움직임은 나오지 않습니다.
+- **제품 3D로 보기**: 11개 제품을 실제 재질과 조명으로 돌려 보고 확대합니다. 문을 누르면 열리고 닫히며, 무빙월·글라스월은 격납되고 폴딩도어는 접힙니다. 부품을 누르면 이름이 나오고, 투시를 켜면 안쪽 뼈대가 보입니다.
 - **전체 제품**: 비앤씨 자료실 도면 74장을 11개 제품군으로 정리해 3D 부품으로 만들었습니다. 사양을 바꾸고, 조립 순서와 분해도를 보고, 무빙월 격납(직각·유도·평행)·폴딩도어 접힘·레벨러 높이 조절을 움직여 볼 수 있습니다. 칸막이에는 여닫이문과 자동 슬라이딩 도어를 달고, 코너·T자·십자·135°로 이을 수 있습니다.
 - **지진 비교**: 일반 제품과 같은 크기의 SAPER WALL을 같은 지진파로 흔들어 나란히 보여 줍니다.
 - **계산**: 스프링, 이탈방지핀, 이격, 충돌, 마찰을 반영한 패널별 강체 동역학입니다.
@@ -33,7 +33,7 @@ npm test        # 물리 엔진, 지진 비교, 제품 움직임과 형상 검�
 | `src/profiles.js`, `src/geometry.js` | 도면에서 옮긴 단면 형상 |
 | `src/line.js` | 도면 모드 |
 | `src/photo.js`, `src/photos.json` | 실사 모드와 카메라 정보 |
-| `src/pano.js` | 360° 둘러보기 |
+| `src/real3d.js` | 제품 3D의 재질, 조명, 방, 누르기 판정 |
 | `src/lineup.js`, `src/lineup-view.js` | 전 제품 부품 데이터(mm)와 움직임, 보는 화면 |
 | `src/quake.js` | 일반 제품의 지진 계산 조건과 SAPER WALL 짝 |
 | `src/realtime.js` | 실시간 그래픽 (자유 시점, 투시, 분해, 기본이 아닌 벽 크기) |
@@ -48,8 +48,6 @@ npm test        # 물리 엔진, 지진 비교, 제품 움직임과 형상 검�
 pip install bpy numpy pillow opencv-python-headless
 bash blender/models/fetch.sh        # 가구, 화분 모델
 bash blender/render_all.sh SAGP     # 제품을 생략하면 4종 모두
-bash blender/render_pano.sh         # 360° 사진 8장 (한 장에 30분 안팎)
-bash blender/render_lineup_pano.sh  # 전체 제품 360° 사진 22장 (한 장에 15~20분)
 node scripts/export-lineup.mjs      # 전 제품 부품을 블렌더용으로 내보내기
 bash blender/render_lineup.sh       # 전 제품 사진과 움직임 프레임
 ```

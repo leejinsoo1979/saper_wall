@@ -442,16 +442,5 @@
    "door": 1,
    "join": 1
   }
- },
- "pano": [
-  "SAGP",
-  "SASP",
-  "SAAP",
-  "SAWC",
-  "prem",
-  "clip",
-  "mw",
-  "gw",
-  "fd"
- ]
+ }
 }

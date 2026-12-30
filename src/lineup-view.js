@@ -1,16 +1,18 @@
-/* ---- 전 제품 보기: lineup.js의 부품을 선 그림으로 세우고, 조립·분해·작동을 보여 준다. 실사는 블렌더로 렌더한 사진 ---- */
+/* ---- 전 제품 보기: lineup.js의 부품을 실제 재질로 세우고(real3d.js), 조립·분해·작동을 보여 준다. 지진 비교만 선 그림으로 그린다. 실사는 블렌더로 렌더한 사진 ---- */
 const makeLineup = (T, X) => {
   const { LineSegments2, LineSegmentsGeometry, LineMaterial } = X, root = $('lu'), st = $('lust'), k = .001;
   const r = new T.WebGLRenderer({ antialias: true, alpha: true }); r.setPixelRatio(Math.min(2.5, devicePixelRatio || 1)); r.outputColorSpace = T.LinearSRGBColorSpace;
-  const el = r.domElement; el.tabIndex = 0; el.setAttribute('role', 'application'); el.setAttribute('aria-label', '제품 3D 그림. 방향키로 돌리고 더하기와 빼기로 확대합니다'); st.prepend(el);
-  const sc = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -40, 80), RES = new T.Vector2(1, 1);
+  const el = r.domElement; el.tabIndex = 0; el.setAttribute('role', 'application'); el.setAttribute('aria-label', '지진 비교 그림. 방향키로 돌리고 더하기와 빼기로 확대합니다'); st.prepend(el);
+  const R3 = makeReal(T, X, st);
+  const sc = R3.sc, cam = new T.OrthographicCamera(-1, 1, 1, -1, -40, 80), RES = new T.Vector2(1, 1);
   const hex = h => new T.Color(h).convertLinearToSRGB(), INK = hex('#15171a');
   const COL = { alu: '#dbe1e8', steel: '#cfd6de', char: '#59606b', skin: '#fbfcfd', gyp: '#efe7d8', wool: '#ffe08a', mineral: '#e9d3b0', glass: '#bfe6ea', rubber: '#3c4148', pvc: '#4d525a', bolt: '#eceef0', conc: '#e4e5e6', poly: '#dff3f6', nylon: '#8d97a5', red: '#e5372b', green: '#6cbf7b', duct: '#dfe4ea', abs: '#eef0f3', lcd: '#7ec3e6' };
   const VD = { value: new T.Vector3(0, 0, 1) };
   const face = (c, op) => new T.ShaderMaterial({ transparent: true, depthWrite: op > .9, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 1.2, side: T.DoubleSide, uniforms: { c: { value: hex(c) }, o: { value: op }, v: VD }, vertexShader: 'varying vec3 n;void main(){n=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 n;uniform vec3 c,v;uniform float o;void main(){vec3 N=normalize(n);if(dot(N,v)<0.)N=-N;float d=dot(N,normalize(vec3(-.35,1.,.62)));float s=d>.72?1.02:d>.42?.965:d>.0?.915:.865;gl_FragColor=vec4(min(vec3(1.),c*s),o);}' });
   const L = { o: { pr: 'sgp' }, th: -.62, ph: .36, z: 1, tg: new T.Vector3(), size: 4, step: -1, ex: 0, exT: 0, t: 0, lvv: 0, view: 'all', look: '3d', M: null, G: null, dirty: true, on: false, play: false };
   const def = p => Object.fromEntries(p.opt.map(o => [o[0], o[3]])), opts = {}, P0 = id => LU.LIST.find(p => p.id === id);
-  LU.LIST.forEach(p => opts[p.id] = def(p));
+  LU.LIST.forEach(p => { opts[p.id] = def(p); if ('u' in opts[p.id]) opts[p.id].u = p.id === 'clip' ? 2 : 1; }); // 3D는 문이 달린 상태로 연다
+  const fin = { lsp: 5, prem: 7, mw: 8, clip: 1, plus: 2 };
 
   /* 조인트 보기는 높이 y에서 수평으로 잘라 속을 보여 준다 */
   const cutAt = (q, y) => {
@@ -29,39 +31,37 @@ const makeLineup = (T, X) => {
       return g;
     });
   };
-  const free = g => g && g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  const free = (g, keep) => g && g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && !keep) o.material.dispose(); });
   const build = () => {
-    const p = P0(L.o.pr), M = L.M = p.make(opts[p.id]); L.cut = L.view === 'jt'; const parts = L.cut ? M.parts.map(q => cutAt(q, 900)).filter(Boolean) : M.parts; if (L.G) { sc.remove(L.G); free(L.G); }
+    const p = P0(L.o.pr), M = L.M = p.make(opts[p.id]); L.cut = L.view === 'jt'; const parts = L.cut ? M.parts.map(q => cutAt(q, 900)).filter(Boolean) : M.parts; if (L.G) { sc.remove(L.G); free(L.G, 1); }
     const G = L.G = new T.Group(); L.parts = []; const by = new Map();
-    for (const q of parts) { const key = [q.id, q.mat === 'glass' ? '' : q.mat, q.p ?? '', q.w || '', q.dr || '', q.e.join(), q.seal || '', q.lv ? (q.id === 'inner' ? 'i' : q.a + '_' + q.polys[0][0][0]) : '', q.run || '', q.spin || ''].join('|'); (by.get(key) || by.set(key, []).get(key)).push(q); }
+    for (const q of parts) { const key = [q.id, q.mat === 'glass' ? '' : q.mat, q.p ?? '', q.w || '', q.dr || '', q.e.join(), q.seal || '', q.lv ? (q.id === 'inner' ? 'i' : q.a + '_' + q.polys[0][0][0]) : '', q.run || '', q.spin || '', q.lvr ? 'v' : ''].join('|'); (by.get(key) || by.set(key, []).get(key)).push(q); }
     for (const [, qs] of by) {
-      const q = qs[0], g = new T.Group(), pos = [], nor = [], ln = [];
-      for (const w of qs) for (const g0 of geoOf(w)) {
-        const e = new T.EdgesGeometry(g0, w.kind === 'c' ? 50 : 28).attributes.position.array; for (let i = 0; i < e.length; i++) ln.push(e[i]);
-        const n = g0.index ? g0.toNonIndexed() : g0, a = n.attributes.position.array, b = n.attributes.normal.array; for (let i = 0; i < a.length; i++) { pos.push(a[i]); nor.push(b[i]); } g0.dispose();
-      }
-      const ge = new T.BufferGeometry(); ge.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); ge.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
-      const op = q.mat === 'glass' ? .42 : q.mat === 'poly' ? .55 : 1, m = new T.Mesh(ge, face(COL[q.mat] || '#dddddd', op)), lm = new LineMaterial({ linewidth: q.mat === 'glass' ? 1.1 : 1.25, transparent: true }); lm.color.copy(INK); lm.resolution.copy(RES);
-      const lg = new LineSegmentsGeometry(); lg.setPositions(ln); const l = new LineSegments2(lg, lm); m.renderOrder = op < 1 ? 5 : 0; l.renderOrder = op < 1 ? 6 : 2; m.frustumCulled = l.frustumCulled = false;
-      const inn = new T.Group(); inn.add(m, l); g.add(inn); G.add(g); L.parts.push({ q, g, inn, m, l, op, cx: q.p == null || !M.W ? 0 : ((q.p + .5) * M.W + (M.off || 0)) * k });
+      const q = qs[0], g = new T.Group(), inn = new T.Group(), ms = R3.mesh(qs, geoOf); inn.add(...ms); g.add(inn); G.add(g); L.parts.push({ q, g, inn, ms, cx: q.p == null || !M.W ? 0 : ((q.p + .5) * M.W + (M.off || 0)) * k });
     }
-    /* 바닥과 천장 */
-    const mk = (y, c) => { const g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); const m = new T.Mesh(g, face(c, 1)), b = M.box; if (b) { m.scale.set((b[1] - b[0] + 1400) * k, 1, (b[3] - b[2] + 1400) * k); m.position.set((b[0] + b[1]) / 2 * k, y * k, (b[2] + b[3]) / 2 * k); } else { m.scale.set((M.L + 1400) * k, 1, M.door ? 3 : 2.2); m.position.set(M.L / 2 * k, y * k, M.door ? .4 : .15); } m.renderOrder = -2; return m; };
-    L.fl = mk(-.6, '#f1f3f6'); G.add(L.fl);
+    { const b = LU.bounds(M.parts); R3.room([Math.min(b[0], M.minX ?? 0), b[1], b[2], b[3], M.H]); }
+    R3.ghost(L.parts, L.gh); R3.finish(FIN[fin[p.id] || 0]); L.sel = null; tag();
     if (M.flow) { const cv = new T.CatmullRomCurve3(M.flow.map(a => new T.Vector3(a[0] * k, a[1] * k, (a[2] || 0) * k)), false, 'centripetal'), n = 90, bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(n * 3), 3)); bg.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(n * 3), 3)); const pt = new T.Points(bg, new T.PointsMaterial({ size: 7, sizeAttenuation: false, vertexColors: true, depthTest: false, transparent: true, opacity: .9 })); pt.renderOrder = 9; pt.frustumCulled = false; G.add(pt); L.flow = { cv, pt, n, j: Array.from({ length: n }, () => [Math.random() - .5, Math.random() - .5, Math.random() - .5]) }; } else L.flow = null;
     sc.add(G); L.dirty = true;
   };
   const recut = () => { if (L.cut !== (L.view === 'jt')) { build(); size(); } };
   const frameTo = (now) => {
     const M = L.M, w = L.view, pre = matchMedia('(max-width:899px)').matches, x0 = (M.minX ?? (M.sealGap ? -900 : 0)), top = M.minX != null ? M.H + 520 : M.move && M.sealGap ? M.H + 200 : M.H;
-    if (w === 'all' && M.box) { // 꺾인 벽: 상자의 모서리를 화면에 비춰 맞춘다
-      const th = -.55, ph = .42, b = M.box, R = new T.Vector3(Math.cos(th), 0, -Math.sin(th)), U = new T.Vector3(-Math.sin(th) * Math.sin(ph), Math.cos(ph), -Math.cos(th) * Math.sin(ph)), m = [1e9, -1e9, 1e9, -1e9], v = new T.Vector3();
-      for (const x of [b[0], b[1]]) for (const y of [0, M.H + (L.exT ? 200 : 0)]) for (const z of [b[2], b[3]]) { v.set(x * k, y * k, z * k); const p = v.dot(R), q = v.dot(U); m[0] = Math.min(m[0], p); m[1] = Math.max(m[1], p); m[2] = Math.min(m[2], q); m[3] = Math.max(m[3], q); }
-      const a = L.W / L.Hh, hh = (m[3] - m[2]) * (pre ? 1.45 : 1.24) + (L.exT ? .5 : 0), s = Math.max(hh, (m[1] - m[0] + .35 + (L.exT ? .5 : 0)) / a), tg = R.clone().multiplyScalar((m[0] + m[1]) / 2).addScaledVector(U, (m[2] + m[3]) / 2 - s * (pre ? .07 : .045));
-      L.goal = { tg, s, th, ph }; if (now) { L.tg.copy(tg); L.size = s; L.th = th; L.ph = ph; L.goal = null; } L.dirty = true; return;
+    const set = (tg, s, th, ph) => { L.goal = { tg, s, th, ph }; if (now) { L.tg.copy(tg); L.size = s; L.th = th; L.ph = ph; L.goal = null; } L.dirty = true; };
+    if (w === 'all' || w === 'dr') { // 문이 열리는 자리와 격납 자리까지 담아, 단추에 가리지 않게 맞춘다
+      const d = M.door, P = [], add = (x0, x1, y0, y1, z0, z1) => { for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) P.push([x, y, z]); }, pb = LU.bounds(M.parts), db = d && LU.bounds(M.parts.filter(q => q.dr)), e = L.exT ? 260 : 0;
+      if (w === 'all') add(Math.min(x0, pb[0]) - e, Math.max(M.L, pb[1]) + e, 0, top + e, pb[2] - e, pb[3] + e); else add(db[0], db[1], 0, 2250, db[2], db[3]);
+      if (d && !L.exT) d.kind === 'slide' ? add(db[0] + d.dx, db[1] + d.dx, 0, 2200, db[2], db[3]) : add(d.x - 60, d.x + 60, 0, 2100, 0, db[1] - db[0]);
+      if (M.move && M.moveName === '접기' && w === 'all') add(-110, M.L + 110, 0, M.H, 0, (M.W || 700) * .95); // 접힌 문짝이 앞으로 나온다
+      const cn = !!M.box, th = w === 'dr' ? -.42 : cn ? -.55 : -.46, ph = w === 'dr' ? .1 : cn ? .4 : .13, f = R3.fit(P.map(v => v.map(u => u * k)), th, ph, pre ? [108, 124, 14] : [L.used ? 78 : 116, 84, 44]);
+      set(f.tg, f.s, th, ph); return;
     }
-    const o = w === 'all' ? { tg: [(x0 + M.L) / 2, top / 2 - (pre ? .13 : .035) * top, 0], w: (M.L - x0) * 1.02 + 500, h: top * (pre ? 1.55 : 1.27) + (L.exT ? 700 : 0) } : w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
-    const a = L.W / L.Hh; const s = Math.max(o.h, o.w / a * (w === 'all' ? .92 : 1)) * k; L.goal = { tg: new T.Vector3(o.tg[0] * k, o.tg[1] * k, o.tg[2] * k), s, th: w === 'top' ? -.62 : -.62, ph: w === 'top' ? -.30 : w === 'low' ? .34 : w === 'jt' ? .95 : .30 }; if (now) { L.tg.copy(L.goal.tg); L.size = s; L.th = L.goal.th; L.ph = L.goal.ph; L.goal = null; } L.dirty = true;
+    if (w === 'hw') { // 경첩, 레일과 모터
+      const d = M.door, b = LU.bounds(M.parts.filter(q => q.dr)), sl = d.kind === 'slide', o = sl ? { tg: [b[0] + 420, 2170, 90], w: 1150, h: 620, th: -.45, ph: .22 } : M.parts.some(q => q.id === 'pat') ? { tg: [d.x + 60, 70, 0], w: 520, h: 420, th: -.6, ph: .32 } : { tg: [d.x, 1850, 40], w: 460, h: 380, th: -.75, ph: .3 };
+      set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * k, o.th, o.ph); return;
+    }
+    const o = w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
+    set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * 1.12 * k, -.62, w === 'top' ? -.30 : w === 'low' ? .34 : .95);
   };
   const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
   const pose = tm => {
@@ -75,23 +75,24 @@ const makeLineup = (T, X) => {
       p.g.position.set(0, 0, 0); p.g.rotation.set(0, 0, 0); p.inn.position.set(x * k, y * k, z * k); p.inn.rotation.set(0, 0, 0); p.inn.scale.set(1, 1, 1);
       if (mv && q.p != null) { const w = mv[q.p]; p.g.position.set(w[0] * k, 0, w[1] * k); p.g.rotation.y = w[2]; p.inn.position.x -= p.cx; }
       if (q.xf) { p.g.position.set(q.xf[0] * k, 0, q.xf[1] * k); p.g.rotation.y = q.xf[2]; }
-      if (q.dr && M.door) { const d = M.door; if (d.kind === 'slide') p.g.position.x = d.dx * ss(L.t) * k; else { const a = d.sg * L.t * 95 * Math.PI / 180, C = Math.cos(a), s = Math.sin(a); p.g.rotation.y = a; p.g.position.set((d.x - d.x * C - d.z * s) * k, 0, (d.z + d.x * s - d.z * C) * k); } }
+      if (q.dr && M.door) { const d = M.door; if (d.kind === 'slide') p.g.position.x = d.dx * ss(L.t) * k; else { const a = d.sg * ss((L.t - .1) / .9) * 95 * Math.PI / 180, C = Math.cos(a), s = Math.sin(a); p.g.rotation.y = a; p.g.position.set((d.x - d.x * C - d.z * s) * k, 0, (d.z + d.x * s - d.z * C) * k); } }
       if (M.level && q.lv) { const v = L.lvv, fl = X => v * (X / M.L - .5) - Math.abs(v) / 2; if (q.id === 'inner') { p.inn.rotation.z = Math.atan(v / M.L); p.inn.position.y += fl(0) * k; } else { const X = q.polys[0].reduce((a, b) => a + b[0], 0) / q.polys[0].length, d = fl(X); if (q.id === 'lev') { const H0 = q.b - q.a, s = (H0 - d) / H0; p.inn.scale.y = s; p.inn.position.y += (q.b - q.b * s) * k; } else if (q.a < 20) p.inn.position.y += d * k; } }
       if (q.spin && L.flow && !calm) { const c = q.spin, a = tm * 6; p.inn.rotation.z = a; p.inn.position.x += (c[0] - c[0] * Math.cos(a) + c[1] * Math.sin(a)) * k; p.inn.position.y += (c[1] - c[0] * Math.sin(a) - c[1] * Math.cos(a)) * k; }
-      const dim = L.step >= 0 && !cur && L.an < 5, c = p.m.material.uniforms; c.o.value = p.op; p.l.material.opacity = dim ? .45 : 1; if (cur && q.mat !== 'glass') { c.c.value.copy(hex(COL[q.mat] || '#ddd')).lerp(hex('#a8c0f5'), .55); } else c.c.value.copy(hex(COL[q.mat] || '#ddd'));
+      R3.mark(p, cur || L.sel === p.q.id + '|' + p.q.name);
+      if (q.lvr && M.door) { const a = -Math.sin(Math.min(1, L.t / .16) * Math.PI) * .62, C = Math.cos(a), s = Math.sin(a), [X, Y] = q.lvr; p.inn.rotation.z = a; p.inn.position.x += (X - X * C + Y * s) * k; p.inn.position.y += (Y - X * s - Y * C) * k; } // 손잡이를 내렸다가 놓는다
     }
-    if (M.level) { const v = L.lvv; L.fl.rotation.z = Math.atan(v / M.L); L.fl.position.y = (-Math.abs(v) / 2 - .6) * k; }
+    if (M.level) { const v = L.lvv; R3.floor.rotation.z = Math.atan(v / M.L); R3.floor.position.y = (-Math.abs(v) - .8) * k; } else { R3.floor.rotation.z = 0; R3.floor.position.y = -.0008; }
     if (L.flow) { const { cv, pt, n, j } = L.flow, a = pt.geometry.attributes, v = new T.Vector3(); pt.visible = L.step < 0 && L.ex < .3; for (let i = 0; i < n; i++) { const u = ((i / n) + (calm ? 0 : tm * .055)) % 1; cv.getPointAt(u, v); const s = u < .1 || u > .9 ? .16 : .07; a.position.setXYZ(i, v.x + j[i][0] * s, v.y + j[i][1] * s, v.z + j[i][2] * s); const cl = u > .36; a.color.setXYZ(i, cl ? .12 : .47, cl ? .42 : .43, cl ? .84 : .40); } a.position.needsUpdate = a.color.needsUpdate = true; }
   };
-  const draw = () => { const a = L.W / L.Hh, h = L.size / 2 / L.z; cam.left = -h * a; cam.right = h * a; cam.top = h; cam.bottom = -h; const d = new T.Vector3(Math.sin(L.th) * Math.cos(L.ph), Math.sin(L.ph), Math.cos(L.th) * Math.cos(L.ph)); VD.value.copy(d); cam.position.copy(L.tg).addScaledVector(d, 20); cam.up.set(0, 1, 0); cam.lookAt(L.tg); cam.updateProjectionMatrix(); r.render(sc, cam); };
-  const size = () => { const b = st.getBoundingClientRect(); if (!b.width) return; L.W = b.width; L.Hh = b.height; r.setSize(L.W, L.Hh, false); r.getDrawingBufferSize(RES); RES.divideScalar(r.getPixelRatio()); for (const p of L.parts || []) p.l.material.resolution.copy(RES); L.dirty = true; };
+  const draw = () => R3.draw(L, L.M);
+  const size = () => { const b = st.getBoundingClientRect(); if (!b.width) return; L.W = b.width; L.Hh = b.height; r.setSize(L.W, L.Hh, false); r.getDrawingBufferSize(RES); RES.divideScalar(r.getPixelRatio()); R3.size(); L.dirty = true; };
   let last = 0; const loop = t => {
     if (!L.on) return; requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (L.look === 'eq') { if (QS.play && QS.R) { const D = (QS.R[0].nr - 2) * QS.R[0].fdt; QS.t += dt; if (QS.t >= D) { QS.t = D; QS.play = false; ui(); } L.dirty = true; } if (L.dirty) { L.dirty = false; qPose(); qDraw(); qHud(); } return; }
-    if (L.look !== '3d' && !L.play) return; let mv = L.dirty || !!L.flow; L.dirty = false;
+    if (L.look !== '3d' && !L.play) return; let mv = L.dirty || R3.dirty || !!L.flow; L.dirty = R3.dirty = false;
     const E = v => calm ? 1 : 1 - Math.exp(-dt * v); if (Math.abs(L.exT - L.ex) > .002) { L.ex += (L.exT - L.ex) * E(7); mv = true; } else L.ex = L.exT;
     if (L.goal) { const g = L.goal, e = E(6); L.tg.lerp(g.tg, e); L.size += (g.s - L.size) * e; L.th += (g.th - L.th) * e; L.ph += (g.ph - L.ph) * e; if (Math.abs(g.s - L.size) < .001 && L.tg.distanceTo(g.tg) < .001) L.goal = null; mv = true; }
     if (L.step >= 0 && L.an < 1) { L.an = calm ? 1 : Math.min(1, L.an + dt * 1.3); mv = true; }
-    if (L.play) { L.t += dt / (L.M.door ? 2.6 : 9) * L.dir; if (L.t >= 1 || L.t <= 0) { L.t = Math.max(0, Math.min(1, L.t)); L.play = false; ui(); } op(); mv = true; }
+    if (L.play) { L.t += dt / (L.M.door ? 1.9 : 8) * L.dir; if (L.t >= 1 || L.t <= 0) { L.t = Math.max(0, Math.min(1, L.t)); L.play = false; ui(); } op(); hint(); mv = true; }
     if (mv && L.look === '3d') { pose(t / 1000); draw(); }
   };
   /* 지진 비교: 위는 일반 제품, 아래는 같은 크기의 SAPER WALL. 같은 지진파로 따로 계산해 같은 시각을 보여 준다 */
@@ -170,14 +171,14 @@ const makeLineup = (T, X) => {
   const XV = { door: ['문', p => p === 'clip' ? '자동 슬라이딩 도어입니다.' : '여닫이문입니다.'], join: ['연결부', p => JP[JO[p]] + ' 연결입니다. 끝의 흰 기둥은 배경입니다.'], guide: ['유도 격납', () => '건물 기둥을 비켜 격납하는 중입니다.'], par: ['평행 격납', () => '패널을 돌리지 않고 앞으로 쌓는 중입니다.'], art: ['전시용', () => '전시용 75T입니다. 그림은 예시입니다.'] };
   /* 사진 옆에는 3D에서 고른 사양이 아니라 그 사진의 사양을 적는다 */
   const shotSpec = p => { const o = { ...def(p), ...({ door: { u: p.id === 'clip' ? 2 : 1 }, join: { c: JO[p.id] }, guide: { s: 'G' }, par: { s: 'P' }, art: { f: 1 } }[L.view] || {}) }; return p.make(o).spec; };
-  const photo = () => { const s = shots(), I = $('luimg'); I.hidden = L.look !== 'ph'; el.style.visibility = L.look === 'ph' ? 'hidden' : ''; if (L.look !== 'ph' || !s) return; const n = s.n, i = n ? Math.round(L.t * (n - 1)) : 0, f = XV[L.view] ? `lu/${L.o.pr}_${L.view}.webp` : n && L.view === 'all' ? `lu/${L.o.pr}_${String(i).padStart(2, '0')}.webp` : `lu/${L.o.pr}_${L.view === 'all' ? 'all' : 'det'}.webp`; if (I.dataset.f !== f) { I.dataset.f = f; I.src = f; } if (n && !im[L.o.pr]) im[L.o.pr] = Array.from({ length: n }, (_, j) => { const x = new Image(); x.src = `lu/${L.o.pr}_${String(j).padStart(2, '0')}.webp`; return x; }); };
-  const op = () => { if (L.look === 'eq') return; const M = L.M, o = $('luop'), i = $('lurg'); if (!i) return; i.value = M.level ? L.lvv : L.t; i.style.setProperty('--p', (M.level ? (L.lvv + M.level) / (2 * M.level) : L.t) * 100 + '%'); $('luov').textContent = M.level ? (L.lvv > 0 ? '+' : '') + L.lvv.toFixed(0) + ' mm' : Math.round(L.t * 100) + '%'; photo(); };
+  const photo = () => { const s = shots(), I = $('luimg'); I.hidden = L.look !== 'ph'; el.style.display = L.look === 'eq' ? '' : 'none'; R3.el.style.display = L.look === '3d' ? '' : 'none'; if (L.look !== 'ph' || !s) return; const n = s.n, i = n ? Math.round(L.t * (n - 1)) : 0, f = XV[L.view] ? `lu/${L.o.pr}_${L.view}.webp` : n && L.view === 'all' ? `lu/${L.o.pr}_${String(i).padStart(2, '0')}.webp` : `lu/${L.o.pr}_${L.view === 'all' ? 'all' : 'det'}.webp`; if (I.dataset.f !== f) { I.dataset.f = f; I.src = f; } if (n && !im[L.o.pr]) im[L.o.pr] = Array.from({ length: n }, (_, j) => { const x = new Image(); x.src = `lu/${L.o.pr}_${String(j).padStart(2, '0')}.webp`; return x; }); };
+  const op = () => { if (L.look === 'eq') return; hint(); const M = L.M, o = $('luop'), i = $('lurg'); if (!i) return; i.value = M.level ? L.lvv : L.t; i.style.setProperty('--p', (M.level ? (L.lvv + M.level) / (2 * M.level) : L.t) * 100 + '%'); $('luov').textContent = M.level ? (L.lvv > 0 ? '+' : '') + L.lvv.toFixed(0) + ' mm' : Math.round(L.t * 100) + '%'; photo(); };
   const ui = () => {
     const p = P0(L.o.pr), M = L.M, o = opts[p.id], ph = shots(), b = (a, v, on, t) => `<button data-${a}="${v}" aria-pressed="${on}">${t}</button>`;
     $('lul').innerHTML = LU.LIST.map(q => `<button data-lp="${q.id}" aria-pressed="${q.id === p.id}"><b>${q.name}</b><span>${q.ko}</span></button>`).join('');
-    $('lulook').innerHTML = b('ll', '3d', L.look === '3d', '3D') + (LPH[p.id] ? b('ll', 'ph', L.look === 'ph', '실사') : '') + b('ll', 'eq', L.look === 'eq', '지진 비교');
-    $('luv').innerHTML = (L.look === 'ph' ? [['all', '전체'], ['low', '상세'], ...Object.keys(XV).filter(v => ph && ph[v]).map(v => [v, XV[v][0]])] : [['all', '전체'], ['low', '하부'], ['top', '상부'], ['jt', '조인트']]).map(a => b('lv', a[0], a[0] === L.view, a[1])).join('');
-    $('luex').setAttribute('aria-pressed', L.exT === 1); $('luex').hidden = L.look === 'ph'; $('lu360').hidden = L.look !== 'ph' || !P360.includes(p.id);
+    $('lulook').innerHTML = b('ll', '3d', L.look === '3d', '3D') + (LPH[p.id] ? b('ll', 'ph', L.look === 'ph', '사진') : '') + b('ll', 'eq', L.look === 'eq', '지진 비교');
+    $('luv').innerHTML = (L.look === 'ph' ? [['all', '전체'], ['low', '상세'], ...Object.keys(XV).filter(v => ph && ph[v]).map(v => [v, XV[v][0]])] : [['all', '전체'], ...(M.door ? [['dr', '문'], ['hw', M.door.kind === 'slide' ? '레일·모터' : '경첩']] : []), ['low', '하부'], ['top', '상부'], ['jt', '조인트']]).map(a => b('lv', a[0], a[0] === L.view, a[1])).join('');
+    $('luex').setAttribute('aria-pressed', L.exT === 1); $('luex').hidden = L.look === 'ph'; $('lugh').hidden = L.look !== '3d'; $('lugh').setAttribute('aria-pressed', !!L.gh); $('lutag').hidden = L.look !== '3d' || !L.tag; $('luhint').hidden = L.look !== '3d' || !act(); $('lutip').hidden = L.look !== '3d' || L.used;
     const eq = L.look === 'eq'; $('luq').hidden = !eq; $('luv').hidden = eq;
     if (eq) {
       const pl = `<button id="lupl" class="ib" aria-label="${QS.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${QS.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>`;
@@ -187,32 +188,56 @@ const makeLineup = (T, X) => {
     }
     const mv = M.move || M.door, has = mv || M.level; $('luop').hidden = !has || (L.look === 'ph' && (!ph || !ph.n || L.view !== 'all'));
     $('luop').innerHTML = has ? (mv ? `<button id="lupl" class="ib" aria-label="${L.play ? '멈춤' : '재생'}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${L.play ? 'M7 5v10M13 5v10' : 'M7 4.5v11l8.5-5.5z'}"/></svg></button>` : '') + `<label for="lurg">${M.level ? '바닥 높이 차' : M.moveName}</label><input id="lurg" type="range" min="${M.level ? -M.level : 0}" max="${M.level || 1}" step="${M.level ? 1 : .005}"><output id="luov"></output>` : '';
-    $('lup').innerHTML = `<div class="luh"><h2>${p.name}</h2><p>${p.ko}</p><p class="s">비앤씨 자료실 ${p.dw}</p></div>` + (L.look === 'ph' ? (XV[L.view] ? `<p class="s">${XV[L.view][1](p.id)} 3D에서 사양을 바꿔 가며 볼 수 있습니다.</p>` : p.opt.length ? `<p class="s">실사는 기본 사양(${p.opt.filter(q => !'uc'.includes(q[0])).map(q => q[2].find(v => v[0] === q[3])[1]).join(', ')})으로 찍었습니다. 다른 사양은 3D에서 볼 수 있습니다.</p>` : '') : p.opt.map(q => `<div class="luo"><p>${q[1]}</p><div class="seg">${q[2].map(v => `<button data-lo="${q[0]}" data-v="${v[0]}" aria-pressed="${o[q[0]] === v[0]}">${v[1]}</button>`).join('')}</div></div>`).join(''))
+    $('lup').innerHTML = `<div class="luh"><h2>${p.name}</h2><p>${p.ko}</p><p class="s">비앤씨 자료실 ${p.dw}</p></div>` + (L.look === '3d' && how() ? `<div class="lus how"><p>작동 방식</p><p>${how()}</p></div>` : '') + (L.look === 'ph' ? (XV[L.view] ? `<p class="s">${XV[L.view][1](p.id)} 3D에서 사양을 바꿔 가며 볼 수 있습니다.</p>` : p.opt.length ? `<p class="s">실사는 기본 사양(${p.opt.filter(q => !'uc'.includes(q[0])).map(q => q[2].find(v => v[0] === q[3])[1]).join(', ')})으로 찍었습니다. 다른 사양은 3D에서 볼 수 있습니다.</p>` : '') : p.opt.map(q => `<div class="luo"><p>${q[1]}</p><div class="seg">${q[2].map(v => `<button data-lo="${q[0]}" data-v="${v[0]}" aria-pressed="${o[q[0]] === v[0]}">${v[1]}</button>`).join('')}</div></div>`).join(''))
+      + (L.look === '3d' && M.parts.some(q => q.mat === 'skin') ? `<div class="luo"><p>마감 색상: ${FIN[fin[p.id] || 0][0]}</p><div class="lufin">${FIN.map((c, i) => `<button data-lf="${i}" aria-label="${c[0]}" title="${c[0]}" aria-pressed="${i === (fin[p.id] || 0)}" style="--c:${c[2] ? `linear-gradient(100deg,${c[2][0]},${c[2][1]} 45%,${c[1]} 60%,${c[2][0]})` : c[1]}"></button>`).join('')}</div></div>` : '')
       + (L.look === 'ph' ? '' : `<div class="lus"><p>조립 순서</p><ol>${M.steps.map((s, i) => `<li><button data-ls="${i}" aria-pressed="${i === L.step}"><i>${i + 1}</i><span><b>${s[0]}</b>${i === L.step ? `<small>${s[1]}</small>` : ''}</span></button></li>`).join('')}</ol>${L.step >= 0 ? '<button class="btn" data-ls="-1">완성 상태로</button>' : ''}</div>`)
       + `<dl>${(L.look === 'ph' ? shotSpec(p) : M.spec).map(s => `<div><dt>${s[0]}</dt><dd>${s[1]}</dd></div>`).join('')}</dl><p class="s">치수가 적힌 값은 도면 그대로이고, 치수가 없는 곡면과 조립 순서는 도면 그림에서 옮긴 것입니다.</p>`;
-    op(); photo();
+    op(); photo(); hint();
   };
-  const reset = () => { L.step = -1; L.exT = L.ex = 0; L.t = 0; L.lvv = 0; L.play = false; L.view = 'all'; L.z = 1; L.th = -.62; L.ph = .3; };
+  /* 누르면 움직이는 것: 문, 무빙월·글라스월 패널, 폴딩도어 문짝 */
+  const act = () => L.M && (L.M.door || L.M.move);
+  const verb = () => { const o = L.play ? L.dir > 0 : L.t > .5; return L.M.door || L.M.moveName === '접기' ? (L.M.door ? (o ? '닫기' : '열기') : o ? '펴기' : '접기') : o ? '벽 세우기' : '격납하기'; };
+  const hint = () => { const h = $('luhint'); if (L.look !== '3d' || !act()) { h.hidden = true; return; } h.hidden = false; const s = `${L.M.door ? '문' : L.M.moveName === '접기' ? '문짝' : '패널'}을 눌러 ${verb()}`; if (h.textContent !== s) h.textContent = s; };
+  const toggle = () => { if (!act()) return; L.step = -1; L.exT = 0; L.sel = null; if (L.view === 'jt') { L.view = 'all'; recut(); frameTo(); } if (L.play) L.dir *= -1; else L.dir = L.t >= .5 ? -1 : 1; L.play = true; if (calm) { L.t = L.dir > 0 ? 1 : 0; L.play = false; } tag(); ui(); L.dirty = true; };
+  const how = () => { const M = L.M, o = opts[L.o.pr], id = L.o.pr; if (!M) return ''; if (M.door) return M.door.kind === 'slide' ? '모터가 벨트를 돌리면 행거에 매달린 문짝이 레일을 타고 옆 칸 앞으로 지나갑니다. 바닥의 이탈 방지기가 문짝 아래를 잡아 줍니다. 레일과 모터는 투시를 켜면 보입니다.' : M.parts.some(q => q.id === 'pat') ? '유리 문짝의 위아래를 패치 레일로 물고, 바닥에 묻은 힌지를 축으로 돕니다.' : '손잡이를 내리면 열리고, 경첩 세 개를 축으로 앞쪽으로 돕니다. 닫으면 문틀 고무에 닿아 멈춥니다.';
+    if (id === 'mw') return '먼저 위아래 씰이 들어가 바닥과 천장에서 떨어집니다. 그다음 패널마다 달린 트롤리 두 개로 레일을 따라 움직입니다. ' + ({ R: '분기 레일에서 90° 돌아 옆으로 쌓입니다.', G: '90° 돈 뒤 건물 기둥을 비켜 내려가 옆으로 쌓입니다.', P: '돌지 않고 분기 레일 둘을 따라 앞으로 쌓입니다.' })[o.s || 'R'];
+    if (id === 'gw') return '바닥 고정 볼트를 올린 뒤, 유리 패널이 러너 두 개로 레일을 따라 움직이고 분기 레일에서 90° 돌아 쌓입니다.'; if (id === 'fd') return '문짝끼리 경첩으로 이어져 있고, 위 레일의 러너가 문짝을 끌며 병풍처럼 접힙니다.'; if (M.level) return '바닥이 기울어도 하부 레벨러의 높이를 돌려 맞추면 벽은 수평으로 섭니다. 아래 슬라이더로 바닥을 기울여 보세요.'; if (id === 'air') return '더러운 공기를 아래로 빨아들여 필터를 거친 뒤 천장 디퓨저로 내보냅니다.'; return ''; };
+  /* 부품 이름표 */
+  const tag = (q, x, y) => { L.tag = q || null; const t = $('lutag'); if (!t) return; if (!q) { t.hidden = true; return; } const s = L.M.steps.find(s => s[2].includes(q.id)); t.innerHTML = `<b>${q.name || ''}</b>${s ? `<span>${s[1]}</span>` : ''}`; t.hidden = false; const W = L.W, w = Math.min(280, W - 24); t.style.width = 'max-content'; t.style.maxWidth = w + 'px'; const b = t.getBoundingClientRect(); t.style.left = Math.max(12, Math.min(W - b.width - 12, x - b.width / 2)) + 'px'; t.style.top = Math.max(52, y - b.height - 18) + 'px'; };
+  const press = (x, y) => { L.used = true; $('lutip').hidden = true; const h = R3.hit(L.parts, x, y), b = st.getBoundingClientRect(); if (!h) { L.sel = null; tag(); L.dirty = true; return; } const q = h.p.q, mov = act() && (L.M.door ? q.dr : q.p != null); if (mov && L.step < 0 && L.exT < .5 && !(L.gh && !h.p.gh)) { toggle(); return; } const key = q.id + '|' + q.name; if (L.sel === key) { L.sel = null; tag(); } else { L.sel = key; tag(q, x - b.left, y - b.top); } L.dirty = true; };
+  const reset = () => { L.step = -1; L.exT = L.ex = 0; L.t = 0; L.lvv = 0; L.play = false; L.view = 'all'; L.z = 1; L.th = -.5; L.ph = .16; };
   const pick = id => { L.o.pr = id; reset(); build(); if (L.look === 'ph' && !LPH[id]) L.look = '3d'; if (L.look === 'eq') qBuild(); ui(); frameTo(true); $('lup').scrollTop = 0; const b = $('lul').querySelector('[aria-pressed=true]'); if (b) { const l = $('lul'); l.scrollLeft = b.offsetLeft - l.offsetLeft - (l.clientWidth - b.offsetWidth) / 2; l.scrollTop = b.offsetTop - l.offsetTop - l.clientHeight / 2; } };
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); const d = b.dataset, foc = Object.entries(d).map(([a, v]) => `[data-${a}="${v}"]`).join('') || (b.id ? '#' + b.id : '');
     if (b.id === 'lux') { close(); return; } if (d.lp) pick(d.lp); else if (d.ql) { QS.lv = +d.ql; qBuild(); ui(); } else if (d.qd) { QS.dir = +d.qd; qBuild(); ui(); } else if (d.qm) { QS.mag = +d.qm; ui(); L.dirty = true; } else if (L.look === 'eq' && b.id === 'lupl') { if (!QS.R) return; QS.play = !QS.play; if (QS.play && QS.t >= (QS.R[0].nr - 3) * QS.R[0].fdt) QS.t = 0; ui(); }
     else if (d.ll) { L.look = d.ll; L.play = false; QS.play = false; L.z = 1; if (L.look === 'eq') qBuild(); else size(); if (L.look === 'ph') { L.step = -1; if (L.view !== 'all') L.view = 'low'; } else if (XV[L.view]) L.view = 'all'; if (L.look === '3d') recut(); ui(); L.dirty = true; frameTo(true); }
-    else if (d.lv) { L.view = d.lv; L.z = 1; if (d.lv !== 'all') { L.t = 0; L.play = false; } recut(); ui(); frameTo(); } else if (d.lo) { const o = P0(L.o.pr).opt.find(q => q[0] === d.lo), v = o[2].find(v => String(v[0]) === d.v)[0]; const p = P0(L.o.pr), q = opts[p.id]; q[d.lo] = v; p.fix && p.fix(q, d.lo); L.t = 0; L.lvv = 0; L.play = false; if (L.view === 'low' || L.view === 'top') L.view = 'all'; build(); if (L.step >= L.M.steps.length) L.step = -1; ui(); frameTo(); }
-    else if (d.ls) { L.step = +d.ls === L.step ? -1 : +d.ls; L.an = 0; L.exT = 0; L.t = 0; ui(); L.dirty = true; } else if (b.id === 'luex') { L.exT = L.exT ? 0 : 1; L.step = -1; L.t = 0; L.view = 'all'; recut(); ui(); frameTo(); }
-    else if (b.id === 'lupl') { L.play = !L.play; L.step = -1; L.exT = 0; L.dir = L.t >= 1 ? -1 : L.dir && L.t > 0 ? L.dir : 1; if (L.play && L.t <= 0) L.dir = 1; const v = L.view; L.view = 'all'; recut(); if (v !== 'all' || L.t === 0) { L.t = Math.max(.001, L.t); frameTo(); } ui(); }
+    else if (d.lv) { L.view = d.lv; L.z = 1; L.sel = null; tag(); if (d.lv === 'jt') { L.t = 0; L.play = false; } if (d.lv === 'hw' && L.M.door.kind === 'slide' && !L.gh) { L.gh = true; R3.ghost(L.parts, true); } recut(); ui(); frameTo(); } else if (d.lo) { const o = P0(L.o.pr).opt.find(q => q[0] === d.lo), v = o[2].find(v => String(v[0]) === d.v)[0]; const p = P0(L.o.pr), q = opts[p.id]; q[d.lo] = v; p.fix && p.fix(q, d.lo); L.t = 0; L.lvv = 0; L.play = false; if (L.view !== 'all' && !(d.lo === 'u' && L.view === 'dr' && v)) L.view = 'all'; build(); if (L.step >= L.M.steps.length) L.step = -1; ui(); frameTo(); }
+    else if (d.ls) { L.sel = null; tag(); L.step = +d.ls === L.step ? -1 : +d.ls; L.an = 0; L.exT = 0; L.t = 0; ui(); L.dirty = true; } else if (b.id === 'luex') { L.sel = null; tag(); L.exT = L.exT ? 0 : 1; L.step = -1; L.t = 0; L.view = 'all'; recut(); ui(); frameTo(); }
+    else if (b.id === 'lugh') { L.gh = !L.gh; R3.ghost(L.parts, L.gh); L.sel = null; tag(); ui(); } else if (b.id === 'luhint') toggle(); else if (d.lf) { fin[L.o.pr] = +d.lf; R3.finish(FIN[+d.lf]); ui(); }
+    else if (b.id === 'lupl') { if (L.look === '3d' && !L.play) toggle(); else { L.play = !L.play; if (L.play) L.dir = L.t >= 1 ? -1 : 1; ui(); } }
     if (foc && !document.contains(document.activeElement) || document.activeElement === document.body) { const n = root.querySelector(foc); n && n.focus({ preventScroll: true }); }
   });
-  root.addEventListener('input', e => { if (e.target.id !== 'lurg') return; if (L.look === 'eq') { if (!QS.R) return; const w = QS.play; QS.play = false; QS.t = +e.target.value * (QS.R[0].nr - 2) * QS.R[0].fdt; if (w) $('lupl').innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l8.5-5.5z"/></svg>', $('lupl').setAttribute('aria-label', '재생'); L.dirty = true; return; } L.play = false; L.step = -1; L.exT = 0; if (L.M.level) L.lvv = +e.target.value; else { const z = L.t === 0; L.t = +e.target.value; if (z && L.view === 'all') frameTo(); } op(); L.dirty = true; });
-  const pt = new Map(); let pd = 0; const zoom = f => { L.z = Math.max(.6, Math.min(12, L.z * f)); L.dirty = true; };
-  el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); pd = 0; L.goal = null; });
-  el.addEventListener('pointermove', e => { const q = pt.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; pt.set(e.pointerId, [e.clientX, e.clientY]); if (pt.size === 2) { const [a, b] = [...pt.values()], D = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pd) zoom(D / pd); pd = D; } if (pt.size === 2 || e.shiftKey) { const s = L.size / L.z / L.Hh / (pt.size || 1); L.tg.add(new T.Vector3(-dx * s * Math.cos(L.th), dy * s, dx * s * Math.sin(L.th))); } else if (L.look === 'eq') { QS.th -= dx * .006; QS.ph = Math.max(-.2, Math.min(1.2, QS.ph + dy * .005)); } else { L.th -= dx * .006; L.ph = Math.max(-1.2, Math.min(1.4, L.ph + dy * .005)); } L.dirty = true; });
-  const up = e => { pt.delete(e.pointerId); pd = 0; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .006)); }, { passive: false }); el.addEventListener('dblclick', () => zoom(1.6));
-  el.addEventListener('keydown', e => { const a = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) { const o = L.look === 'eq' ? QS : L; o.th += a[0]; o.ph = Math.max(-1.2, Math.min(1.4, o.ph + a[1])); L.dirty = true; } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else return; e.preventDefault(); });
+  root.addEventListener('input', e => { if (e.target.id !== 'lurg') return; if (L.look === 'eq') { if (!QS.R) return; const w = QS.play; QS.play = false; QS.t = +e.target.value * (QS.R[0].nr - 2) * QS.R[0].fdt; if (w) $('lupl').innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l8.5-5.5z"/></svg>', $('lupl').setAttribute('aria-label', '재생'); L.dirty = true; return; } L.play = false; L.step = -1; L.exT = 0; if (L.M.level) L.lvv = +e.target.value; else L.t = +e.target.value; op(); L.dirty = true; });
+  /* 끌기 회전, 두 손가락이나 오른쪽 단추로 이동, 바퀴와 벌리기로 확대. 거의 움직이지 않고 떼면 누른 것으로 본다 */
+  const pt = new Map(); let pd = 0, pm = null, dn = null; const zoom = (f, x, y) => { const z0 = L.z; L.z = Math.max(.45, Math.min(40, L.z * f)); if (x != null && L.look === '3d') { const b = st.getBoundingClientRect(), s = L.size * (1 / z0 - 1 / L.z), u = ((x - b.left) / b.width - .5) * b.width / b.height, v = .5 - (y - b.top) / b.height; shift(u * s, v * s); } L.goal = null; L.dirty = true; };
+  const shift = (a, b) => { const th = L.th, ph = L.ph; L.tg.add(new T.Vector3(a * Math.cos(th) - b * Math.sin(th) * Math.sin(ph), b * Math.cos(ph), -a * Math.sin(th) - b * Math.cos(th) * Math.sin(ph))); };
+  for (const el of [r.domElement, R3.el]) {
+    el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); pt.set(e.pointerId, [e.clientX, e.clientY]); pd = 0; pm = null; dn = pt.size === 1 && e.button === 0 ? [e.clientX, e.clientY, performance.now()] : null; L.goal = null; });
+    el.addEventListener('pointermove', e => {
+      const q = pt.get(e.pointerId); if (!q) { if (el === R3.el && e.pointerType === 'mouse' && !L.play) { const h = R3.hit(L.parts || [], e.clientX, e.clientY), a = h && act() && (L.M.door ? h.p.q.dr : h.p.q.p != null); el.style.cursor = a ? 'pointer' : h ? 'help' : ''; } return; }
+      const dx = e.clientX - q[0], dy = e.clientY - q[1]; pt.set(e.pointerId, [e.clientX, e.clientY]); if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 6) { dn = null; L.used = true; $('lutip').hidden = true; if (L.tag) { tag(); L.sel = null; } } if (dn) return;
+      const eq = L.look === 'eq', s = L.size / L.z / L.Hh;
+      if (pt.size === 2) { const [a, b] = [...pt.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (pd) zoom(d / pd, ...m); if (pm && !eq) shift(-(m[0] - pm[0]) * s, (m[1] - pm[1]) * s); pd = d; pm = m; }
+      else if (!eq && (e.shiftKey || e.buttons & 6)) shift(-dx * s, dy * s);
+      else { const o = eq ? QS : L; o.th -= dx * .006; o.ph = eq ? Math.max(-.2, Math.min(1.2, o.ph + dy * .005)) : Math.max(-1.3, Math.min(1.5, o.ph + dy * .005)); }
+      L.dirty = true;
+    });
+    const up = e => { pt.delete(e.pointerId); pd = 0; pm = null; if (e.type === 'pointerup' && dn && performance.now() - dn[2] < 600 && el === R3.el) press(e.clientX, e.clientY); dn = null; }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('wheel', e => { e.preventDefault(); if (L.tag) { tag(); L.sel = null; } zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .006 : .0014)), e.clientX, e.clientY); }, { passive: false });
+    el.addEventListener('keydown', e => { const a = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key]; if (a) { const o = L.look === 'eq' ? QS : L; o.th += a[0]; o.ph = Math.max(-1.2, Math.min(1.4, o.ph + a[1])); L.goal = null; L.dirty = true; } else if (e.key === '+' || e.key === '=') zoom(1.25); else if (e.key === '-') zoom(.8); else if ((e.key === 'Enter' || e.key === ' ') && el === R3.el) toggle(); else return; e.preventDefault(); });
+  }
   new ResizeObserver(() => { if (L.on) { size(); frameTo(true); } }).observe(st);
-  $('lu360').addEventListener('click', e => { e.stopPropagation(); L.play = false; tour(e.currentTarget, L.o.pr, id => { if (id !== L.o.pr) pick(id); }); });
   let back = null; const close = () => { L.on = false; root.hidden = true; document.documentElement.style.overflow = ''; document.querySelector('main').inert = false; back && back.focus(); if (A) A.dirty = true; };
   root.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  return Object.assign(L, { QS, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
+  return Object.assign(L, { QS, R3, press, toggle, open: b => { back = b; root.hidden = false; document.querySelector('main').inert = true; document.documentElement.style.overflow = 'hidden'; L.on = true; size(); if (!L.M) pick('sgp'); else { ui(); frameTo(true); } last = performance.now(); requestAnimationFrame(loop); $('lux').focus({ preventScroll: true }); }, pick, ui, frameTo });
 };
