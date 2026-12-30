@@ -864,6 +864,10 @@ const LU = (() => {
     k.B('gid', '하부 이탈 방지기', 'nylon', X1 - 16, X1 + 44, 0, 14, h + 2, h + 92, { e: [0, 0, 260] }); k.Y('gid', '하부 이탈 방지기', 'nylon', 14, 44, [circ(12, 24, X1 + 14, z1 + 14)], { e: [0, 0, 260] });
     return { ids: ['dfr', 'opc', 'opr', 'hgr', 'leaf', 'dgl', 'lev2', 'gid'], kind: 'slide', dx: X1 - X0 + 20, step: ['자동문 달기', '문틀 위에 레일과 모터를 달고 문짝을 겁니다. 문짝은 벽 바깥을 따라 옆 칸 앞으로 지나갑니다.'] };
   };
+  /* 유리 10 mm와 폴리카보네이트 조인트 단면(비앤씨 상세도): 조인트는 유리 면과 평평하고 겉폭 6, 가운데 2 mm. 유리 끝은 폭 2, 깊이 1.25 mm로 깎는다 */
+  const GC = 2, GD = 1.25;
+  const gpane = (x0, x1, z) => [[x0, z - 5 + GD], [x0 + GC, z - 5], [x1 - GC, z - 5], [x1, z - 5 + GD], [x1, z + 5 - GD], [x1 - GC, z + 5], [x0 + GC, z + 5], [x0, z + 5 - GD]];
+  const gjoint = (x, z) => [[x - 3, z - 5], [x + 3, z - 5], [x + 1, z - 5 + GD], [x + 1, z + 5 - GD], [x + 3, z + 5], [x - 3, z + 5], [x - 1, z + 5 - GD], [x - 1, z - 5 + GD]];
   const NODOOR = { ids: [], step: null };
   /* 유리문: 알파 35·80 입면도대로 프레임 없이, 힌지 쪽 모서리 철물과 옆 유리를 잡는 팔만 둔다. 치수는 입면도의 비율로 잰 추정값이다 */
   const gdoor = (k, { X0, X1, th, top = 2100 }) => {
@@ -1111,30 +1115,30 @@ const LU = (() => {
     for (const z of zs) {
       for (const s of [-1, 1]) { X3('gsk', '글레이징 고무', 'rubber', 0, L, [rect(z + s * 5, z + s * 8, 96, 107)], { e: [0, 0, s * 60] }); k.X('gsk', '글레이징 고무', 'rubber', 0, L, [rect(z + s * 5, z + s * 8, H - 78, H - 67)], { e: [0, 0, s * 60] }); }
       for (let i = 0; i < n; i++) {
-        k.B('glass', '강화유리 10 mm', 'glass', i * W + 1.5 - (i ? 0 : gl(z)), (i + 1) * W - 1.5 + (i === n - 1 ? gr(z) : 0), i === di ? 2103 : 82, H - 53, z - 5, z + 5, { p: i, e: [0, 0, z ? Math.sign(z) * 90 : 0] });
-        if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', i === di || i === di + 1 ? 2103 : 107, H - 78, [[[i * W - 6, z - 6.5], [i * W + 6, z - 6.5], [i * W + 1.4, z - 4.5], [i * W + 1.4, z + 4.5], [i * W + 6, z + 6.5], [i * W - 6, z + 6.5], [i * W - 1.4, z + 4.5], [i * W - 1.4, z - 4.5]]], { e: [0, 0, 0] });
+        k.Y('glass', '강화유리 10 mm', 'glass', i === di ? 2103 : 82, H - 53, [gpane(i ? i * W + 1 : 1.5 - gl(z), i === n - 1 ? L - 1.5 + gr(z) : (i + 1) * W - 1, z)], { p: i, e: [0, 0, z ? Math.sign(z) * 90 : 0] });
+        if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', i === di || i === di + 1 ? 2103 : 107, H - 78, [gjoint(i * W, z)], { e: [0, 0, 0] });
       }
     }
     const d = c.u ? gdoor(k, { X0: gap[0], X1: gap[1], th: 10 }) : null;
-    return withDoor({ parts: k.parts, L, H, T: 80, W, n, ceil: H, level: d ? 0 : 20, steps: [
+    return withDoor({ parts: k.parts, L, H, T: 80, W, n, jv: [2700, 0, dbl ? 150 : 46], ceil: H, level: d ? 0 : 20, steps: [
       ['천장·바닥 채널', '상부 천장 채널은 300 mm 간격으로 고정하고, 이너 베이스를 바닥에 놓습니다.', ['tch', 'inner']],
       ['레벨러와 아우터 베이스', '레벨러로 수평을 잡고 아우터 베이스를 얹습니다. 조절 폭은 ±20 mm입니다.', ['lev', 'levn', 'outer']],
       ['글라스 채널', '상·하부 글라스 채널을 끼웁니다. 안쪽 빈 곳으로 전선을 지나가게 할 수 있습니다.', ['gch', 'tgc']],
       ['유리 세우기', dbl ? '10 mm 강화유리를 양쪽에 두 장 세웁니다.' : '10 mm 강화유리를 가운데에 세웁니다.', ['glass']],
       ['폴리카보네이트 조인트', '유리와 유리 사이를 투명 조인트로 메웁니다.', ['poly']],
       ['사이드 비드', '비드를 눌러 끼우고 고무로 유리를 잡습니다.', ['bead', 'gsk']]],
-      spec: [['두께', '80 mm'], ['유리', dbl ? '강화 10 mm × 2장' : '강화 10 mm'], ['높이 조절', '±20 mm'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트, 프레임 없음'], ['프레임', '알루미늄 압출']] }, d, '프레임 없는 여닫이 유리문, 바닥 힌지');
+      spec: [['두께', '80 mm'], ['유리', dbl ? '강화 10 mm × 2장' : '강화 10 mm'], ['높이 조절', '±20 mm'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트, 유리 면과 평평, 겉폭 6 mm'], ['프레임', '알루미늄 압출']] }, d, '프레임 없는 여닫이 유리문, 바닥 힌지');
   };
   /* 유리벽 잇기: 유리 끝을 맞대고 투명 조인트로 메운다 */
   const glassJoin = (mk, T, zs, y0, y1) => (c, u) => {
-    const h = T / 2, k = kit(), step = ['유리 모서리 잇기', c === 'L' ? '두 유리의 끝을 직각으로 맞대고 투명 코너 조인트로 메웁니다.' : '지나가는 유리에 갈라지는 유리의 끝을 맞대고 투명 조인트로 메웁니다.'], ex = z => h - z - 8;
-    const M = mk({ n: c === 'L' ? 3 : 4, u, ...(c === 'L' ? { cr: T, gr: z => ex(z) + 1.5 } : {}) }), x = c === 'L' ? M.L + h : 2700, zm = Math.max(...zs);
+    const h = T / 2, k = kit(), step = ['유리 모서리 잇기', c === 'L' ? '두 유리의 끝을 직각으로 맞대고 투명 코너 조인트로 메웁니다.' : '지나가는 유리에 갈라지는 유리의 끝을 맞대고 투명 조인트로 메웁니다.'], ex = z => h - z - 5;
+    const M = mk({ n: c === 'L' ? 3 : 4, u, ...(c === 'L' ? { cr: T, gr: z => ex(z) + 1.5 } : {}) }), x = c === 'L' ? M.L + h : 2250, zm = Math.max(...zs);
     const B = mk({ n: 2, gl: c === 'L' ? z => ex(z) + 1.5 : () => h - zm - 8 + 1.5 });
     for (const z of zs) {
-      if (c === 'L') { const a = x - z, b = z; k.Y('gpo', '투명 코너 조인트', 'poly', y0, y1, [[[a - 8, b - 5], [a + 5, b - 5], [a + 5, b + 8], [a - 5, b + 8], [a - 5, b + 5], [a - 8, b + 5]]], { e: [0, 0, 0] }); }
-      else k.Y('gpo', '투명 T자 조인트', 'poly', y0, y1, [rect(x - z - 5, x - z + 5, zm + 5, zm + 8)], { e: [0, 0, 0] });
+      if (c === 'L') { const a = x - z, b = z; k.Y('gpo', '투명 코너 조인트', 'poly', y0, y1, [[[a - 7, b - 5], [a + 3, b - 5], [a + 4.4, b - 4.4], [a + 5, b - 3], [a + 5, b + 7], [a + 5 - GD, b + 5], [a - 5 + GD, b + 5], [a - 5, b + 7], [a - 7, b + 5], [a - 5, b + 5 - GD], [a - 5, b - 5 + GD]]], { e: [0, 0, 0] }); }
+      else k.Y('gpo', '투명 T자 조인트', 'poly', y0, y1, [[[x - z - 5, zm + 5], [x - z + 5, zm + 5], [x - z + 5, zm + 10], [x - z + 5 - GD, zm + 8], [x - z - 5 + GD, zm + 8], [x - z - 5, zm + 10]]], { e: [0, 0, 0] });
     }
-    return join(M, [[B, [x, h, -Q]]], k.parts, [x, 0], c, step);
+    return { ...join(M, [[B, [x, h, -Q]]], k.parts, [x, 0], c, step), jv: zs.length > 1 ? [x, c === 'L' ? 0 : 20, 170] : c === 'L' ? [x, 0, 62] : [x, 6, 62] };
   };
   const a80 = (dbl, c, u) => { const mk = q => a80x(dbl, q); return c && c !== 'I' ? glassJoin(mk, 80, dbl ? [-29, 29] : [0], 107, H - 78)(c, u) : mk({ u }); };
 
@@ -1149,17 +1153,17 @@ const LU = (() => {
     for (const s of [-1, 1]) { const g = s > 0 ? flip(gum) : gum; X3('gum', '하부 글레이징 고무', 'rubber', 0, L, [g], { e: [0, 60, s * 80] }); k.X('gum', '상부 글레이징 고무', 'rubber', 0, L, [T2(g)], { e: [0, -60, s * 80] }); }
     for (let i = 0; i < n; i++) {
       if (i !== di) for (const f of [.15, .85]) { k.B('pad', '유리 고임목', 'green', (i + f) * W - 40, (i + f) * W + 40, 19.6, 23.5, -5, 5, { e: [0, 20, 0], lv: 0 }); k.B('plate', '고임목 플레이트 2.0T', 'steel', (i + f) * W - 45, (i + f) * W + 45, 17.6, 19.6, -7, 7, { e: [0, -10, 0] }); }
-      k.B('glass', '강화유리 10 mm', 'glass', i * W + 1.5 - (i ? 0 : gl), (i + 1) * W - 1.5 + (i === n - 1 ? gr : 0), i === di ? 2103 : 23.5, H - 21, -5, 5, { p: i });
-      if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', i === di || i === di + 1 ? 2103 : 43, H - 43, [[[i * W - 5, -6.3], [i * W + 5, -6.3], [i * W + 1.4, -4.5], [i * W + 1.4, 4.5], [i * W + 5, 6.3], [i * W - 5, 6.3], [i * W - 1.4, 4.5], [i * W - 1.4, -4.5]]], {});
+      k.Y('glass', '강화유리 10 mm', 'glass', i === di ? 2103 : 23.5, H - 21, [gpane(i ? i * W + 1 : 1.5 - gl, i === n - 1 ? L - 1.5 + gr : (i + 1) * W - 1, 0)], { p: i });
+      if (i) k.Y('poly', '폴리카보네이트 조인트', 'poly', i === di || i === di + 1 ? 2103 : 43, H - 43, [gjoint(i * W, 0)], {});
     }
     const d = c.u ? gdoor(k, { X0: gap[0], X1: gap[1], th: 10 }) : null;
-    return withDoor({ parts: k.parts, L, H, T, W, n, ceil: H, steps: [
+    return withDoor({ parts: k.parts, L, H, T, W, n, jv: [2700, 0, 46], ceil: H, steps: [
       ['채널 고정', '상부 채널은 300 mm 간격으로 천장에, 하부 채널은 바닥에 고정합니다.', ['cap', 'ch']],
       ['고임목 놓기', '2.0T 플레이트와 고임목으로 유리 높이를 맞춥니다.', ['plate', 'pad']],
       ['유리 세우기', '10 mm 강화유리를 위 채널에 먼저 넣고 아래로 내려 앉힙니다.', ['glass']],
       ['폴리카보네이트 조인트', '유리 사이를 투명 조인트로 메웁니다.', ['poly']],
       ['글레이징 고무', '양쪽에서 고무를 눌러 끼워 유리를 고정합니다.', ['gum']]],
-      spec: [['채널', '35 × 40 mm'], ['유리', '강화 10 mm'], ['높이 조절', '유리 고임목'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트']] }, d, '프레임 없는 여닫이 유리문, 바닥 힌지');
+      spec: [['채널', '35 × 40 mm'], ['유리', '강화 10 mm'], ['높이 조절', '유리 고임목'], ['상부 고정', '300 mm 간격'], ['유리 이음', '폴리카보네이트, 유리 면과 평평, 겉폭 6 mm']] }, d, '프레임 없는 여닫이 유리문, 바닥 힌지');
   };
   const a35 = (c, u) => { const mk = q => a35x(q); return c && c !== 'I' ? glassJoin(mk, 35, [0], 43, H - 43)(c, u) : mk({ u }); };
 
@@ -1460,20 +1464,20 @@ const makeReal = (T, X, st) => {
     const w = x1 - x0, d = z1 - z0, put = (l, x, z, ry) => { for (const [hh, m, o] of [[h, wm, 0], [.08, sm, .008]]) { const p = new T.Mesh(wuv(l, hh), m); p.position.set(x + Math.sin(ry) * o, hh / 2 - .001, z + Math.cos(ry) * o); p.rotation.y = ry; p.receiveShadow = true; room.add(p); } }; put(w, (x0 + x1) / 2, z0, 0); put(w, (x0 + x1) / 2, z1, Math.PI); put(d, x0, (z0 + z1) / 2, Math.PI / 2); put(d, x1, (z0 + z1) / 2, -Math.PI / 2); };
 
   /* 도면 부품 → 삼각형. 모서리가 완만한 곳은 매끈하게, 꺾인 곳은 각지게 */
-  const tri = (geos) => {
+  const tri = (geos, th = .78) => {
     let n = 0; const G = geos.map(g => g.index ? g.toNonIndexed() : g); for (const g of G) n += g.attributes.position.count; const P = new Float32Array(n * 3), N = new Float32Array(n * 3), U = new Float32Array(n * 2); let o = 0; const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), e = new T.Vector3(), f = new T.Vector3();
     for (const g of G) {
       const p = g.attributes.position, q = g.attributes.normal, m = p.count, o0 = o, fn = [], map = new Map();
       for (let i = 0; i < m; i += 3) { a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2); e.subVectors(b, a); f.subVectors(c, a); e.cross(f); f.fromBufferAttribute(q, i); const fl = e.dot(f) < 0, V = fl ? [a, c, b] : [a, b, c]; if (fl) e.negate(); const ar = e.length() || 1; for (let j = 0; j < 3; j++) { P[(o + j) * 3] = V[j].x; P[(o + j) * 3 + 1] = V[j].y; P[(o + j) * 3 + 2] = V[j].z; const h = Math.round(V[j].x * 2e4) + ',' + Math.round(V[j].y * 2e4) + ',' + Math.round(V[j].z * 2e4); (map.get(h) || map.set(h, []).get(h)).push(fn.length); } fn.push([e.x, e.y, e.z, ar]); o += 3; }
       const keyOf = i => Math.round(P[i * 3] * 2e4) + ',' + Math.round(P[i * 3 + 1] * 2e4) + ',' + Math.round(P[i * 3 + 2] * 2e4);
-      for (let i = o0; i < o; i++) { const t = fn[(i - o0) / 3 | 0]; let x = 0, y = 0, z = 0; for (const j of map.get(keyOf(i))) { const s = fn[j]; if ((s[0] * t[0] + s[1] * t[1] + s[2] * t[2]) > .78 * s[3] * t[3]) { x += s[0]; y += s[1]; z += s[2]; } } const l = Math.hypot(x, y, z) || 1; N[i * 3] = x / l; N[i * 3 + 1] = y / l; N[i * 3 + 2] = z / l; const X1 = Math.abs(t[0]), Y1 = Math.abs(t[1]), Z1 = Math.abs(t[2]), px = P[i * 3], py = P[i * 3 + 1], pz = P[i * 3 + 2]; if (Y1 >= X1 && Y1 >= Z1) { U[i * 2] = px; U[i * 2 + 1] = pz; } else if (X1 >= Z1) { U[i * 2] = pz; U[i * 2 + 1] = py; } else { U[i * 2] = px; U[i * 2 + 1] = py; } }
+      for (let i = o0; i < o; i++) { const t = fn[(i - o0) / 3 | 0]; let x = 0, y = 0, z = 0; for (const j of map.get(keyOf(i))) { const s = fn[j]; if ((s[0] * t[0] + s[1] * t[1] + s[2] * t[2]) > th * s[3] * t[3]) { x += s[0]; y += s[1]; z += s[2]; } } const l = Math.hypot(x, y, z) || 1; N[i * 3] = x / l; N[i * 3 + 1] = y / l; N[i * 3 + 2] = z / l; const X1 = Math.abs(t[0]), Y1 = Math.abs(t[1]), Z1 = Math.abs(t[2]), px = P[i * 3], py = P[i * 3 + 1], pz = P[i * 3 + 2]; if (Y1 >= X1 && Y1 >= Z1) { U[i * 2] = px; U[i * 2 + 1] = pz; } else if (X1 >= Z1) { U[i * 2] = pz; U[i * 2 + 1] = py; } else { U[i * 2] = px; U[i * 2 + 1] = py; } }
       g.dispose();
     }
     return { P, N, U };
   };
   const geo = ({ P, N, U }) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('uv', new T.BufferAttribute(U, 2)); return g; };
   /* 유리는 넓은 두 면만 투명하게, 옆면은 초록빛 단면으로 */
-  const splitGlass = t => { const n = t.P.length / 9, ax = [0, 0, 0]; for (let i = 0; i < n; i++) { const j = i * 9, u = [t.P[j + 3] - t.P[j], t.P[j + 4] - t.P[j + 1], t.P[j + 5] - t.P[j + 2]], v = [t.P[j + 6] - t.P[j], t.P[j + 7] - t.P[j + 1], t.P[j + 8] - t.P[j + 2]]; ax[0] += Math.abs(u[1] * v[2] - u[2] * v[1]); ax[1] += Math.abs(u[2] * v[0] - u[0] * v[2]); ax[2] += Math.abs(u[0] * v[1] - u[1] * v[0]); } const m = ax.indexOf(Math.max(...ax)), out = [[], []]; for (let i = 0; i < n; i++) out[Math.abs(t.N[i * 9 + m]) > .7 ? 0 : 1].push(i); return out.map(l => { const P = new Float32Array(l.length * 9), N = new Float32Array(l.length * 9), U = new Float32Array(l.length * 6); l.forEach((i, j) => { P.set(t.P.subarray(i * 9, i * 9 + 9), j * 9); N.set(t.N.subarray(i * 9, i * 9 + 9), j * 9); U.set(t.U.subarray(i * 6, i * 6 + 6), j * 6); }); return { P, N, U }; }); };
+  const splitGlass = t => { const n = t.P.length / 9, ax = [0, 0, 0]; for (let i = 0; i < n; i++) { const j = i * 9, u = [t.P[j + 3] - t.P[j], t.P[j + 4] - t.P[j + 1], t.P[j + 5] - t.P[j + 2]], v = [t.P[j + 6] - t.P[j], t.P[j + 7] - t.P[j + 1], t.P[j + 8] - t.P[j + 2]]; ax[0] += Math.abs(u[1] * v[2] - u[2] * v[1]); ax[1] += Math.abs(u[2] * v[0] - u[0] * v[2]); ax[2] += Math.abs(u[0] * v[1] - u[1] * v[0]); } const m = ax.indexOf(Math.max(...ax)), out = [[], []]; for (let i = 0; i < n; i++) out[Math.abs(t.N[i * 9 + m]) > .95 ? 0 : 1].push(i); return out.map(l => { const P = new Float32Array(l.length * 9), N = new Float32Array(l.length * 9), U = new Float32Array(l.length * 6); l.forEach((i, j) => { P.set(t.P.subarray(i * 9, i * 9 + 9), j * 9); N.set(t.N.subarray(i * 9, i * 9 + 9), j * 9); U.set(t.U.subarray(i * 6, i * 6 + 6), j * 6); }); return { P, N, U }; }); };
   const GH = /^(opc|skin|stl|gyp|wool|core|dcore|cap|pcap|gfr|leaf|rail|cov|outer|skirt|mold|post|dfr|side|lf|fr|duct|case|frame|bead)$/;
   const mk = (t, name, q) => { const m = new T.Mesh(geo(t), mat[name]); m.userData.n = name; m.castShadow = name !== 'glass' && name !== 'edge' && name !== 'poly'; m.receiveShadow = name !== 'glass'; m.renderOrder = name === 'glass' ? 5 : name === 'edge' ? 6 : 0; return m; };
   /* 네모난 유리판은 둘레를 반지름 r로 둥글게 갈아 만든다. 상자가 아니면 null */
@@ -1489,7 +1493,7 @@ const makeReal = (T, X, st) => {
     g.dispose(); return [face, edge];
   };
   const cat = l => ({ P: new Float32Array(l.flatMap(o => o.P)), N: new Float32Array(l.flatMap(o => o.N)), U: new Float32Array(l.flatMap(o => o.U)) });
-  D.mesh = (qs, geoOf) => { const q = qs[0], all = qs.flatMap(w => geoOf(w)); if (q.mat === 'glass') { const rest = [], F = [], E = []; for (const g of all) { const p = pane(g); if (p) { F.push(p[0]); E.push(p[1]); } else rest.push(g); } const o = []; if (F.length) o.push(mk(cat(F), 'glass', q), mk(cat(E), 'edge', q)); if (rest.length) { const [a, b] = splitGlass(tri(rest)); o.push(...[mk(a, 'glass', q), mk(b, 'edge', q)].filter(m => m.geometry.attributes.position.count)); } return o; } return [mk(tri(all), mat[q.mat] ? q.mat : 'abs', q)]; };
+  D.mesh = (qs, geoOf) => { const q = qs[0], all = qs.flatMap(w => geoOf(w)); if (q.mat === 'glass') { const rest = [], F = [], E = []; for (const g of all) { const p = pane(g); if (p) { F.push(p[0]); E.push(p[1]); } else rest.push(g); } const o = []; if (F.length) o.push(mk(cat(F), 'glass', q), mk(cat(E), 'edge', q)); if (rest.length) { const [a, b] = splitGlass(tri(rest, .97)); o.push(...[mk(a, 'glass', q), mk(b, 'edge', q)].filter(m => m.geometry.attributes.position.count)); } return o; } return [mk(tri(all), mat[q.mat] ? q.mat : 'abs', q)]; };
   D.isGhost = id => GH.test(id);
   D.ghost = (parts, on) => { for (const p of parts) { const g = on && GH.test(p.q.id); p.gh = g; for (const m of p.ms) { m.material = (g ? ghost : mat)[m.userData.n]; m.castShadow = !g && !/glass|edge|poly/.test(m.userData.n); m.renderOrder = g ? 6 : { glass: 5, edge: 6 }[m.userData.n] || 0; } } D.dirty = true; };
   /* 고른 부품: 파란 막을 덧씌운다 */
@@ -1587,7 +1591,7 @@ const makeLineup = (T, X) => {
       const d = M.door, b = LU.bounds(M.parts.filter(q => q.dr)), sl = d.kind === 'slide', o = sl ? { tg: [b[0] + 420, 2170, 90], w: 1150, h: 620, th: -.45, ph: .22 } : M.parts.some(q => q.id === 'pat') ? { tg: [d.x - 20, 2130, 0], w: 620, h: 780, th: -.5, ph: .1 } : { tg: [d.x, 1850, 40], w: 460, h: 380, th: -.75, ph: .3 };
       set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * k, o.th, o.ph); return;
     }
-    const o = w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
+    const o = w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' && M.jv ? { tg: [M.jv[0], 898, M.jv[1]], w: M.jv[2], h: M.jv[2] * .8 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
     set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * 1.12 * k, -.62, w === 'top' ? -.30 : w === 'low' ? .34 : .95);
   };
   const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };

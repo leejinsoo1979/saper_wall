@@ -67,7 +67,7 @@ if PR=='SASP': M['slide']=M['base']=char
 m,n,co=mat('spring',(.50,.012,.010),.30,0,Coat_Weight=.6,Coat_Roughness=.12); n.ln(n.bump(n.noise(co,900,2),.05,.0002),n.b.inputs['Normal']); M['spring']=m
 m,n,co=mat('rub',(.012,.012,.013),.62); n.ln(n.bump(n.noise(co,700,3),.15,.0003),n.b.inputs['Normal']); M['rub']=M['rub2']=M['pvc']=m
 M['pad']=mat('pad',(.42,.20,.07),.7)[0]
-m,n,co=mat('glass',(.955,.99,.972),.0,0,Transmission_Weight=1,IOR=1.52); M['glass']=m; ged=mat('ged',(.035,.20,.135),.06,0,Coat_Weight=1,Coat_Roughness=.03,Transmission_Weight=.35)[0]
+m,n,co=mat('glass',(.955,.99,.972),.0,0,Transmission_Weight=1,IOR=1.52); M['glass']=m; ged=mat('ged',(.13,.40,.31),.10,0,Coat_Weight=1,Coat_Roughness=.03,Transmission_Weight=.72,IOR=1.52)[0]
 # 분체도장 강판: 아주 잔 귤껍질 결
 m,n,co=mat('skin',(.755,.77,.765),.33,0,Coat_Weight=.5,Coat_Roughness=.16); a=n.noise(co,420,2,.5); b=n.noise(co,1.3,2); n.ln(n.bump(a,.012 if K!='all' else .03,.0005,n.bump(b,.035,.004)),n.b.inputs['Normal']); n.ln(n.mr(n.noise(co,5,4),.29,.37,.3,.7),n.b.inputs['Roughness']); M['skin']=m
 m,n,co=mat('board',(.70,.66,.58),.9); a=n.noise(co,260,6,.7); n.ln(n.ramp(a,[(.3,(.58,.54,.46)),(.55,(.72,.685,.61)),(.75,(.80,.77,.70))]),n.b.inputs['Base Color']); n.ln(n.bump(a,.35,.0006),n.b.inputs['Normal']); M['board']=m

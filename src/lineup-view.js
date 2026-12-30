@@ -60,7 +60,7 @@ const makeLineup = (T, X) => {
       const d = M.door, b = LU.bounds(M.parts.filter(q => q.dr)), sl = d.kind === 'slide', o = sl ? { tg: [b[0] + 420, 2170, 90], w: 1150, h: 620, th: -.45, ph: .22 } : M.parts.some(q => q.id === 'pat') ? { tg: [d.x - 20, 2130, 0], w: 620, h: 780, th: -.5, ph: .1 } : { tg: [d.x, 1850, 40], w: 460, h: 380, th: -.75, ph: .3 };
       set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * k, o.th, o.ph); return;
     }
-    const o = w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
+    const o = w === 'low' ? { tg: [90, 95, 0], w: 420, h: 330 } : w === 'jt' && M.jv ? { tg: [M.jv[0], 898, M.jv[1]], w: M.jv[2], h: M.jv[2] * .8 } : w === 'jt' ? { tg: M.jt ? [M.jt[0], 880, M.jt[1]] : [(M.off || 0) + (M.W || (M.L / Math.round(M.L / 950))), 880, 0], w: M.jt ? 420 : 320, h: M.jt ? 340 : 250 } : { tg: [90, M.H - 55 + (M.sealGap ? 45 : 0), 0], w: 460, h: 370 };
     set(new T.Vector3(...o.tg.map(v => v * k)), Math.max(o.h, o.w / (L.W / L.Hh)) * 1.12 * k, -.62, w === 'top' ? -.30 : w === 'low' ? .34 : .95);
   };
   const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
